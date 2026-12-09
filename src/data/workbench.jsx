@@ -22,11 +22,11 @@ export const PANES = [
     ],
     step2Tone: () => null,
     outcomes: {
-      valid: { tone: 'cobalt', label: 'OUTCOME', title: 'Grounded Answer', sub: 'All claims SUPPORTED' },
-      fail: { tone: 'warn', label: 'OUTCOME', title: 'Bounded Recovery', sub: 'Failure classified, repaired' },
+      valid: { tone: 'cobalt', label: 'OUTCOME', title: 'Grounded Answer', sub: 'All claims SUPPORTED · SHA-256 logged' },
+      fail: { tone: 'warn', label: 'OUTCOME', title: 'Bounded Recovery', sub: '≤2 LangGraph retries, else ABSTAIN' },
     },
     defense: {
-      title: 'Trade-off I can defend: where the LLM is allowed to be',
+      title: 'Why routing stays deterministic',
       paras: [
         <>
           <strong>Route without a model:</strong> stage 1 is deterministic on purpose. If request
@@ -36,16 +36,17 @@ export const PANES = [
         </>,
         <>
           <strong>Decompose, then verify, then abstain:</strong> generation is never trusted because
-          it <i>looked</i> fluent. Each atomic claim gets an NLI verdict — supported, contradicted,
-          or neutral — and the SHA-256 + temporal-validity audit makes the evidence checkable after
-          the fact. If the threshold is not met after the recovery budget, the pipeline returns{' '}
-          <span className="idef-bad">ABSTAIN</span> rather than a plausible-sounding answer. A wrong
-          answer with citations is the failure mode I care about most, because it survives review.
+          it <i>looked</i> fluent. On RAGTruth (19,999 test sentences, commit <code>3154353</code>),
+          pure BGE cosine (<code>0.294</code> AUROC, <code>0.128</code> F1) and top-5 CE rerank (
+          <code>0.291</code> AUROC, <code>0.118</code> F1) over-flagged at <code>92%</code> (
+          <code>16,829</code> false positives). Each atomic claim instead gets an NLI verdict —
+          supported, contradicted, or neutral — plus SHA-256 + temporal-validity checks, returning{' '}
+          <span className="idef-bad">ABSTAIN</span> if the recovery budget fails.
         </>,
         <>
-          <strong>Local inference changes the deployment story:</strong> Ollama / llama.cpp / MLX
-          with ONNX Runtime embeddings means the default path needs no API key and no data egress.
-          Gemini and NVIDIA NIM exist as optional fallbacks, not requirements.
+          <strong>Local inference changes the deployment story:</strong> MLX, llama.cpp, and Ollama
+          with ONNX Runtime embeddings mean the default path needs no API key and no data egress.
+          Gemini and Tavily exist as opt-in cloud extras, not requirements.
         </>,
       ],
     },
@@ -68,11 +69,11 @@ export const PANES = [
     ],
     step2Tone: (mode) => (mode === 'tool' || mode === 'mcp' ? 'warn' : 'cobalt'),
     outcomes: {
-      tool: { tone: 'warn', label: 'OUTCOME', title: 'Live Web Grounding', sub: 'Tavily via Composio MCP' },
-      local: { tone: 'cobalt', label: 'OUTCOME', title: 'Local Vector Answer', sub: 'Cached content-hash hits' },
+      tool: { tone: 'warn', label: 'OUTCOME', title: 'Live Web Grounding', sub: 'Tavily via Composio MCP · cited' },
+      local: { tone: 'cobalt', label: 'OUTCOME', title: 'Local Vector Answer', sub: 'Cached content-hash hit · 1.9 s path' },
     },
     defense: {
-      title: 'Trade-off I can defend: one agent, not a swarm',
+      title: 'Why one agent replaced a multi-agent graph',
       paras: [
         <>
           <strong>Why I cut the multi-agent version:</strong> an early build split the work across a
@@ -112,28 +113,27 @@ export const PANES = [
     ],
     step2Tone: () => null,
     outcomes: {
-      match: { tone: 'cobalt', label: 'OUTCOME', title: 'Grounded Match', sub: 'Evidence-backed, exportable' },
-      gap: { tone: 'danger', label: 'OUTCOME', title: 'Skill-Gap Flag', sub: 'Missing requirements named' },
+      match: { tone: 'cobalt', label: 'OUTCOME', title: 'Grounded Match', sub: '0 invented skills · 9 artifacts' },
+      gap: { tone: 'danger', label: 'OUTCOME', title: 'Skill-Gap Flag', sub: 'Missing JD terms listed explicitly' },
     },
     defense: {
-      title: 'Trade-off I can defend: no generative bullet rewriting',
+      title: 'Why scoring stays deterministic',
       paras: [
         <>
-          <strong>The failure mode I am designing against:</strong> most AI resume tools prompt a model
-          to "improve your bullets," and the model helpfully invents a framework you never used.
-          Resume Crew extracts the JD requirements as an explicit checklist and scores against
-          verified spans of the actual CV, then lets the LLM explain — never to fabricate.
+          <strong>Preventing fabricated skills:</strong> prompting a model to "improve your bullets"
+          often causes it to invent tools you never used. Resume Crew extracts JD requirements as
+          an explicit checklist and scores against verified spans of the actual CV, then lets the
+          LLM explain gaps without fabricating experience.
         </>,
         <>
           <strong>Deterministic first, LLM second:</strong> keyword scoring is code, so it is
-          reproducible and testable. The LLM job is interpretation — how to close a gap, what to
-          say in interview — grounded in that score.
+          reproducible and testable. The LLM handles interpretation — how to close a gap or frame
+          an interview answer — grounded in that score.
         </>,
         <>
-          <strong>Privacy is a design constraint, not a setting:</strong> resumes are PII, so CrewAI
-          tracing and telemetry ship <b>disabled</b>, embeddings and inference run locally via Ollama
-          with Metal / CUDA / CPU auto-detection, and the public ngrok share is optional and
-          password-protected.
+          <strong>Privacy by default:</strong> resumes are PII, so CrewAI tracing and telemetry ship{' '}
+          <b>disabled</b>, embeddings and inference run locally via Ollama with Metal / CUDA / CPU
+          auto-detection, and the public ngrok share is optional and password-protected.
         </>,
       ],
     },
@@ -156,11 +156,11 @@ export const PANES = [
     ],
     step2Tone: () => null,
     outcomes: {
-      dedup: { tone: 'cobalt', label: 'OUTCOME', title: 'Deduped Corpus', sub: 'O(1) exact, then content hash' },
-      resilient: { tone: 'warn', label: 'OUTCOME', title: 'Source Degraded', sub: 'Other adapters keep serving' },
+      dedup: { tone: 'cobalt', label: 'OUTCOME', title: 'Deduped Corpus', sub: 'O(1) url_hash → content_hash' },
+      resilient: { tone: 'warn', label: 'OUTCOME', title: 'Source Degraded', sub: 'Isolated via /agents/health' },
     },
     defense: {
-      title: 'Trade-off I can defend: keeping the model out of the parse path',
+      title: 'Keeping the model out of the parse path',
       paras: [
         <>
           <strong>Why naive string dedup fails across boards:</strong> the same role appears as{' '}
@@ -182,9 +182,9 @@ export const PANES = [
           <code>GET /agents/health</code> — call counts, failure rate, latency, status.
         </>,
         <>
-          <strong>Stated limitation, not a footnote:</strong> the health registry and rate limiter are
-          per-process and in-memory today — they reset on restart and do not span workers. Redis is
-          the documented next step for multi-worker production, and it is not built yet.
+          <strong>Known limitation:</strong> the health registry and rate limiter are per-process
+          and in-memory today — they reset on restart and do not span workers. Redis is the
+          documented next step for multi-worker production, and it is not built yet.
         </>,
       ],
     },

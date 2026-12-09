@@ -41,17 +41,17 @@ export default function ArchitectureWorkbench() {
       <div className="monograph-container">
         <div className="section-header-row">
           <Heading level={2} className="section-title">
-            Execution Paths &amp; Defensible Trade-offs
+            Pipeline Paths &amp; Design Trade-offs
           </Heading>
           <span className="section-index-meta">Interactive pipeline trace</span>
         </div>
         <p className="section-subtitle">
-          Pick a system to trace its pipeline stages, test nominal vs. recovery paths, and review
-          the design trade-offs.
+          Pick a system to trace its pipeline stages, compare nominal vs. recovery paths, and
+          inspect the architectural trade-offs.
         </p>
 
         <div className="workbench-frame">
-          <TabList value={activeId} onChange={handleTabChange} hasDivider overflow="auto">
+          <TabList value={activeId} onChange={handleTabChange} role="tablist" hasDivider overflow="auto">
             {PANES.map((p) => (
               <Tab key={p.id} value={p.id} label={`${p.index} · ${p.tab}`} />
             ))}

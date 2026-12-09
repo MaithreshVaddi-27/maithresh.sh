@@ -140,15 +140,17 @@ export default function Navbar() {
                 <span className="nav-status-label">Open to AI/ML Internships</span>
               </HStack>
             </span>
-            <Button
-              label="GitHub"
-              variant="secondary"
-              size="sm"
-              endContent={<Icon icon="externalLink" size="sm" />}
-              href={GITHUB}
-              target="_blank"
-              rel="noopener noreferrer"
-            />
+            <span className="nav-github-desktop">
+              <Button
+                label="GitHub"
+                variant="secondary"
+                size="sm"
+                endContent={<Icon icon="externalLink" size="sm" />}
+                href={GITHUB}
+                target="_blank"
+                rel="noopener noreferrer"
+              />
+            </span>
             <span className="mobile-toggle">
               <Button
                 label={menuOpen ? 'Close' : 'Menu'}
@@ -165,10 +167,6 @@ export default function Navbar() {
         {menuOpen && (
           <div className="mobile-drawer">
             <VStack gap={2} paddingBlock={3}>
-              <HStack gap={1.5} align="center">
-                <StatusDot variant="accent" label="Available for AI/ML internships" />
-                <span className="nav-status-label">Open to AI/ML Internships</span>
-              </HStack>
               {LINKS.map(([href, label, loaderKey]) => (
                 <a
                   key={href}
@@ -180,6 +178,15 @@ export default function Navbar() {
                   {label}
                 </a>
               ))}
+              <a
+                href={GITHUB}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="mobile-nav-link mobile-nav-github"
+                onClick={() => setMenuOpen(false)}
+              >
+                GitHub ↗
+              </a>
             </VStack>
           </div>
         )}

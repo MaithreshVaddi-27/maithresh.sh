@@ -15,11 +15,11 @@ export default function AutomationsAndTeam() {
           <Heading level={2} className="section-title">
             Workflow Automations &amp; Scoped Team ML
           </Heading>
-          <span className="section-index-meta">13+ workflows · 2 team systems</span>
+          <span className="section-index-meta">13 workflows · 2 team systems</span>
         </div>
         <p className="section-subtitle">
-          Production webhook pipelines across n8n, Make.com, and RPA alongside collaborative
-          platforms where I owned the ML training or inference integration layer.
+          Webhook automations across n8n, Make.com, and RPA, alongside team projects where I
+          handled the ML training or inference layer.
         </p>
 
         <div className="editorial-ledger-grid">

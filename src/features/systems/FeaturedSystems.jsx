@@ -10,16 +10,16 @@ import { PROJECTS, MORE_PROJECTS } from '../../data/projects'
 const ARCHIVE_FILTERS = [
   ['all', 'All'],
   ['crewai', 'CrewAI'],
-  ['mcp', 'MCP'],
-  ['systems', 'Systems & Voice'],
+  ['voice', 'Voice & Speech'],
+  ['skills', 'Agent Skills'],
 ]
 
 function matchesFilter(item, filter) {
   if (filter === 'all') return true
   const tag = item.tag.toLowerCase()
   if (filter === 'crewai') return tag.includes('crewai')
-  if (filter === 'mcp') return tag.includes('mcp')
-  return !tag.includes('crewai') && !tag.includes('mcp')
+  if (filter === 'voice') return tag.includes('voice') || tag.includes('speech')
+  return tag.includes('skill')
 }
 
 export default function FeaturedSystems() {
@@ -51,14 +51,13 @@ export default function FeaturedSystems() {
               <div className="system-row-inner">
                 <div className="system-top">
                   <div className="system-id-row">
-                    <img
-                      src={project.icon}
-                      alt=""
-                      className="system-icon"
-                      width="38"
-                      height="38"
-                      loading="lazy"
-                    />
+                      <img
+                        src={project.icon}
+                        alt=""
+                        className="system-icon"
+                        width="38"
+                        height="38"
+                      />
                     <div>
                       <div className="stage-code">
                         SYS-0{index + 1} · {project.tag}
@@ -113,7 +112,7 @@ export default function FeaturedSystems() {
                 Extended Systems Archive ({MORE_PROJECTS.length} additional builds)
               </Heading>
               <p className="section-subtitle archive-subtitle">
-                Multi-agent CrewAI pipelines, Composio MCP CLI agents, voice AI, and ApplyOS.
+                Portable agent skills, voice AI, speech synthesis, and CrewAI game builds.
               </p>
             </div>
             <Button
@@ -152,7 +151,6 @@ export default function FeaturedSystems() {
                             className="archive-icon"
                             width="24"
                             height="24"
-                            loading="lazy"
                           />
                           <Badge variant="neutral" label={item.tag} />
                         </HStack>

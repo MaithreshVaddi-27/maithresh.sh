@@ -2,4 +2,4 @@
 export const GITHUB = 'https://github.com/MaithreshVaddi-27'
 export { STACK } from './stack.jsx'
 export { PROJECTS, MORE_PROJECTS } from './projects.jsx'
-export { AUTOMATIONS, GROUP_PROJECTS, CERTS, CONTACT_LINKS } from './sections.jsx'
+export { AUTOMATIONS, GROUP_PROJECTS, CERTS, WORKSHOPS, CONTACT_LINKS } from './sections.jsx'

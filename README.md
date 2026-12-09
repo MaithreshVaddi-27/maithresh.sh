@@ -7,11 +7,11 @@ Built with **React 19**, **Vite 8**, and the **Astryx Design System** (`@astryxd
 ## Highlights
 
 - **Hero & Specimen (`HeroSection.jsx`):** Asymmetric editorial hero paired with `SPEC // MV-2027` hardware-spec profile card and Verified Monolith SVG mark.
-- **Featured AI & Agentic Systems (`FeaturedSystems.jsx`):** Six deep-dive systems (`TrustRAG`, `CareerOS-Pro`, `ApplyOS`, `Agentic DocuChat`, `Resume Crew`, `MCP Agents Suite`) plus an 8-item Extended Systems Archive with `@formkit/auto-animate` category filtering.
-- **Interactive Architecture Workbench (`ArchitectureWorkbench.jsx`):** 4-tab execution simulator (`TrustRAG`, `CareerOS-Pro`, `ApplyOS`, `Agentic DocuChat`) with progressive `document.startViewTransition`, animated SVG signal conduit, and stage-by-stage nominal/recovery trace.
-- **Workflow Automations & Scoped Team ML (`AutomationsAndTeam.jsx`):** Production webhook pipelines across n8n, Make.com, and RPA alongside team systems (`CrimeSleuth`, `SignatureSense`).
-- **Engineering Stack Matrix (`StackMatrix.jsx`):** Four-domain tooling breakdown (`llm.sh`, `automation.sh`, `backend.sh`, `cloud.sh`) with transparent self-audit notes.
-- **GitHub Contribution Telemetry & Contact (`BackgroundAndContact.jsx`):** Redesigned telemetry dashboard with Astryx `SegmentedControl` view switcher (`12M Matrix`, `90D Zoom`, `Monthly`), dynamic KPI strip (total, active days, longest streak, peak day), month/weekday axes, interactive cell/bar inspector, legend intensity spotlight, scroll-triggered SVG column cascades, and instant offline-safe baseline + live API refresh.
+- **Featured AI & Agentic Systems (`FeaturedSystems.jsx`):** Six deep-dive systems (`TrustRAG`, `ApplyOS`, `CareerOS-Pro`, `Agentic DocuChat`, `Resume Crew`, `MCP Agents Suite`) plus a 4-item Extended Systems Archive (`Open Skillbook`, `Home Credit LAP Voice Agent`, `AI Game Development Crew`, `F5-TTS Podcast Generator`) with `@formkit/auto-animate` category filtering.
+- **Interactive Architecture Workbench (`ArchitectureWorkbench.jsx`):** 4-tab execution simulator (`TrustRAG`, `DocuChat`, `Resume Crew`, `CareerOS-Pro`) with progressive `document.startViewTransition`, animated SVG signal conduit, and stage-by-stage nominal/recovery trace.
+- **Workflow Automations & Scoped Team ML (`AutomationsAndTeam.jsx`):** Webhook automations across n8n, Make.com, and RPA alongside team systems (`CrimeSleuth`, `SignatureSense`).
+- **Engineering Stack Matrix (`StackMatrix.jsx`):** Four-domain tooling breakdown (`llm.sh`, `automation.sh`, `backend.sh`, `cloud.sh`) backed by implemented repositories.
+- **Education, Training, Workshops, Telemetry & Footer (`BackgroundAndContact.jsx`):** Track-grouped KMIT B.Tech CSE coursework (`CGPA 8.0/10`), `NxtWave` add-on training, 4 Workshops (`Outskill`, `AI 2.0`, `StudyComrade`, `Figma UX`), interactive GitHub telemetry (`12M Matrix`, `90D Zoom`, `Monthly` + arrow-key inspection), and a 3-column Astryx footer.
 - **Discovery & Security:** Machine-readable `/llms.txt` and `/.well-known/ard.json` (ARD manifest), JSON-LD `Person` schema, `robots.txt` + `sitemap.xml`, and Cloudflare `_headers` (`script-src 'self'`, `object-src 'none'`, COOP/CORP, immutable `/assets/*` caching).
 
 ## Branches
@@ -87,7 +87,7 @@ npm run refresh:contributions # Refresh bundled GitHub contribution snapshot
 
 ## Content & Inventory Policy
 
-Public inventory counts are stated as **N+** (`13+` solo AI/agentic systems, `13+` automation workflows), while architectural specifications (`8-stage pipeline`, `url_hash + content_hash dedup`, `3-agent crews`) reflect exact repository implementations.
+Public inventory counts match verified repositories (`6` core AI/agentic systems, `13` automation workflows across n8n, Make.com, and Automation Anywhere), while architectural specifications (`8-stage pipeline`, `url_hash + content_hash dedup`, `3-agent crews`) reflect exact repository implementations.
 
 ## Deployment
 

@@ -104,6 +104,7 @@ need(existsSync(join(root, 'dist/sitemap.xml')), 'Missing dist/sitemap.xml')
 need(existsSync(join(root, 'dist/llms.txt')), 'Missing dist/llms.txt')
 need(existsSync(join(root, 'dist/.well-known/ard.json')), 'Missing dist/.well-known/ard.json')
 need(existsSync(join(root, 'dist/assets/brand/favicon.svg')), 'Missing dist/assets/brand/favicon.svg')
+need(existsSync(join(root, 'dist/resume/Resume.pdf')), 'Missing dist/resume/Resume.pdf')
 
 if (errors.length) {
   console.error('❌ Verification failed:')

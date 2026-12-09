@@ -10,8 +10,10 @@ import { Link } from '@astryxdesign/core/Link'
 import { SegmentedControl, SegmentedControlItem } from '@astryxdesign/core/SegmentedControl'
 import { Spinner } from '@astryxdesign/core/Spinner'
 import { StatusDot } from '@astryxdesign/core/StatusDot'
-import { Mail } from 'lucide-react'
-import { CERTS, CONTACT_LINKS } from '../../data/sections'
+import { Text } from '@astryxdesign/core/Text'
+import { VStack } from '@astryxdesign/core/VStack'
+import { Mail, FileText } from 'lucide-react'
+import { CERTS, WORKSHOPS, CONTACT_LINKS } from '../../data/sections'
 import contribSnapshot from '../../data/contributions.json'
 import {
   buildHeatmapGrid,
@@ -22,12 +24,21 @@ import { runViewTransition } from '../../utils/viewTransition'
 
 const CONTRIB_ENDPOINT = 'https://github-contributions-api.jogruber.de/v4/MaithreshVaddi-27?y=last'
 const EMAIL_ADDRESS = 'maithreshvaddi16@gmail.com'
+const RESUME_URL = `${import.meta.env.BASE_URL}resume/Resume.pdf`
 const WEEKDAY_LABELS = [
   [1, 'Mon'],
   [3, 'Wed'],
   [5, 'Fri'],
 ]
-const LEVEL_LABELS = ['No commits', 'Light', 'Moderate', 'High', 'Peak sprint']
+const LEVEL_LABELS = ['No commits', 'Light', 'Moderate', 'High', 'Peak']
+const FOOTER_NAV_LINKS = [
+  ['#systems', 'Systems'],
+  ['#workbench', 'Architecture'],
+  ['#automations', 'Automations'],
+  ['#stack', 'Stack'],
+  ['#background', 'Background'],
+  ['#contact', 'Contact'],
+]
 
 export default function BackgroundAndContact() {
   const [contribState, setContribState] = useState(() => ({
@@ -148,6 +159,26 @@ export default function BackgroundAndContact() {
     [contributions, heatmapMode]
   )
 
+  const handleHeatmapKeyDown = (e) => {
+    if (!grid.cells.length) return
+    const currentIdx = hoveredDay ? grid.cells.findIndex((c) => c.date === hoveredDay.date) : -1
+    let nextIdx = -1
+    if (e.key === 'ArrowRight') nextIdx = currentIdx < 0 ? 0 : Math.min(grid.cells.length - 1, currentIdx + 1)
+    else if (e.key === 'ArrowLeft') nextIdx = currentIdx < 0 ? grid.cells.length - 1 : Math.max(0, currentIdx - 1)
+    else if (e.key === 'ArrowDown') nextIdx = currentIdx < 0 ? 0 : Math.min(grid.cells.length - 1, currentIdx + 7)
+    else if (e.key === 'ArrowUp') nextIdx = currentIdx < 0 ? grid.cells.length - 1 : Math.max(0, currentIdx - 7)
+    else if (e.key === 'Home') nextIdx = 0
+    else if (e.key === 'End') nextIdx = grid.cells.length - 1
+    else if (e.key === 'Escape') {
+      setHoveredDay(null)
+      return
+    } else {
+      return
+    }
+    e.preventDefault()
+    setHoveredDay(grid.cells[nextIdx])
+  }
+
   const activeLevel = hoverLevel !== null ? hoverLevel : lockedLevel
   const is90d = viewMode === '90d'
   const windowTotal = is90d ? stats.recent90Total : total
@@ -193,7 +224,9 @@ export default function BackgroundAndContact() {
             <Heading level={2} className="section-title">
               Education &amp; Applied Training
             </Heading>
-            <span className="section-index-meta">KMIT 2023–2027 · 3 credentials</span>
+            <span className="section-index-meta">
+              KMIT 2023–2027 · {CERTS.length} training program · {WORKSHOPS.length} workshops
+            </span>
           </div>
 
           <article className="ledger-entry ledger-entry--spaced">
@@ -203,28 +236,73 @@ export default function BackgroundAndContact() {
                   Keshav Memorial Institute of Technology (KMIT)
                 </Heading>
                 <p className="edu-degree">
-                  B.Tech, Computer Science and Engineering — <strong>CGPA 7.96/10</strong>
+                  B.Tech, Computer Science and Engineering — <strong>CGPA 8.0/10</strong>
                 </p>
-                <p className="edu-courses">
-                  Data Structures &amp; Algorithms · Operating Systems · DBMS · Computer Networks ·
-                  Software Engineering · Cloud Computing (AWS) · Cyber Security
-                </p>
+                <VStack gap={1} className="edu-courses">
+                  <Text size="xsm" color="secondary">
+                    <strong>AI, IR &amp; Data:</strong> Artificial Intelligence · Machine Learning ·
+                    Data Mining · Information Retrieval Systems · Data Visualization
+                  </Text>
+                  <Text size="xsm" color="secondary">
+                    <strong>Core CS &amp; Systems:</strong> Data Structures &amp; Algorithms
+                    (Python, C++, Java) · JavaScript · Operating Systems · DBMS · Automata &amp;
+                    Compiler Design · Computer Networks
+                  </Text>
+                  <Text size="xsm" color="secondary">
+                    <strong>Security &amp; Cloud:</strong> Middleware Technologies · Cloud
+                    Computing (AWS) · Cyber Security &amp; Lab
+                  </Text>
+                </VStack>
               </div>
               <Badge variant="blue" label="Hyderabad, India · 2023–2027" />
             </div>
           </article>
 
-          <div className="editorial-ledger-grid editorial-ledger-grid--three">
+          <div className="workflows-divider">
+            <Divider variant="subtle" />
+          </div>
+
+          <Heading level={3} size="lg" className="editorial-heading">
+            Course &amp; Add-on Training
+          </Heading>
+          <div className={CERTS.length === 1 ? 'ledger-stack' : 'editorial-ledger-grid editorial-ledger-grid--tight'}>
             {CERTS.map((cert) => (
               <article className="ledger-entry" key={cert.title}>
                 <div>
-                  <Heading level={3} size="base" className="editorial-heading">
+                  <Heading level={4} size="base" className="editorial-heading">
                     {cert.title}
                   </Heading>
                   <p className="ledger-body-copy">{cert.body}</p>
                 </div>
                 <div className="chip-row chip-row--flush">
                   {cert.stack.map((tech) => (
+                    <span className="tech-chip" key={tech}>
+                      {tech}
+                    </span>
+                  ))}
+                </div>
+              </article>
+            ))}
+          </div>
+
+          <div className="workflows-divider">
+            <Divider variant="subtle" />
+          </div>
+
+          <Heading level={3} size="lg" className="editorial-heading">
+            Workshops
+          </Heading>
+          <div className="editorial-ledger-grid editorial-ledger-grid--tight">
+            {WORKSHOPS.map((workshop) => (
+              <article className="ledger-entry" key={workshop.title}>
+                <div>
+                  <Heading level={4} size="base" className="editorial-heading">
+                    {workshop.title}
+                  </Heading>
+                  <p className="ledger-body-copy">{workshop.body}</p>
+                </div>
+                <div className="chip-row chip-row--flush">
+                  {workshop.stack.map((tech) => (
                     <span className="tech-chip" key={tech}>
                       {tech}
                     </span>
@@ -240,7 +318,7 @@ export default function BackgroundAndContact() {
         <div className="monograph-container">
           <div className="section-header-row">
             <Heading level={2} className="section-title">
-              Shipped Cadence &amp; Direct Links
+              Commit Activity &amp; Contact
             </Heading>
             <HStack gap={1.5} align="center">
               {isSyncingLive ? (
@@ -279,7 +357,7 @@ export default function BackgroundAndContact() {
                 value={viewMode}
                 onChange={handleViewChange}
                 label="Contribution telemetry view"
-                size="sm"
+                size="md"
               >
                 <SegmentedControlItem value="12m" label="12M Matrix" />
                 <SegmentedControlItem value="90d" label="90D Zoom" />
@@ -298,7 +376,7 @@ export default function BackgroundAndContact() {
               <div className="contrib-metric-tile">
                 <dt className="contrib-metric-label">ACTIVE DAYS</dt>
                 <dd className="contrib-metric-value tabular-metric">{windowActiveDays}d</dd>
-                <dd className="contrib-metric-sub">{activeRatio}% shipping cadence</dd>
+                <dd className="contrib-metric-sub">{activeRatio}% active days</dd>
               </div>
               <div className="contrib-metric-tile">
                 <dt className="contrib-metric-label">LONGEST STREAK</dt>
@@ -373,8 +451,11 @@ export default function BackgroundAndContact() {
                   <svg
                     className={`contrib-svg${is90d ? ' is-zoom' : ''}`}
                     viewBox={`0 0 ${svgWidth} ${svgHeight}`}
+                    tabIndex={0}
                     role="img"
-                    aria-label={`${is90d ? '13-week' : '52-week'} GitHub commit matrix with ${windowTotal} contributions between ${grid.firstDate} and ${grid.lastDate}`}
+                    aria-label={`${is90d ? '13-week' : '52-week'} GitHub commit matrix with ${windowTotal} contributions between ${grid.firstDate} and ${grid.lastDate}. Use arrow keys to inspect individual days.`}
+                    onKeyDown={handleHeatmapKeyDown}
+                    onBlur={() => setHoveredDay(null)}
                   >
                     {grid.monthLabels.map((m) => (
                       <text
@@ -475,6 +556,15 @@ export default function BackgroundAndContact() {
               )
             })}
             <Button
+              label="Resume PDF"
+              variant="secondary"
+              size="md"
+              icon={<Icon icon={FileText} size="sm" />}
+              href={RESUME_URL}
+              target="_blank"
+              rel="noopener noreferrer"
+            />
+            <Button
               label={copiedEmail ? 'Email copied' : 'Copy email'}
               variant="ghost"
               size="md"
@@ -486,19 +576,94 @@ export default function BackgroundAndContact() {
         </div>
       </section>
 
-      <footer className="site-footer">
+      <footer className="site-footer" aria-label="Site footer">
         <div className="monograph-container">
-          <HStack justify="between" align="center" wrap="wrap" gap={2}>
-            <span>Maithresh Vaddi · ~/maithresh · Systems Monograph</span>
-            <HStack gap={3} align="center">
-              <span>Built with React 19 + Astryx</span>
-              <Link href="#top" color="accent" type="code" size="sm">
-                <HStack gap={1} align="center">
-                  <span>Back to top</span>
-                  <Icon icon="arrowUp" size="sm" />
-                </HStack>
-              </Link>
-            </HStack>
+          <div className="footer-grid">
+            <VStack gap={2} className="footer-identity">
+              <Text type="code" size="sm" weight="medium" color="primary">
+                ~/maithresh
+              </Text>
+              <Text size="sm" color="secondary">
+                Maithresh Vaddi — AI/ML &amp; Backend Engineer. Local-first RAG, MCP tool servers,
+                and deterministic backend systems. Hyderabad, India.
+              </Text>
+              <HStack gap={1.5} align="center">
+                <StatusDot variant="accent" label="Open to AI/ML and Backend Engineering internships" />
+                <Text type="code" size="xsm" color="accent">
+                  Open to AI/ML &amp; Backend Internships
+                </Text>
+              </HStack>
+            </VStack>
+
+            <nav className="footer-col" aria-label="Footer section navigation">
+              <Text type="code" size="xsm" color="muted" className="footer-col-label">
+                SECTIONS
+              </Text>
+              <ul className="footer-link-list">
+                {FOOTER_NAV_LINKS.map(([href, label]) => (
+                  <li key={href}>
+                    <Link href={href} color="secondary" size="sm">
+                      {label}
+                    </Link>
+                  </li>
+                ))}
+              </ul>
+            </nav>
+
+            <VStack gap={2} className="footer-col">
+              <Text type="code" size="xsm" color="muted" className="footer-col-label">
+                PROFILES &amp; CONTACT
+              </Text>
+              <ul className="footer-link-list">
+                {CONTACT_LINKS.map(([href, , label]) => {
+                  const isMail = href.startsWith('mailto:')
+                  return (
+                    <li key={label}>
+                      <Link
+                        href={href}
+                        color={isMail ? 'accent' : 'secondary'}
+                        size="sm"
+                        target={isMail ? undefined : '_blank'}
+                        rel={isMail ? undefined : 'noopener noreferrer'}
+                      >
+                        <HStack gap={1} align="center">
+                          <span>{label}</span>
+                          {!isMail && <Icon icon="externalLink" size="xsm" />}
+                        </HStack>
+                      </Link>
+                    </li>
+                  )
+                })}
+                <li>
+                  <Link
+                    href={RESUME_URL}
+                    color="secondary"
+                    size="sm"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                  >
+                    <HStack gap={1} align="center">
+                      <span>Resume (PDF)</span>
+                      <Icon icon="externalLink" size="xsm" />
+                    </HStack>
+                  </Link>
+                </li>
+              </ul>
+            </VStack>
+          </div>
+
+          <Divider variant="subtle" />
+
+          <HStack justify="between" align="center" wrap="wrap" gap={2} className="footer-colophon">
+            <Text size="xsm" color="muted">
+              © 2026 Maithresh Vaddi · Systems Monograph · Built with React 19 &amp; Astryx
+            </Text>
+            <Link href="#top" color="accent" type="code" size="sm">
+              <HStack gap={1} align="center">
+                <span>Back to top</span>
+                <Icon icon="arrowUp" size="sm" />
+              </HStack>
+            </Link>
           </HStack>
         </div>
       </footer>

@@ -2,7 +2,7 @@ import react from '@vitejs/plugin-react'
 import { defineConfig } from 'vite'
 import { cpSync, mkdirSync } from 'node:fs'
 
-const STATIC_ENTRIES = ['assets', '_headers', 'robots.txt', 'sitemap.xml', 'llms.txt', '.well-known']
+const STATIC_ENTRIES = ['assets', 'resume', '_headers', 'robots.txt', 'sitemap.xml', 'llms.txt', '.well-known']
 const BASE = process.env.VITE_BASE || '/'
 const skipOsFiles = (src) => !src.endsWith('/.DS_Store') && !src.endsWith('.DS_Store')
 
@@ -25,7 +25,7 @@ export default defineConfig({
       },
       closeBundle() {
         for (const entry of STATIC_ENTRIES) {
-          if (entry === 'assets' || entry === '.well-known') {
+          if (entry === 'assets' || entry === '.well-known' || entry === 'resume') {
             mkdirSync(`dist/${entry}`, { recursive: true })
             cpSync(entry, `dist/${entry}`, { recursive: true, filter: skipOsFiles })
           } else {

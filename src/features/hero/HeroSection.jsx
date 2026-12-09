@@ -5,13 +5,15 @@ import { HStack } from '@astryxdesign/core/HStack'
 import { VStack } from '@astryxdesign/core/VStack'
 import { Icon } from '@astryxdesign/core/Icon'
 import { StatusDot } from '@astryxdesign/core/StatusDot'
-import { Layers, GitBranch } from 'lucide-react'
+import { Layers, GitBranch, FileText } from 'lucide-react'
 import portraitUrl from '../../../assets/illustrations/terminal-portrait.svg?url'
 
+const RESUME_URL = `${import.meta.env.BASE_URL}resume/Resume.pdf`
+
 const LEDGER = [
-  ['13+', 'Solo-built AI & agentic systems'],
-  ['13+', 'n8n, Make & RPA workflows shipped'],
-  ['7.96', 'B.Tech CSE CGPA · KMIT 2027'],
+  ['6', 'Core AI & agentic systems'],
+  ['13', 'n8n, Make & RPA workflows'],
+  ['8.0', 'B.Tech CSE CGPA · KMIT 2027'],
 ]
 
 export default function HeroSection() {
@@ -21,7 +23,7 @@ export default function HeroSection() {
         <div className="hero-grid">
           <div className="hero-arrive">
             <Heading level={1} className="hero-headline">
-              Verifiable AI systems, <em>built from first principles.</em>
+              Local-first AI systems that <em>verify before they answer.</em>
             </Heading>
 
             <div className="hero-location-line">
@@ -40,9 +42,9 @@ export default function HeroSection() {
             </div>
 
             <p className="hero-copy">
-              Final-year B.Tech CSE engineer at KMIT Hyderabad. I build local-first RAG pipelines,
-              Model Context Protocol (MCP) tool servers, and deterministic backend architectures
-              where models handle only reasoning and every claim stays traceable.
+              Final-year B.Tech CSE student at KMIT Hyderabad. I build local-first RAG pipelines,
+              Model Context Protocol (MCP) tool servers, and deterministic backend services where
+              code owns the rules and model claims stay traceable.
             </p>
 
             <div className="hero-cta-row">
@@ -60,6 +62,15 @@ export default function HeroSection() {
                   size="md"
                   icon={<Icon icon={GitBranch} size="sm" />}
                   href="#workbench"
+                />
+                <Button
+                  label="Resume PDF"
+                  variant="ghost"
+                  size="md"
+                  icon={<Icon icon={FileText} size="sm" />}
+                  href={RESUME_URL}
+                  target="_blank"
+                  rel="noopener noreferrer"
                 />
               </HStack>
             </div>
@@ -82,7 +93,7 @@ export default function HeroSection() {
             <div className="specimen-head">
               <span>SPEC // MV-2027</span>
               <HStack gap={1.5} align="center">
-                <StatusDot variant="accent" label="Portfolio metrics verified" />
+                <StatusDot variant="accent" label="Active" />
                 <span>HYD · 2027</span>
               </HStack>
             </div>
@@ -114,7 +125,7 @@ export default function HeroSection() {
               <HStack justify="between" gap={2} wrap="wrap">
                 <span className="specimen-k">PRINCIPLE</span>
                 <Text size="xsm" color="accent" weight="medium">
-                  Every claim defensible under questioning
+                  Traceable outputs, stated limits
                 </Text>
               </HStack>
             </VStack>
