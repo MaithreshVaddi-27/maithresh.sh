@@ -6,12 +6,12 @@ Built with **React 19**, **Vite 8**, and the **Astryx Design System** (`@astryxd
 
 ## Highlights
 
-- **Hero & Specimen (`HeroSection.jsx`):** Asymmetric editorial hero paired with `SPEC // MV-2027` hardware-spec profile card and Verified Monolith SVG mark.
-- **Featured AI & Agentic Systems (`FeaturedSystems.jsx`):** Six deep-dive systems (`TrustRAG`, `ApplyOS`, `CareerOS-Pro`, `Agentic DocuChat`, `Resume Crew`, `MCP Agents Suite`) plus a 4-item Extended Systems Archive (`Open Skillbook`, `Home Credit LAP Voice Agent`, `AI Game Development Crew`, `F5-TTS Podcast Generator`) with `@formkit/auto-animate` category filtering.
-- **Interactive Architecture Workbench (`ArchitectureWorkbench.jsx`):** 4-tab execution simulator (`TrustRAG`, `DocuChat`, `Resume Crew`, `CareerOS-Pro`) with progressive `document.startViewTransition`, animated SVG signal conduit, and stage-by-stage nominal/recovery trace.
-- **Workflow Automations & Scoped Team ML (`AutomationsAndTeam.jsx`):** Webhook automations across n8n, Make.com, and RPA alongside team systems (`CrimeSleuth`, `SignatureSense`).
-- **Engineering Stack Matrix (`StackMatrix.jsx`):** Four-domain tooling breakdown (`llm.sh`, `automation.sh`, `backend.sh`, `cloud.sh`) backed by implemented repositories.
-- **Education, Training, Workshops, Telemetry & Footer (`BackgroundAndContact.jsx`):** Track-grouped KMIT B.Tech CSE coursework (`CGPA 8.0/10`), `NxtWave` add-on training, 4 Workshops (`Outskill`, `AI 2.0`, `StudyComrade`, `Figma UX`), interactive GitHub telemetry (`12M Matrix`, `90D Zoom`, `Monthly` + arrow-key inspection), and a 3-column Astryx footer.
+- **Hero & Specimen (`HeroSection.jsx`):** Asymmetric editorial hero (`6` core systems, `13` workflows, `8.0` CGPA) with `Resume PDF` access, `SPEC // MV-2027` hardware-spec card, and Verified Monolith SVG mark.
+- **Featured AI & Agentic Systems (`FeaturedSystems.jsx`):** Six systems (`TrustRAG` with 827 tests & RAGTruth 19,999-sentence proxy evaluation, `ApplyOS` dual Rust/Bun engine, `CareerOS-Pro`, `Agentic DocuChat`, `Resume Crew`, `MCP Agents Suite`) plus a 4-item Extended Systems Archive (`Open Skillbook`, `Home Credit LAP Voice Agent`, `AI Game Development Crew`, `F5-TTS Podcast Generator`) with `@formkit/auto-animate` category filtering.
+- **Interactive Architecture Workbench (`ArchitectureWorkbench.jsx`):** 4-tab execution simulator (`TrustRAG`, `DocuChat`, `Resume Crew`, `CareerOS-Pro`) with WAI-ARIA `tablist` semantics, progressive `document.startViewTransition`, animated SVG signal conduit, and stage-by-stage nominal/recovery trace.
+- **Workflow Automations & Scoped Team ML (`AutomationsAndTeam.jsx`):** Direct-linked automations across n8n (`10` workflows), Make.com (`2` workflows), PodEase Pro (`live`), and Automation Anywhere (`rpa`) alongside team systems (`CrimeSleuth`, `SignatureSense`).
+- **Engineering Stack Matrix (`StackMatrix.jsx`):** Balanced four-domain tooling breakdown (`llm.sh`, `automation.sh`, `backend.sh` with `FastAPI` + `Uvicorn`, `cloud.sh`) backed by implemented repositories.
+- **Education, Training, Workshops, Telemetry & Footer (`BackgroundAndContact.jsx`):** Track-grouped KMIT B.Tech CSE coursework (`CGPA 8.0/10`), `NxtWave` add-on training (GenAI/LLM Apps, MCP across Cursor/n8n/Agents, Automations, Python, Adv JS, DSA, MySQL/SQLite, Bootstrap), 4 Workshops (`Outskill`, `AI 2.0 [NxtWave]`, `StudyComrade`, `Figma UX [NxtWave]`), keyboard-accessible GitHub telemetry (`12M Matrix`, `90D Zoom`, `Monthly`), and a 3-column WCAG-compliant Astryx footer.
 - **Discovery & Security:** Machine-readable `/llms.txt` and `/.well-known/ard.json` (ARD manifest), JSON-LD `Person` schema, `robots.txt` + `sitemap.xml`, and Cloudflare `_headers` (`script-src 'self'`, `object-src 'none'`, COOP/CORP, immutable `/assets/*` caching).
 
 ## Branches
@@ -58,7 +58,10 @@ npm run refresh:contributions # Refresh bundled GitHub contribution snapshot
 ├── docs/
 │   ├── README.md                     # Documentation index
 │   ├── SYSTEMS_AUDIT_AND_UPGRADES.md # Design, UX, performance, and accessibility audit report
-│   └── free-deploy-options.md        # Cloudflare Pages & static deployment notes
+│   ├── free-deploy-options.md        # Cloudflare Pages & static deployment notes
+│   └── portfolio-update/             # Phase 1–4 audits, content plans & QA reports
+├── resume/
+│   └── Resume.pdf                    # Compiled resume PDF copied into dist/resume/Resume.pdf
 ├── scripts/
 │   └── refresh-contributions.mjs     # CLI job to update src/data/contributions.json
 ├── src/

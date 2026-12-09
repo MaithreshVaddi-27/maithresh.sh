@@ -30,7 +30,7 @@ export const STACK = [
     icon: 'db',
     chips: [
       'Python', 'TypeScript', 'JavaScript (ES6+)', 'Rust', 'Java', 'C++', 'SQL',
-      'FastAPI', 'Granian', 'Flask', 'Pydantic v2', 'SQLAlchemy', 'Bun · Node.js',
+      'FastAPI', 'Uvicorn', 'Flask', 'Pydantic v2', 'SQLAlchemy', 'Bun · Node.js',
       'MySQL 8', 'MongoDB 7', 'SQLite (FTS5)', 'Redis', 'Pandas · NumPy',
     ],
     note: '26+ LeetCode SQL problems solved — joins, subqueries, aggregations.',
