@@ -1059,8 +1059,9 @@ main {
   overflow-x: auto;
   -webkit-overflow-scrolling: touch;
   padding-bottom: var(--spacing-1);
-  /* Keeps weekday axis labels (svg x=0) clear of the left edge-fade mask */
+  /* Keeps weekday axis labels (svg x=0) and the newest column clear of the edge-fade masks */
   padding-left: 20px;
+  padding-right: 20px;
   mask-image: linear-gradient(to right, transparent, black 16px, black calc(100% - 16px), transparent);
 }
 
@@ -1085,7 +1086,7 @@ main {
 .contrib-axis-label {
   fill: var(--ink-subtle);
   font-family: var(--font-mono);
-  font-size: 9px;
+  font-size: 10px;
 }
 
 .contrib-cell {
@@ -1587,11 +1588,14 @@ button:active:not(.contrib-legend-swatch):not(.contrib-bar-col) {
   .nav-link,
   .brand-mark,
   .mobile-nav-link,
-  .site-footer a,
-  .contrib-metric-tile--interactive {
+  .site-footer a {
     min-height: 44px;
     display: inline-flex;
     align-items: center;
+  }
+
+  .contrib-metric-tile--interactive {
+    min-height: 44px;
   }
 
   .ledger-head button,
