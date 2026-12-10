@@ -73,7 +73,7 @@ export default function Navbar() {
     }
 
     const onResize = () => {
-      if (window.innerWidth > 760) {
+      if (window.innerWidth > 768) {
         setMenuOpen(false)
       }
       onScroll()

@@ -63,12 +63,12 @@ export const PROJECTS = [
         egress is required; MCP server, JWT revocation, SSRF-pinned fetching, and Prometheus{' '}
         <code>/api/v1/metrics</code> come standard. On a frozen 25-query evaluation (single run), the
         full pipeline reached <b>0.92 supported-claim coverage vs 0.68 without recovery</b>.
-        Backed by <b>827 tests</b> across pytest, Vitest, Playwright, and k6.
+        Backed by <b>827 pytest tests</b> across 71 modules, plus Vitest, Playwright, and k6 suites.
       </>
     ),
     metrics: [
       ['8 stages', 'route → answer or abstain'],
-      ['827 tests', '71 pytest modules + E2E · k6'],
+      ['827 pytest tests', '71 modules · + Vitest / E2E / k6'],
       ['0.92 coverage', 'frozen 25-query eval · full pipeline'],
     ],
     stack: [

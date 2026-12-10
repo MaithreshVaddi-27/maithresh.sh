@@ -1484,6 +1484,17 @@ button:active:not(.contrib-legend-swatch):not(.contrib-bar-col) {
   }
 }
 
+/* 761-768px: desktop nav row overflows by up to 5px before the GitHub pill fits. */
+@media (max-width: 768px) {
+  .nav-links {
+    display: none;
+  }
+
+  .mobile-toggle {
+    display: inline-flex;
+  }
+}
+
 @media (max-width: 640px) {
   .workbench-body {
     padding: 18px;
@@ -1599,10 +1610,23 @@ button:active:not(.contrib-legend-swatch):not(.contrib-bar-col) {
   }
 
   .ledger-head button,
+  .ledger-head a,
   .systems-archive-block button,
   .workbench-body button,
   .mobile-toggle button {
     min-height: 44px;
+  }
+
+  /* Astryx Buttons with href render as <a>, so link-buttons need the same floor. */
+  .system-top a,
+  .system-top button,
+  .hero-cta-row a,
+  .hero-cta-row button,
+  .contact-actions a,
+  .contact-actions button {
+    min-height: 44px;
+    display: inline-flex;
+    align-items: center;
   }
 }
 
