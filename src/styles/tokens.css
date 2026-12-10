@@ -35,7 +35,6 @@
   --hairline-strong: var(--color-border-emphasized, #64748b);
   --semantic-warning: var(--color-warning, #fbbf24);
   --semantic-error: var(--color-error, #ef4444);
-  --semantic-success: var(--color-success, #64af4c);
   --signal-track: #1e2534;
   --error-soft: #fca5a5;
   --radius-panel: 10px;

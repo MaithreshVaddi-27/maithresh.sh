@@ -6,7 +6,6 @@ export const AUTOMATIONS = [
     href: 'https://podease-pro.lovable.app',
     body: 'Idea → finished audio file. A Lovable frontend hits a webhook into n8n, which routes the topic through Gemini for script generation, then Murf AI for text-to-speech, returning the audio in the webhook response. Live at podease-pro.lovable.app.',
     stack: ['n8n', 'Gemini API', 'Murf AI', 'Webhooks'],
-    icon: 'mic',
   },
   {
     status: '10 workflows',
@@ -14,7 +13,6 @@ export const AUTOMATIONS = [
     href: 'https://github.com/MaithreshVaddi-27/Ai-Workflow-Automations/tree/main/n8n',
     body: 'The n8n half of the suite: Internship Applier, LinkedIn Job Tracker, News Summarizer, a Telegram Shopping Assistant (Groq Whisper voice input + Redis per-chat memory), Weather Planner, a Learning Path agent that writes study blocks to Google Calendar, and Historical Content Publisher. Chosen over Make.com for branching, code nodes, and LLM agent control.',
     stack: ['n8n', 'Gemini', 'Groq', 'Redis', 'Webhooks'],
-    icon: 'flow',
   },
   {
     status: '2 workflows',
@@ -22,7 +20,6 @@ export const AUTOMATIONS = [
     href: 'https://github.com/MaithreshVaddi-27/Ai-Workflow-Automations/tree/main/make.com',
     body: 'A Google Sheets → Gemini pipeline fanning each article out to LinkedIn, Facebook, and Telegram via a Router module every 15 minutes — built as the Make.com counterpart to the n8n social flow for direct platform comparison — plus a Telegram-triggered AI resume evaluator.',
     stack: ['Make.com', 'Gemini', 'Sheets', 'Telegram'],
-    icon: 'share',
   },
   {
     status: 'rpa',
@@ -30,13 +27,11 @@ export const AUTOMATIONS = [
     href: 'https://github.com/MaithreshVaddi-27/Ai-Workflow-Automations/tree/main/automation-anywhere/email-notification-system',
     body: 'Reads row-by-row from Excel, applies date-diff rules to identify due reminders, sends emails, and writes status back inside a Try-Catch loop so malformed rows never halt the batch. Includes a PDF writeup and demo recording in the repo.',
     stack: ['Automation Anywhere', 'Excel', 'Email'],
-    icon: 'mail',
   },
 ]
 
 export const GROUP_PROJECTS = [
   {
-    file: 'crimesleuth.sh',
     title: 'CrimeSleuth',
     href: 'https://github.com/MaithreshVaddi-27/CrimeSleuth',
     tag: 'team of 4 · forensic case management',
@@ -45,7 +40,6 @@ export const GROUP_PROJECTS = [
     stack: ['React', 'Flask', 'MongoDB', 'YOLO', 'Gemini API'],
   },
   {
-    file: 'signaturesense.sh',
     title: 'SignatureSense',
     href: 'https://github.com/MaithreshVaddi-27/SignatureSense',
     tag: 'team of 4 · signature verification',
@@ -61,7 +55,6 @@ export const GROUP_PROJECTS = [
 
 export const CERTS = [
   {
-    file: 'nxtwave.sh',
     title: 'NxtWave — GenAI, LLM Apps, Automations & Full-Stack Foundations',
     body: 'Completed GenAI & LLM app development (RAG, LangChain agents, MCP across Cursor IDE, n8n, and AI agents, prompt engineering), workflow automations, Python, Advanced JavaScript, DSA, Bootstrap, and MySQL/SQLite (schema design, joins, BCNF normalization).',
     stack: ['GenAI / LLM Apps', 'MCP (Cursor · n8n · Agents)', 'Automations', 'Python', 'Advanced JS', 'DSA', 'MySQL / SQLite', 'Bootstrap'],
@@ -70,25 +63,21 @@ export const CERTS = [
 
 export const WORKSHOPS = [
   {
-    file: 'outskill.sh',
     title: 'Outskill AI Mastermind — Applied AI Builds',
     body: 'Custom GPTs, Claude Artifacts, and rapid AI prototypes across early workflows.',
     stack: ['Custom GPTs', 'Claude Artifacts', 'Rapid prototyping'],
   },
   {
-    file: 'ai-2.0-workshop.sh',
     title: 'AI 2.0 Mega Workshop (NxtWave) — Product & Prompting',
     body: 'RACEF and chain-of-thought prompting applied to MVP scoping, TAM/SAM/SOM sizing, personas, and landing-page prototypes.',
     stack: ['RACEF / CoT', 'MVP Scoping', 'TAM / SAM / SOM', 'Personas'],
   },
   {
-    file: 'studycomrade.sh',
     title: 'StudyComrade Workshop — Data Analytics',
     body: 'Exploratory data analysis (EDA) and visualization on an Amazon e-commerce dataset.',
     stack: ['Python', 'Pandas', 'Matplotlib'],
   },
   {
-    file: 'figma-ola.sh',
     title: 'Figma UX Design Workshop (NxtWave) — Ola Case Study',
     body: 'Discover → Define → Design across Uber, Rapido, and Ola: problem framing, journeys, information architecture, and low- to high-fidelity wireframes.',
     stack: ['Figma', 'Competitor Audit', 'User Journeys', 'Wireframing'],
@@ -96,10 +85,10 @@ export const WORKSHOPS = [
 ]
 
 export const CONTACT_LINKS = [
-  ['mailto:maithreshvaddi16@gmail.com?subject=Internship%20opportunity%20—%20via%20maithresh.pages.dev', 'mail', 'maithreshvaddi16@gmail.com'],
-  ['https://www.linkedin.com/in/maithreshvaddi/', 'linkedin', 'LinkedIn'],
-  ['https://github.com/MaithreshVaddi-27', 'github', 'GitHub'],
-  ['https://leetcode.com/u/MaithreshV/', 'code', 'LeetCode'],
-  ['https://www.hackerrank.com/profile/maithreshvaddi16', 'shield', 'HackerRank'],
+  ['mailto:maithreshvaddi16@gmail.com?subject=Internship%20opportunity%20—%20via%20maithresh.pages.dev', 'maithreshvaddi16@gmail.com'],
+  ['https://www.linkedin.com/in/maithreshvaddi/', 'LinkedIn'],
+  ['https://github.com/MaithreshVaddi-27', 'GitHub'],
+  ['https://leetcode.com/u/MaithreshV/', 'LeetCode'],
+  ['https://www.hackerrank.com/profile/maithreshvaddi16', 'HackerRank'],
 ]
 

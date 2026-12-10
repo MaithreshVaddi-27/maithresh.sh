@@ -18,7 +18,7 @@ export default class ErrorBoundary extends Component {
   render() {
     if (this.state.hasError) {
       return (
-        <section className="mono-section">
+        <section className="mono-section" role="alert">
           <div className="monograph-container">
             <VStack gap={3} align="start" className="error-fallback-panel">
               <Heading level={2} className="editorial-heading">

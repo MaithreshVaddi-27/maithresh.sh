@@ -37,10 +37,10 @@ export default function ArchitectureWorkbench() {
   }
 
   return (
-    <section id="workbench" className="mono-section">
+    <section id="workbench" className="mono-section" aria-labelledby="workbench-title">
       <div className="monograph-container">
         <div className="section-header-row">
-          <Heading level={2} className="section-title">
+          <Heading level={2} id="workbench-title" className="section-title">
             Pipeline Paths &amp; Design Trade-offs
           </Heading>
           <span className="section-index-meta">Interactive pipeline trace</span>

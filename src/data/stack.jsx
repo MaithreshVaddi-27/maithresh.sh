@@ -1,8 +1,6 @@
 export const STACK = [
   {
-    file: 'llm.sh',
     title: 'LLM / Agentic AI',
-    icon: 'brain',
     accent: ['LangChain', 'LangGraph', 'CrewAI'],
     chips: [
       'LangChain', 'LangGraph', 'CrewAI',
@@ -14,9 +12,7 @@ export const STACK = [
     note: 'Deterministic code owns routing, deduplication, and hard eligibility gates; LLMs handle bounded reasoning and grounded explanation.',
   },
   {
-    file: 'automation.sh',
     title: 'Automation & Voice',
-    icon: 'bolt',
     chips: [
       'n8n (agentic + Redis memory)', 'Make.com', 'Automation Anywhere (RPA)',
       'Webhooks · REST APIs', 'Retell AI', 'F5-TTS', 'Groq Whisper',
@@ -25,9 +21,7 @@ export const STACK = [
     note: '13 workflow automations across n8n, Make.com, and RPA plus bilingual Retell AI phone screening and F5-TTS speech cloning.',
   },
   {
-    file: 'backend.sh',
     title: 'Backend & Data',
-    icon: 'db',
     chips: [
       'Python', 'TypeScript', 'JavaScript (ES6+)', 'SQL',
       'FastAPI', 'Uvicorn', 'Flask', 'Pydantic', 'SQLAlchemy', 'Node.js',
@@ -36,9 +30,7 @@ export const STACK = [
     note: 'Java and C++ are DSA coursework; shipped work is Python and TypeScript services. SQL across coursework and backend projects — joins, subqueries, aggregations.',
   },
   {
-    file: 'cloud.sh',
     title: 'ML, Testing & Tooling',
-    icon: 'cloud',
     chips: [
       'PyTorch', 'TensorFlow / Keras', 'Scikit-learn', 'YOLO',
       'pytest', 'Vitest', 'Playwright', 'k6', 'Ruff · oxlint',

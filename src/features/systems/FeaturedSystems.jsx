@@ -33,10 +33,10 @@ export default function FeaturedSystems() {
   const filteredArchive = MORE_PROJECTS.filter((item) => matchesFilter(item, archiveFilter))
 
   return (
-    <section id="systems" className="mono-section">
+    <section id="systems" className="mono-section" aria-labelledby="systems-title">
       <div className="monograph-container">
         <div className="section-header-row">
-          <Heading level={2} className="section-title">
+          <Heading level={2} id="systems-title" className="section-title">
             Featured AI &amp; Agentic Systems
           </Heading>
           <span className="section-index-meta">
@@ -126,11 +126,12 @@ export default function FeaturedSystems() {
               endContent={<Icon icon={showArchive ? 'arrowUp' : 'chevronDown'} size="sm" />}
               onClick={() => setShowArchive((prev) => !prev)}
               aria-expanded={showArchive}
+              aria-controls="systems-archive-reveal"
             />
           </HStack>
 
           {showArchive && (
-            <div className="archive-reveal">
+            <div className="archive-reveal" id="systems-archive-reveal">
               <HStack gap={1.5} wrap="wrap" role="group" aria-label="Filter archive by category">
                 {ARCHIVE_FILTERS.map(([key, label]) => (
                   <Button

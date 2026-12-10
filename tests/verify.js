@@ -37,7 +37,7 @@ const required = [
   'src/features/stack/StackMatrix.jsx',
   'src/features/workflows/AutomationsAndTeam.jsx',
   'src/features/background/BackgroundAndContact.jsx',
-  'src/data/content.jsx',
+  'src/data/content.js',
 ]
 required.forEach((f) => need(existsSync(join(root, f)), `Missing ${f}`))
 

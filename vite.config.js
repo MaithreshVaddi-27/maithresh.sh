@@ -11,6 +11,17 @@ export default defineConfig({
   plugins: [
     react(),
     {
+      // CSP meta fallback for hosts without _headers support (GitHub Pages
+      // mirror). Build-only so Vite dev/HMR is unaffected; on Cloudflare the
+      // _headers CSP intersects with this identical policy.
+      name: 'build-csp-meta',
+      apply: 'build',
+      transformIndexHtml(html) {
+        const csp = `<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; font-src 'self' data:; img-src 'self' data: blob:; connect-src 'self' https://github-contributions-api.jogruber.de; object-src 'none'; base-uri 'self'; form-action 'self' mailto:">`
+        return html.replace('</head>', `${csp}\n</head>`)
+      },
+    },
+    {
       name: 'copy-static-and-external-links',
       transformIndexHtml: {
         order: 'post',

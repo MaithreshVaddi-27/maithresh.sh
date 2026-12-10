@@ -7,8 +7,7 @@ import { Icon } from '@astryxdesign/core/Icon'
 import { StatusDot } from '@astryxdesign/core/StatusDot'
 import { Layers, GitBranch, FileText } from 'lucide-react'
 import portraitUrl from '../../../assets/illustrations/terminal-portrait.svg?url'
-
-const RESUME_URL = `${import.meta.env.BASE_URL}resume/Resume.pdf`
+import { RESUME_URL } from '../../data/content.js'
 
 const LEDGER = [
   ['5', 'Core AI & agentic systems'],
@@ -18,11 +17,11 @@ const LEDGER = [
 
 export default function HeroSection() {
   return (
-    <section id="top" className="hero-section">
+    <section id="top" className="hero-section" aria-labelledby="hero-title">
       <div className="monograph-container">
         <div className="hero-grid">
           <div className="hero-arrive">
-            <Heading level={1} className="hero-headline">
+            <Heading level={1} id="hero-title" className="hero-headline">
               Local-first AI systems that <em>verify before they answer.</em>
             </Heading>
 
@@ -65,6 +64,7 @@ export default function HeroSection() {
                 />
                 <Button
                   label="Resume PDF"
+                  aria-label="Resume PDF (opens in new tab)"
                   variant="ghost"
                   size="md"
                   icon={<Icon icon={FileText} size="sm" />}

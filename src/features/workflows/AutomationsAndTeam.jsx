@@ -10,10 +10,10 @@ import { AUTOMATIONS, GROUP_PROJECTS } from '../../data/sections'
 
 export default function AutomationsAndTeam() {
   return (
-    <section id="automations" className="mono-section">
+    <section id="automations" className="mono-section" aria-labelledby="automations-title">
       <div className="monograph-container">
         <div className="section-header-row">
-          <Heading level={2} className="section-title">
+          <Heading level={2} id="automations-title" className="section-title">
             Workflow Automations &amp; Scoped Team ML
           </Heading>
           <span className="section-index-meta">13 workflows · 2 team systems</span>

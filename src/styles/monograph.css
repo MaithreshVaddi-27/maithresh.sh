@@ -54,10 +54,12 @@
   pointer-events: none;
 }
 
-@supports (animation-timeline: scroll()) {
-  .header-progress {
-    animation: scroll-progress linear both;
-    animation-timeline: scroll(root block);
+@media (prefers-reduced-motion: no-preference) {
+  @supports (animation-timeline: scroll()) {
+    .header-progress {
+      animation: scroll-progress linear both;
+      animation-timeline: scroll(root block);
+    }
   }
 }
 
@@ -494,7 +496,7 @@ main {
 }
 
 .signal-pulse.is-tracing {
-  animation: signal-draw 620ms var(--ease-editorial) forwards;
+  animation: signal-draw var(--duration-signal) var(--ease-editorial) forwards;
 }
 
 .signal-pulse.is-warn {
@@ -841,11 +843,6 @@ main {
   gap: var(--spacing-5);
 }
 
-.editorial-ledger-grid--three {
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  column-gap: var(--spacing-7);
-}
-
 .ledger-entry {
   border-top: 1px solid var(--hairline);
   padding-top: var(--spacing-5);
@@ -1009,11 +1006,20 @@ main {
 }
 
 .contrib-metric-tile--interactive {
+  cursor: pointer;
+  transition: background-color var(--duration-snap) var(--ease-editorial);
+}
+
+.contrib-peak-button {
   appearance: none;
   border: 0;
-  cursor: pointer;
+  padding: 0;
+  margin: 0;
+  background: transparent;
+  font: inherit;
   color: inherit;
-  transition: background-color var(--duration-snap) var(--ease-editorial);
+  cursor: pointer;
+  text-align: left;
 }
 
 .contrib-metric-tile--interactive:hover,
@@ -1054,6 +1060,8 @@ main {
   overflow-x: auto;
   -webkit-overflow-scrolling: touch;
   padding-bottom: var(--spacing-1);
+  /* Keeps weekday axis labels (svg x=0) clear of the left edge-fade mask */
+  padding-left: 20px;
   mask-image: linear-gradient(to right, transparent, black 16px, black calc(100% - 16px), transparent);
 }
 
@@ -1107,9 +1115,6 @@ main {
 .contrib-cell.is-highlighted {
   stroke: var(--cobalt-300);
   stroke-width: 1.4;
-}
-
-.contrib-cell:hover {
   transform: scale(1.18);
 }
 
@@ -1162,7 +1167,7 @@ main {
   background: var(--contrib-2);
   border-radius: 4px 4px 0 0;
   transform-origin: bottom;
-  animation: contrib-bar-rise 420ms var(--ease-editorial) both;
+  animation: contrib-bar-rise var(--duration-trace) var(--ease-editorial) both;
   animation-delay: calc(var(--bar, 0) * 32ms);
   transition: background-color var(--duration-snap) var(--ease-editorial);
 }
@@ -1431,8 +1436,7 @@ button:active:not(.contrib-legend-swatch):not(.contrib-bar-col) {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 
-  .editorial-ledger-grid,
-  .editorial-ledger-grid--three {
+  .editorial-ledger-grid {
     grid-template-columns: 1fr;
   }
 }
@@ -1500,12 +1504,6 @@ button:active:not(.contrib-legend-swatch):not(.contrib-bar-col) {
   .contrib-bars {
     grid-template-columns: repeat(6, minmax(0, 1fr));
     row-gap: 14px;
-  }
-
-  .specimen-portrait img {
-    width: 100%;
-    max-width: 340px;
-    height: auto;
   }
 
   .hero-location-line {
@@ -1635,6 +1633,15 @@ button:active:not(.contrib-legend-swatch):not(.contrib-bar-col) {
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;
+  }
+
+  /* Covers Astryx-internal keyframes (status pulse, skeleton shimmer, spinner)
+     that the class list below cannot reach; fills hold end states instantly. */
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
   }
 
   *,

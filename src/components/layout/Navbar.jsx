@@ -21,7 +21,8 @@ const LINKS = [
 function scrollAndFocusSection(href) {
   const target = document.querySelector(href)
   if (!target) return false
-  target.scrollIntoView({ behavior: 'smooth' })
+  const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches
+  target.scrollIntoView({ behavior: reduceMotion ? 'auto' : 'smooth' })
   if (!target.hasAttribute('tabindex')) target.setAttribute('tabindex', '-1')
   target.focus({ preventScroll: true })
   return true
@@ -38,13 +39,14 @@ export default function Navbar() {
     let rafId = 0
     const supportsScrollTimeline =
       typeof CSS !== 'undefined' && CSS.supports('animation-timeline: scroll()')
+    const motionMq = window.matchMedia('(prefers-reduced-motion: reduce)')
 
     const updateActive = () => {
       rafId = 0
       const scrollY = window.scrollY
       setIsScrolled(scrollY > 16)
 
-      if (!supportsScrollTimeline) {
+      if (!supportsScrollTimeline && !motionMq.matches) {
         const maxScroll = Math.max(1, document.documentElement.scrollHeight - window.innerHeight)
         const ratio = Math.min(1, Math.max(0, scrollY / maxScroll))
         headerRef.current?.style.setProperty('--scroll-progress', ratio.toFixed(4))
@@ -82,7 +84,7 @@ export default function Navbar() {
     window.addEventListener('resize', onResize, { passive: true })
 
     const mainEl = document.getElementById('main')
-    const observer = mainEl ? new MutationObserver(updateActive) : null
+    const observer = mainEl ? new MutationObserver(onScroll) : null
     if (observer && mainEl) {
       observer.observe(mainEl, { childList: true, subtree: true })
     }
@@ -147,7 +149,15 @@ export default function Navbar() {
                     prefetchSection(loaderKey)
                     if (!document.querySelector(href)) {
                       window.setTimeout(
-                        () => document.querySelector(href)?.scrollIntoView({ behavior: 'smooth' }),
+                        () =>
+                          document
+                            .querySelector(href)
+                            ?.scrollIntoView({
+                              behavior: window.matchMedia('(prefers-reduced-motion: reduce)')
+                                .matches
+                                ? 'auto'
+                                : 'smooth',
+                            }),
                         400
                       )
                     }
@@ -169,6 +179,7 @@ export default function Navbar() {
             <span className="nav-github-desktop">
               <Button
                 label="GitHub"
+                aria-label="GitHub profile (opens in new tab)"
                 variant="secondary"
                 size="sm"
                 endContent={<Icon icon="externalLink" size="sm" />}
@@ -185,7 +196,7 @@ export default function Navbar() {
                 icon={<Icon icon={menuOpen ? 'close' : 'menu'} size="sm" />}
                 onClick={() => setMenuOpen((prev) => !prev)}
                 aria-expanded={menuOpen}
-                aria-controls="mobile-nav-drawer"
+                aria-controls={menuOpen ? 'mobile-nav-drawer' : undefined}
               />
             </span>
           </div>
