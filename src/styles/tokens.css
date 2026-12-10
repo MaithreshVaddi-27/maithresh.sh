@@ -39,6 +39,9 @@
   --signal-track: #1e2534;
   --error-soft: #fca5a5;
   --radius-panel: 10px;
+  --section-pad: 68px;
+  --section-pad-sm: 52px;
+  --container-pad-sm: 18px;
   --ink-primary: var(--color-text-primary, #f4f2ed);
   --ink-secondary: var(--color-text-secondary, #a1a8b5);
   --ink-body: #b8bfcc;
@@ -97,7 +100,7 @@ a {
   width: 100%;
   max-width: 1180px;
   margin-inline: auto;
-  padding-inline: 28px;
+  padding-inline: var(--spacing-7);
 }
 
 .skip-link {

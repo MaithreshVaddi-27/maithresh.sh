@@ -16,10 +16,13 @@ export const BackgroundAndContact = lazy(importers.background)
 
 const warmed = new Set()
 
-/** Prefetch a lazy section chunk once, skipping on Save-Data connections. */
+/** Prefetch a lazy section chunk once, skipping on Save-Data or slow (2G) connections. */
 export function prefetchSection(key) {
-  if (typeof navigator !== 'undefined' && navigator.connection?.saveData) {
-    return
+  if (typeof navigator !== 'undefined') {
+    const conn = navigator.connection
+    if (conn?.saveData || conn?.effectiveType === 'slow-2g' || conn?.effectiveType === '2g') {
+      return
+    }
   }
   const load = importers[key]
   if (!load || warmed.has(key)) {
