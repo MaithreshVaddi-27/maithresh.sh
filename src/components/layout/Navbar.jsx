@@ -182,7 +182,7 @@ export default function Navbar() {
             <span className="nav-availability">
               <HStack gap={1.5} align="center">
                 <StatusDot variant="accent" label="Availability" />
-                <span className="nav-status-label">Open to Internships</span>
+                <span className="nav-status-label">Open to Full-time &amp; Internships</span>
               </HStack>
             </span>
             <span className="nav-github-desktop">

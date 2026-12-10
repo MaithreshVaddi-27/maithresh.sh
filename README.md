@@ -1,6 +1,6 @@
 # ~/maithresh — Systems Monograph Portfolio
 
-Engineering portfolio for **Maithresh Vaddi** (AI Engineer, Generative AI Engineer, Agentic AI Engineer, Backend Engineer) — live at **[`https://maithresh.pages.dev/`](https://maithresh.pages.dev/)**. Open to AI, Generative AI, Agentic AI and Backend internships — Hyderabad first, then Visakhapatnam, Vijayawada, Bengaluru and the rest of South India, on-site, hybrid, or remote.
+Engineering portfolio for **Maithresh Vaddi** (AI Engineer, Generative AI Engineer, Agentic AI Engineer, Backend Engineer) — live at **[`https://maithresh.pages.dev/`](https://maithresh.pages.dev/)**. Open to full-time and internship opportunities in AI, Generative AI, Agentic AI and Backend — Hyderabad first, then Visakhapatnam, Vijayawada, Bengaluru and the rest of South India, on-site, hybrid, or remote.
 
 Built with **React**, **Vite**, and the **Astryx Design System** (`@astryxdesign/core`, `@astryxdesign/theme-neutral`, `@formkit/auto-animate`, `lucide-react`) in the **Systems Monograph** visual system: Newsreader Variable optical serif headings, self-hosted Inter & JetBrains Mono, and Cobalt Blue accents (`#2563eb` / `#60a5fa`) on warm obsidian (`#0b0d11`).
 

@@ -254,7 +254,7 @@ export default function BackgroundAndContact() {
           </div>
           <p className="section-subtitle">
             {total} contributions {isLive ? 'loaded live from GitHub' : 'in the local snapshot'} (as
-            of {fetchedAt}). Open to AI, Generative AI, Agentic AI and Backend internships —
+            of {fetchedAt}). Open to full-time and internship opportunities in AI, Generative AI, Agentic AI and Backend —
             Hyderabad first, then Visakhapatnam, Vijayawada, Bengaluru and the rest of South
             India, on-site, hybrid, or remote.
           </p>

@@ -35,7 +35,7 @@ export default function SiteFooter() {
             <HStack gap={1.5} align="center">
               <StatusDot variant="accent" label="Availability" />
               <Text type="code" size="xsm" color="accent">
-                Open to AI/ML &amp; Backend Internships
+                Open to Full-time &amp; Internships
               </Text>
             </HStack>
           </VStack>

@@ -85,7 +85,7 @@ export const WORKSHOPS = [
 ]
 
 export const CONTACT_LINKS = [
-  ['mailto:maithreshvaddi16@gmail.com?subject=Internship%20opportunity%20—%20via%20maithresh.pages.dev', 'maithreshvaddi16@gmail.com'],
+  ['mailto:maithreshvaddi16@gmail.com?subject=Full-time%20%2F%20Internship%20opportunity%20—%20via%20maithresh.pages.dev', 'maithreshvaddi16@gmail.com'],
   ['https://www.linkedin.com/in/maithreshvaddi/', 'LinkedIn'],
   ['https://github.com/MaithreshVaddi-27', 'GitHub'],
   ['https://leetcode.com/u/MaithreshV/', 'LeetCode'],

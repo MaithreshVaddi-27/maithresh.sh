@@ -36,7 +36,7 @@ export default function HeroSection() {
             <div className="hero-mobile-badge">
               <HStack gap={1.5} align="center">
                 <StatusDot variant="accent" label="Availability" />
-                <span className="nav-status-label">Open to Internships</span>
+                <span className="nav-status-label">Open to Full-time &amp; Internships</span>
               </HStack>
             </div>
 

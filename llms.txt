@@ -1,6 +1,6 @@
 # Maithresh Vaddi — AI · Generative AI · Agentic AI & Backend Engineer
 
-> Portfolio of Maithresh Vaddi (B.Tech CSE, KMIT Hyderabad, 2027, CGPA 8.0/10). 5 core AI/agentic systems and 13 automation workflows covering local-first RAG verification, Model Context Protocol (MCP) tool orchestration, and deterministic backend pipelines. Open to AI, Generative AI, Agentic AI and Backend internships — Hyderabad first, then Visakhapatnam, Vijayawada, Bengaluru and the rest of South India, on-site, hybrid, or remote.
+> Portfolio of Maithresh Vaddi (B.Tech CSE, KMIT Hyderabad, 2027, CGPA 8.0/10). 5 core AI/agentic systems and 13 automation workflows covering local-first RAG verification, Model Context Protocol (MCP) tool orchestration, and deterministic backend pipelines. Open to full-time and internship opportunities in AI, Generative AI, Agentic AI and Backend — Hyderabad first, then Visakhapatnam, Vijayawada, Bengaluru and the rest of South India, on-site, hybrid, or remote.
 
 ## Primary Links
 
