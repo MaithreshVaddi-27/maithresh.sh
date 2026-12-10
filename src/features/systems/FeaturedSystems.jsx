@@ -134,6 +134,7 @@ export default function FeaturedSystems() {
                     label={label}
                     variant={archiveFilter === key ? 'primary' : 'ghost'}
                     size="sm"
+                    aria-pressed={archiveFilter === key}
                     onClick={() => setArchiveFilter(key)}
                   />
                 ))}

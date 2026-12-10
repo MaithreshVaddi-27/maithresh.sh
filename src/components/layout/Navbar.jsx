@@ -84,7 +84,10 @@ export default function Navbar() {
   useEffect(() => {
     if (!menuOpen) return undefined
     const onKeyDown = (e) => {
-      if (e.key === 'Escape') setMenuOpen(false)
+      if (e.key === 'Escape') {
+        setMenuOpen(false)
+        headerRef.current?.querySelector('.mobile-toggle button')?.focus()
+      }
     }
     const onPointerDown = (e) => {
       if (headerRef.current && !headerRef.current.contains(e.target)) {
@@ -136,8 +139,8 @@ export default function Navbar() {
           <div className="nav-actions">
             <span className="nav-availability">
               <HStack gap={1.5} align="center">
-                <StatusDot variant="accent" label="Available for AI/ML internships" />
-                <span className="nav-status-label">Open to AI/ML Internships</span>
+                <StatusDot variant="accent" label="Availability" />
+                <span className="nav-status-label">Open to Internships</span>
               </HStack>
             </span>
             <span className="nav-github-desktop">
@@ -159,13 +162,14 @@ export default function Navbar() {
                 icon={<Icon icon={menuOpen ? 'close' : 'menu'} size="sm" />}
                 onClick={() => setMenuOpen((prev) => !prev)}
                 aria-expanded={menuOpen}
+                aria-controls="mobile-nav-drawer"
               />
             </span>
           </div>
         </nav>
 
         {menuOpen && (
-          <div className="mobile-drawer">
+          <div className="mobile-drawer" id="mobile-nav-drawer">
             <VStack gap={2} paddingBlock={3}>
               {LINKS.map(([href, label, loaderKey]) => (
                 <a

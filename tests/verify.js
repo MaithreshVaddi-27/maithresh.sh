@@ -88,9 +88,19 @@ const srcFiles = []
 })('src')
 
 const stripComments = (t) => t.replace(/\/\*[\s\S]*?\*\//g, '').replace(/(^|[^:])\/\/.*$/gm, '$1')
+const anchorIds = new Set()
+const anchorHrefs = new Set()
 for (const rel of srcFiles) {
   const body = stripComments(read(rel))
   need(!/["'`]\/assets\//.test(body), `${rel} hardcodes "/assets/..." — import assets via Vite`)
+  for (const m of body.matchAll(/\bid="([^"]+)"/g)) anchorIds.add(m[1])
+  for (const m of body.matchAll(/["']#([a-z][a-z-]*)["']/g)) {
+    if (/^[0-9a-f]{3,8}$/i.test(m[1])) continue // hex colour, not an anchor
+    anchorHrefs.add(m[1])
+  }
+}
+for (const target of anchorHrefs) {
+  need(anchorIds.has(target), `Anchor "#${target}" has no matching id="..." in src`)
 }
 
 need(existsSync(join(root, 'dist/index.html')), 'Missing dist/index.html — run vite build first')

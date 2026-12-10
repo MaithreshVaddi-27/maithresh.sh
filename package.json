@@ -14,6 +14,7 @@
     "preview": "vite preview",
     "lint": "oxlint src",
     "verify": "node tests/verify.js",
+    "test": "node --test tests/contribStats.test.js",
     "deploy:check": "npm run lint && npm run build && npx astryx doctor --built dist",
     "deploy": "npm run deploy:check && wrangler pages deploy dist --branch=main",
     "deploy:preview": "npm run deploy:check && wrangler pages deploy dist --branch=preview",

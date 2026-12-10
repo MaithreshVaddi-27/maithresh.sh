@@ -592,7 +592,7 @@ export default function BackgroundAndContact() {
                 on-site, hybrid, or remote.
               </Text>
               <HStack gap={1.5} align="center">
-                <StatusDot variant="accent" label="Open to AI/ML and Backend Engineering internships" />
+                <StatusDot variant="accent" label="Availability" />
                 <Text type="code" size="xsm" color="accent">
                   Open to AI/ML &amp; Backend Internships
                 </Text>

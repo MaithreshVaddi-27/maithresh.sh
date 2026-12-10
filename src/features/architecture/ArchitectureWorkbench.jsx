@@ -53,11 +53,21 @@ export default function ArchitectureWorkbench() {
         <div className="workbench-frame">
           <TabList value={activeId} onChange={handleTabChange} role="tablist" hasDivider overflow="auto">
             {PANES.map((p) => (
-              <Tab key={p.id} value={p.id} label={`${p.index} · ${p.tab}`} />
+              <Tab
+                key={p.id}
+                value={p.id}
+                label={`${p.index} · ${p.tab}`}
+                panelId={`workbench-panel-${p.id}`}
+              />
             ))}
           </TabList>
 
-          <div className="workbench-body" key={pane.id}>
+          <div
+            className="workbench-body"
+            key={pane.id}
+            id={`workbench-panel-${pane.id}`}
+            role="tabpanel"
+          >
             <HStack justify="between" align="center" wrap="wrap" gap={2}>
               <div>
                 <div className="stage-code">{pane.sub}</div>
@@ -76,6 +86,7 @@ export default function ArchitectureWorkbench() {
                     variant={simMode === modeKey ? 'primary' : 'secondary'}
                     size="sm"
                     icon={<Icon icon={Play} size="sm" />}
+                    aria-pressed={simMode === modeKey}
                     onClick={() => setSimMode((prev) => (prev === modeKey ? null : modeKey))}
                   />
                 ))}
