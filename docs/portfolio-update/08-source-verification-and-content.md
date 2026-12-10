@@ -10,7 +10,7 @@ Date: 2026-12-10 · Cycle per master task: capability discovery → source inspe
 | Playwright MCP, Lightpanda MCP, Scrapling MCP | Available in catalog; not needed once Brave worked |
 | `gh` CLI | Authenticated as `MaithreshVaddi-27` (repo/workflow/read:org) — used for live GitHub profile + repo list + profile README |
 | Astryx skill + `npx astryx` | Loaded skill instructions; `astryx doctor --built dist` run (§08 engineering report) |
-| LinkedIn | **Unavailable** — `https://www.linkedin.com/in/maithreshvaddi/` returns HTTP 999 (login wall). Nothing about LinkedIn was guessed; headline/skills on LinkedIn itself remain unverified this cycle |
+| LinkedIn | **Verified read-only on continuation** via the logged-in Brave profile (plain HTTP fetch returns 999; no profile changes made). See "LinkedIn (verified read-only)" below |
 | Local `My-Work/` | `My-Work/Github-repos/` (19 repos) + `NXT-learn/` PDFs + `Syallabus-kmit/` PDFs + `Workshop/` — all inspected read-only |
 
 ## Claim-by-claim verification (portfolio copy vs source)
@@ -32,7 +32,7 @@ Date: 2026-12-10 · Cycle per master task: capability discovery → source inspe
 
 1. **ApplyOS stays excluded.** Commit `c6a5686` (owner, today) deliberately removed it from featured systems, meta, llms.txt, ARD, README and assets. It remains public on GitHub (Rust `applyos-rs` + Bun TS, 16 providers) but is **not** re-added; "5 core systems" counts remain correct. This overrides the older `01`/`02`/`03` cycle plans that had featured it.
 2. **GitHub profile drift — flagged only, not edited.** `MaithreshVaddi-27/MaithreshVaddi-27` README proof strip still says "6 featured projects, about 1,200 tests" (portfolio now: 5 featured; 827+261+102+52+86 = 1,328 counted checks across the five, scopes differ). Owner to update manually.
-3. **LinkedIn — flagged only.** Unverifiable via fetch (999). Portfolio title/availability wording was unified in `c6a5686` to match LinkedIn's trio + Backend; treat LinkedIn itself as owner-maintained.
+3. **LinkedIn — verified read-only on continuation; edits flagged only.** See below. No LinkedIn changes were made.
 
 ## Content changes made (only these)
 
@@ -46,7 +46,17 @@ Rationale: 827 is verified as the pytest-function count; the total incl. JS suit
 
 - **Resume PDF** (`resume/Resume.pdf`, built Dec 9): headline reads "GenAI & Agentic AI Developer | AI/ML | Data & Automation" — differs from the portfolio's unified title; omits Open Skillbook and ApplyOS; contains a phone number on a public URL. Regenerating the resume is outside this repo's build (no source .tex in-tree — only `resume/README.md` placement note). Owner call.
 - **GitHub profile README** proof strip (above).
-- **LinkedIn headline/skills** (unverifiable, above).
+- **LinkedIn** (see verification below): headline omits "Backend" (portfolio title includes it); no Education/Experience/Skills sections exist on the profile; About claims the four MCP agents "run locally (Ollama, llama.cpp, MLX)" — unsupported by those repos' READMEs (zero mentions; they are Gemini-API agents). All owner-manual.
+
+## LinkedIn (verified read-only on continuation)
+
+Read via the logged-in Brave profile; **no edits made** (flag-only decision stands). Full a11y-tree headings on the profile: About, Featured, Activity (+ Dashboard/private) — **there are no Education, Experience, or Skills sections**; education appears only as the top-card institution (Keshav Memorial Institute of Technology) and in About prose.
+
+- **Headline:** "AI Engineer · Generative AI Engineer · Agentic AI Engineer | RAG, LangGraph, MCP, Python, FastAPI | KMIT CSE ’27 | Open to AI/ML internships · Hyderabad / Remote" — consistent with the portfolio title except the portfolio adds "Backend Engineer" and spells out Visakhapatnam/Vijayawada/Bengaluru (LinkedIn's Open-to-work card: "Hyderabad +3 more · On-site · Hybrid · Remote", which matches in substance).
+- **About — consistent with portfolio/source:** final-year KMIT 2027 CGPA 8.0/10; TrustRAG claim-level verification, SHA-256, ≤2 recovery retries, frozen 25-query single run Sep 2026, 0.68 → 0.92; CareerOS-Pro five APIs + deterministic rules, LLM explains only rule-approved matches, human reviews; DocuChat page citations; Resume Crew no unsupported edits; four MCP agents (SkillMap, SalaryInsights, CourseFinder, Inbox Summarizer drafts-only); 13 workflows n8n/Make/RPA; Retell voice agent; stack line matches portfolio chips.
+- **One unsupported phrase:** About says the four MCP agents "run locally (Ollama, llama.cpp, MLX)". Their READMEs contain no Ollama/llama.cpp/MLX support (grep: zero hits across all four) — they are Gemini/Composio-API agents, as the portfolio correctly states. Owner-manual LinkedIn correction candidate.
+- **Featured links:** portfolio (maithresh.pages.dev) + GitHub profile — current.
+- 287 connections / 287 followers at read time (context only).
 
 ## No other copy changes
 

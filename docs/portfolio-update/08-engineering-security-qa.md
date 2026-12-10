@@ -70,7 +70,7 @@ None performed this cycle beyond the three targeted fixes — prior `07` cycle a
 ## Unresolved / owner-manual
 
 1. GitHub profile README proof strip outdated ("6 featured / ~1,200 tests") — flag-only per owner answer.
-2. LinkedIn unverifiable (HTTP 999) — owner to confirm headline/skills match the portfolio title.
+2. LinkedIn: headline omits "Backend"; profile has no Education/Experience/Skills sections; About's MCP-agents local-runtime phrase is unsupported by those repos. Verified read-only on continuation — owner-manual edits (details in `08-source-verification-and-content.md`).
 3. Resume PDF headline/contents diverge from portfolio (no .tex source in-tree) — owner to regenerate.
 4. CareerOS-Pro 261-collected and TrustRAG JS-suite totals not re-executed here (missing local envs) — claims kept only where source-countable.
 5. SegmentedControl 24px height; portrait SMIL vs reduced-motion (1.5s accepted); dual nav-underline single-frame sighting.
