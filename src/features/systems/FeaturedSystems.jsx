@@ -62,7 +62,7 @@ export default function FeaturedSystems() {
                       <div className="stage-code">
                         SYS-0{index + 1} · {project.tag}
                       </div>
-                      <Heading level={3} size="xl" className="editorial-heading system-title">
+                      <Heading level={3} className="editorial-heading system-title">
                         {project.title}
                       </Heading>
                     </div>
@@ -108,7 +108,7 @@ export default function FeaturedSystems() {
         <div className="systems-archive-block" ref={archiveParentRef}>
           <HStack justify="between" align="center" wrap="wrap" gap={2}>
             <div>
-              <Heading level={3} size="lg" className="editorial-heading">
+              <Heading level={3} className="editorial-heading">
                 Extended Systems Archive ({MORE_PROJECTS.length} additional builds)
               </Heading>
               <p className="section-subtitle archive-subtitle">
@@ -165,7 +165,7 @@ export default function FeaturedSystems() {
                           rel="noopener noreferrer"
                         />
                       </HStack>
-                      <Heading level={4} size="base" className="editorial-heading">
+                      <Heading level={4} className="editorial-heading">
                         {item.title}
                       </Heading>
                       <p className="ledger-body-copy">{item.body}</p>

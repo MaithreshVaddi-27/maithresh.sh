@@ -1,6 +1,6 @@
 # ~/maithresh Design System — Systems Monograph
 
-**Version:** `3.4.0`
+**Version:** `3.5.0`
 **Foundation:** React 19 + Astryx (`@astryxdesign/core@0.7.17`, `@astryxdesign/theme-neutral@0.7.17`) + Vite 8 + `@formkit/auto-animate` + `lucide-react`
 **Typography:** Newsreader Variable (optical editorial serif) · Inter · JetBrains Mono
 **Primary Palette:** Warm Obsidian (`#0b0d11`), Bone Ink (`#f4f2ed`), Cobalt Blue (`#2563eb` / `#60a5fa`)
@@ -32,6 +32,7 @@ All accent surfaces use Cobalt Blue rather than green, pink, purple, or violet. 
 | `--cobalt-500` | `#2563eb` | Primary button fill (`#ffffff` foreground, 5.17:1 AA contrast) |
 | `--cobalt-400` | `#60a5fa` | Active pipeline stages, metrics, links, focus ring |
 | `--hairline` | `#202634` | Structural dividers and grid borders |
+| `--hairline-strong` | `#64748b` | Hover/active borders (4.09:1 on canvas, meets 3:1 non-text) |
 
 ---
 
@@ -49,10 +50,11 @@ All accent surfaces use Cobalt Blue rather than green, pink, purple, or violet. 
 External styles load in explicit order:
 
 1. `src/styles/tokens.css` (linked directly from `index.html` for instant obsidian substrate, `@font-face`, and CSS custom properties)
-2. `@astryxdesign/core/reset.css` (in `src/app/main.jsx`)
-3. `@astryxdesign/core/astryx.css` (in `src/app/main.jsx`)
-4. `@fontsource-variable/newsreader/opsz.css` & `opsz-italic.css` (in `src/app/main.jsx`)
-5. `src/styles/monograph.css` (component and layout overrides after Astryx base rules)
+2. `@astryxdesign/theme-neutral/theme.css` (pulled in via `src/astryx-themes.js`; defines the base tokens the monograph theme overrides)
+3. `@astryxdesign/core/reset.css` (in `src/app/main.jsx`)
+4. `@astryxdesign/core/astryx.css` (in `src/app/main.jsx`)
+5. `@fontsource-variable/newsreader/opsz.css` & `opsz-italic.css` (in `src/app/main.jsx`)
+6. `src/styles/monograph.css` (component and layout overrides after Astryx base rules)
 
 UI primitives (`Theme`, `Heading`, `Text`, `Link`, `Button`, `Badge`, `Icon`, `StatusDot`, `Skeleton`, `Spinner`, `TabList`, `Tab`, `HStack`, `VStack`, `Divider`) are imported per component from `@astryxdesign/core/*`, paired with tree-shaken `lucide-react` vectors via `<Icon icon={...} />`.
 
@@ -75,4 +77,15 @@ UI primitives (`Theme`, `Heading`, `Text`, `Link`, `Button`, `Badge`, `Icon`, `S
 - **Small-Size Cut (`assets/brand/maithresh-mark-kit/favicon-master.svg`):** Widened 24-unit channel for 16–48px browser tabs and favicons.
 - **Full Kit (`assets/brand/maithresh-mark-kit/`):** Includes outlined horizontal and stacked lockups (`maithresh-mark-horizontal.svg`, `maithresh-mark-stacked.svg`), black, white/reversed, and Cobalt monochrome (`#2563eb`, `#60a5fa`) masters, plus PWA and favicon outputs in `assets/brand/`. See `assets/brand/maithresh-mark-kit/USAGE.md`.
 - **Illustrations & Project Icons:** `assets/illustrations/terminal-portrait.svg` and all 13 `assets/project-icons/*.svg` tiles follow the same Systems Monograph palette (`#11141b` surface, `#202634` hairline, `#f4f2ed` Bone strokes, `#a1a8b5` muted details, and `#60a5fa` / `#2563eb` Cobalt highlights).
+
+---
+
+## 7. Token Governance (v3.5.0)
+
+- **Source of truth at runtime is `src/styles/tokens.css` (`:root` aliases) + `src/theme/monographTheme.js`.** `design-system/tokens.json` is a synced mirror for tooling/docs — update both in the same change (no generator script; drift was the failure mode this replaces).
+- **Heading scale lives in theme tokens** (`--text-heading-1..4-size/weight/leading` in `monographTheme.js`): h1 `clamp(2rem,4.8vw,4.1rem)`, h2 `clamp(2rem,3.4vw,2.75rem)`, h3 `1.375rem`, h4 `1.0625rem`, all weight 400. Astryx `Heading` has no `size` prop (0.7.17) — sizes come from tokens or it does not happen.
+- **Theme token values:** colors use `[light, dark]` pairs (emitted as `light-dark()`); sizes/weights/leading/radii **must be plain strings** — `light-dark()` is color-only and invalid pairs silently collapse headings to the inherited size.
+- **Success is distinct**: `--color-success` is `#64af4c` (7.2:1 on canvas). Cobalt remains accent/info/active. Do not route OK states through `accent`/`blue` aliases.
+- **Semantic aliases for custom CSS:** `--semantic-warning`, `--semantic-error`, `--semantic-success` (in `tokens.css`), plus `--signal-track`, `--error-soft`, `--radius-panel` (10px), `--duration-signal` (620ms). Prefer these over hex literals in `monograph.css`.
+- **Dark-only is a deliberate decision**: `Theme mode="dark"`, `color-scheme: dark`, and identical light/dark token pairs. There is no light mode; adding one is a new design decision, not a token flip.
 

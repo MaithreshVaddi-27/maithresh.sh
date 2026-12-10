@@ -232,7 +232,7 @@ export default function BackgroundAndContact() {
           <article className="ledger-entry ledger-entry--spaced">
             <div className="edu-header">
               <div className="edu-main">
-                <Heading level={3} size="lg" className="editorial-heading">
+                <Heading level={3} className="editorial-heading">
                   Keshav Memorial Institute of Technology (KMIT)
                 </Heading>
                 <p className="edu-degree">
@@ -262,14 +262,14 @@ export default function BackgroundAndContact() {
             <Divider variant="subtle" />
           </div>
 
-          <Heading level={3} size="lg" className="editorial-heading">
+          <Heading level={3} className="editorial-heading">
             Course &amp; Add-on Training
           </Heading>
           <div className={CERTS.length === 1 ? 'ledger-stack' : 'editorial-ledger-grid editorial-ledger-grid--tight'}>
             {CERTS.map((cert) => (
               <article className="ledger-entry" key={cert.title}>
                 <div>
-                  <Heading level={4} size="base" className="editorial-heading">
+                  <Heading level={4} className="editorial-heading">
                     {cert.title}
                   </Heading>
                   <p className="ledger-body-copy">{cert.body}</p>
@@ -289,14 +289,14 @@ export default function BackgroundAndContact() {
             <Divider variant="subtle" />
           </div>
 
-          <Heading level={3} size="lg" className="editorial-heading">
+          <Heading level={3} className="editorial-heading">
             Workshops
           </Heading>
           <div className="editorial-ledger-grid editorial-ledger-grid--tight">
             {WORKSHOPS.map((workshop) => (
               <article className="ledger-entry" key={workshop.title}>
                 <div>
-                  <Heading level={4} size="base" className="editorial-heading">
+                  <Heading level={4} className="editorial-heading">
                     {workshop.title}
                   </Heading>
                   <p className="ledger-body-copy">{workshop.body}</p>

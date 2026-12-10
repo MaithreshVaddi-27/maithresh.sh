@@ -21,7 +21,7 @@ export default class ErrorBoundary extends Component {
         <section className="mono-section">
           <div className="monograph-container">
             <VStack gap={3} align="start" className="error-fallback-panel">
-              <Heading level={2} size="lg" className="editorial-heading">
+              <Heading level={2} className="editorial-heading">
                 Section temporarily unavailable
               </Heading>
               <p className="error-fallback-copy">

@@ -2,7 +2,6 @@
 .editorial-heading {
   font-family: var(--font-editorial) !important;
   font-optical-sizing: auto;
-  font-weight: 400 !important;
   letter-spacing: -0.024em !important;
 }
 
@@ -201,10 +200,7 @@
 .section-title {
   font-family: var(--font-editorial) !important;
   font-optical-sizing: auto;
-  font-size: clamp(2rem, 3.4vw, 2.75rem) !important;
-  font-weight: 400 !important;
   letter-spacing: -0.025em !important;
-  line-height: 1.1 !important;
   color: var(--ink-primary);
 }
 
@@ -258,10 +254,7 @@
 .hero-headline {
   font-family: var(--font-editorial) !important;
   font-optical-sizing: auto;
-  font-size: clamp(2rem, 4.8vw, 4.1rem) !important;
-  font-weight: 400 !important;
   letter-spacing: -0.03em !important;
-  line-height: 1.05 !important;
   color: var(--ink-primary);
 }
 
@@ -304,7 +297,7 @@
   margin-top: 34px;
   background: var(--hairline);
   border: 1px solid var(--hairline);
-  border-radius: 10px;
+  border-radius: var(--radius-panel);
   overflow: hidden;
 }
 
@@ -337,7 +330,7 @@
 .specimen-card {
   background: var(--surface);
   border: 1px solid var(--hairline);
-  border-radius: 12px;
+  border-radius: var(--radius-container);
   overflow: hidden;
   transition: border-color var(--duration-panel) var(--ease-editorial);
 }
@@ -370,7 +363,7 @@
   max-width: 280px;
   height: auto;
   display: block;
-  border-radius: 8px;
+  border-radius: var(--radius-element);
   transition: transform var(--duration-panel) var(--ease-editorial);
 }
 
@@ -396,7 +389,7 @@
   margin-top: 28px;
   background: var(--surface);
   border: 1px solid var(--hairline);
-  border-radius: 12px;
+  border-radius: var(--radius-container);
   overflow: hidden;
   transition: border-color var(--duration-panel) var(--ease-editorial);
 }
@@ -448,7 +441,7 @@
 }
 
 .signal-track {
-  stroke: #1e2534;
+  stroke: var(--signal-track);
   stroke-width: 1.5;
   fill: none;
 }
@@ -467,15 +460,15 @@
 }
 
 .signal-pulse.is-warn {
-  stroke: #fbbf24;
+  stroke: var(--semantic-warning);
 }
 
 .signal-pulse.is-danger {
-  stroke: #ef4444;
+  stroke: var(--semantic-error);
 }
 
 .signal-stop {
-  fill: #1e2534;
+  fill: var(--signal-track);
   transition: fill 200ms var(--ease-editorial) var(--stage-delay, 0ms);
 }
 
@@ -484,11 +477,11 @@
 }
 
 .signal-stop.is-warn {
-  fill: #fbbf24;
+  fill: var(--semantic-warning);
 }
 
 .signal-stop.is-danger {
-  fill: #ef4444;
+  fill: var(--semantic-error);
 }
 
 @keyframes signal-draw {
@@ -504,7 +497,7 @@
 .stage-node {
   background: var(--inset);
   border: 1px solid var(--hairline);
-  border-radius: 8px;
+  border-radius: var(--radius-element);
   padding: 15px;
   transition:
     border-color 200ms var(--ease-editorial) var(--stage-delay, 0ms),
@@ -523,13 +516,13 @@
 }
 
 .stage-node.is-warn {
-  border-color: #fbbf24;
+  border-color: var(--semantic-warning);
   background: rgba(251, 191, 36, 0.08);
   box-shadow: inset 0 1px 0 rgba(251, 191, 36, 0.16);
 }
 
 .stage-node.is-danger {
-  border-color: #ef4444;
+  border-color: var(--semantic-error);
   background: rgba(239, 68, 68, 0.08);
   box-shadow: inset 0 1px 0 rgba(248, 113, 113, 0.16);
 }
@@ -549,8 +542,8 @@
 }
 
 .stage-title--ok { color: var(--cobalt-400); }
-.stage-title--warn { color: #fbbf24; }
-.stage-title--danger { color: #ef4444; }
+.stage-title--warn { color: var(--semantic-warning); }
+.stage-title--danger { color: var(--semantic-error); }
 
 .stage-sub {
   margin-top: 4px;
@@ -667,7 +660,7 @@
 .system-icon {
   width: 38px;
   height: 38px;
-  border-radius: 8px;
+  border-radius: var(--radius-element);
   background: var(--surface-muted);
   border: 1px solid var(--hairline);
   padding: 6px;
@@ -690,7 +683,7 @@
   margin-top: 18px;
   background: var(--hairline);
   border: 1px solid var(--hairline);
-  border-radius: 8px;
+  border-radius: var(--radius-element);
   overflow: hidden;
 }
 
@@ -734,7 +727,7 @@
   background: var(--surface-muted);
   padding: 2px 5px;
   border-radius: 4px;
-  color: #e2e8f0;
+  color: var(--cobalt-300);
 }
 
 .system-prose b {
@@ -756,7 +749,7 @@
   font-family: var(--font-mono);
   font-size: 11px;
   padding: 4px 10px;
-  border-radius: 6px;
+  border-radius: var(--radius-inner);
   background: var(--surface-elevated);
   border: 1px solid var(--hairline);
   color: var(--ink-strong);
@@ -878,7 +871,7 @@
 .idef-bad {
   font-family: var(--font-mono);
   font-size: 0.88em;
-  color: #fca5a5;
+  color: var(--error-soft);
   background: rgba(239, 68, 68, 0.14);
   border: 1px solid rgba(239, 68, 68, 0.3);
   border-radius: 4px;
@@ -911,15 +904,15 @@
 
 /* ── Contribution Telemetry (SVG + Bars) & Contact ────────────────────────── */
 .contrib-wrap {
-  --contrib-0: #171c26;
-  --contrib-1: #172554;
-  --contrib-2: #1e40af;
-  --contrib-3: #2563eb;
+  --contrib-0: #232b3d;
+  --contrib-1: #1e40af;
+  --contrib-2: #2563eb;
+  --contrib-3: #3b82f6;
   --contrib-4: #60a5fa;
   margin-top: 24px;
   background: var(--surface);
   border: 1px solid var(--hairline);
-  border-radius: 10px;
+  border-radius: var(--radius-panel);
   padding: 20px;
   display: flex;
   flex-direction: column;
@@ -969,7 +962,7 @@
   gap: 1px;
   background: var(--hairline);
   border: 1px solid var(--hairline);
-  border-radius: 8px;
+  border-radius: var(--radius-element);
   overflow: hidden;
 }
 
@@ -999,7 +992,7 @@
   font-family: var(--font-mono);
   font-size: 10px;
   letter-spacing: 0.08em;
-  color: var(--ink-muted);
+  color: var(--ink-subtle);
 }
 
 .contrib-metric-value {
@@ -1035,7 +1028,7 @@
   min-width: 680px;
   width: 100%;
   height: auto;
-  border-radius: 6px;
+  border-radius: var(--radius-inner);
 }
 
 .contrib-svg:focus-visible {
@@ -1049,7 +1042,7 @@
 }
 
 .contrib-axis-label {
-  fill: var(--ink-muted);
+  fill: var(--ink-subtle);
   font-family: var(--font-mono);
   font-size: 9px;
 }
@@ -1159,7 +1152,7 @@
 .contrib-bar-label {
   font-family: var(--font-mono);
   font-size: 10px;
-  color: var(--ink-muted);
+  color: var(--ink-subtle);
 }
 
 .contrib-footer {
@@ -1297,7 +1290,7 @@
   padding: 24px;
   background: var(--surface);
   border: 1px solid var(--hairline);
-  border-radius: 10px;
+  border-radius: var(--radius-panel);
 }
 
 .error-fallback-copy {
@@ -1444,7 +1437,7 @@ button:active {
   }
 
   .hero-headline {
-    font-size: clamp(1.85rem, 8.2vw, 2.5rem) !important;
+    font-size: clamp(1.85rem, 8.2vw, 2.5rem);
   }
 
   .workbench-body {
@@ -1520,7 +1513,7 @@ button:active {
 /* ── Contrast & Reduced Motion ────────────────────────────────────────────── */
 @media (prefers-contrast: more) {
   :root {
-    --hairline: #475569;
+    --hairline: #64748b;
     --hairline-strong: #94a3b8;
     --ink-secondary: #cbd5e1;
     --ink-muted: #cbd5e1;

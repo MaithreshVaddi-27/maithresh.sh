@@ -20,7 +20,7 @@ export default function StackMatrix() {
             <article className="ledger-entry" key={group.title}>
               <div>
                 <div className="ledger-head--stack">
-                  <Heading level={3} size="lg" className="editorial-heading">
+                  <Heading level={3} className="editorial-heading">
                     {group.title}
                   </Heading>
                 </div>

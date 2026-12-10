@@ -46,7 +46,7 @@ export default function AutomationsAndTeam() {
                     rel="noopener noreferrer"
                   />
                 </HStack>
-                <Heading level={3} size="base" className="editorial-heading">
+                <Heading level={3} className="editorial-heading">
                   {item.title}
                 </Heading>
                 <p className="ledger-body-copy">{item.body}</p>
@@ -67,7 +67,7 @@ export default function AutomationsAndTeam() {
           <Divider variant="subtle" />
         </div>
 
-        <Heading level={3} size="lg" className="editorial-heading">
+        <Heading level={3} className="editorial-heading">
           Team Platforms (Scoped ML Ownership)
         </Heading>
         <div className="editorial-ledger-grid editorial-ledger-grid--tight">
@@ -86,7 +86,7 @@ export default function AutomationsAndTeam() {
                     rel="noopener noreferrer"
                   />
                 </HStack>
-                <Heading level={4} size="base" className="editorial-heading">
+                <Heading level={4} className="editorial-heading">
                   {proj.title}
                 </Heading>
                 <p className="ledger-body-copy">{proj.body}</p>

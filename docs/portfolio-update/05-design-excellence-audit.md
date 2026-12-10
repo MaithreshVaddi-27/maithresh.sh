@@ -183,6 +183,19 @@ No redesign or new visual identity search; no light mode (document dark-only as 
 
 Each phase: implement incrementally, run `npm run lint && npm test && npm run build`, Astryx doctor, and visual captures before reporting. No commit/push/deploy without explicit approval per phase.
 
+---
+
+## Implementation log
+
+### D1 — Tokens & type (2026-12-10, owner-approved, uncommitted pending approval)
+- **R1 done:** heading scale moved to theme tokens (`--text-heading-1..4-size/weight/leading` in `monographTheme.js`, plain-string values — `[light,dark]` pairs become `light-dark()`, which is color-only and silently collapsed headings to 14px when first tried; caught by computed-style check). Removed all 15 dead `Heading size=` props; removed size/weight/leading `!important` from `.hero-headline`/`.section-title`/`.editorial-heading` (family + letter-spacing `!important` retained — no Astryx tracking token exists). Verified at runtime (1440px): h1 65.1px/400/1.05, h2 44px/400/1.1, h3 22px/400/1.25, h4 17px/400/1.3 (before: h3 17px, h4 14px). ≤480px hero override verified winning at 480px (39.36px = 8.2vw); mobile leading 1.38 is Astryx's responsive token scaling, accepted as design-system behavior.
+- **R2 done (with deviation):** `--cobalt-500` trap fixed (`#3b82f6` → `#2563eb`); semantic/radius/signal/error-soft aliases added in `tokens.css`; 24 hex/radius literals in `monograph.css` replaced with tokens (warning/error/signal-track/code color unified to cobalt-300, container radii to `--radius-container/element/panel/inner`), verified by asserted replacement counts + diff review. **Deviation:** no generator script — `tokens.css` + theme declared runtime source of truth, `tokens.json` synced manually and demoted to mirror (documented in `design-system/README.md` §7). Rationale: generator adds build failure modes for a 2-file token surface; sync-in-same-commit is enforceable in review.
+- **R5 done:** `--hairline-strong` `#334155` (1.88:1) → `#64748b` (4.09:1) in theme + fallback + tokens.json; contrast-more `--hairline` → `#64748b`; contribution ramp re-based (`#232b3d/#1e40af/#2563eb/#3b82f6/#60a5fa`, adjacent steps ≥1.41:1, all ≥1.3:1 vs surface — was 1.08:1 at level 0); 9–10px contrib labels → `--ink-subtle`.
+- **R6 done:** `--color-background-blue/text-blue/border-blue` overridden to cobalt-derived `#172554/#93c5fd/#2563eb` (8.15:1 pair); neutral's off-palette blue no longer leaks through `Badge variant="blue"`.
+- **R10 done (owner-resolved):** `--color-success` = `#64af4c` distinct from cobalt accent/info; `--color-text-success` remains neutral dark green via base theme in dark mode.
+- **Docs synced:** `tokens.json` v3.5.0 (success token, ink body/subtle/strong, heading scale, panel radius, ramp, hero clamp corrected to match code); `design-system/README.md` v3.5.0 (§7 governance: source-of-truth, plain-string rule for non-color tokens, dark-only decision, stylesheet load order incl. previously undocumented neutral layer).
+- **Validation:** `npm run lint` clean; `npm test` 10/10; `npm run build` + verify pass; Astryx doctor 25 pass / 0 warn / 0 fail; Brave computed-style checks above; before/after captures at 1440px (project titles 17px → 22px) and 390px. One pre-existing artifact noted in after-capture: section heading can sit under sticky header immediately after JS `scrollIntoView` due to lazy-load layout shift — tracked as D2 skeleton/CLS work (R8), not a D1 regression.
+
 ## Validation criteria for "done"
 
 Computed heading sizes match the intended scale (no dead props); zero `!important` in heading classes; cobalt-500 either removed or AA-safe; swatches ≥24px targets (44px hit area); heatmap arrows move spatially correctly and highlighted cell scrolls into view; reduced-motion emulation shows no non-essential animation *or* transition motion; mobile hero has no dangling separators or orphan metric cell; captures at five widths reviewed; console error-free; doctor/tests/build green.

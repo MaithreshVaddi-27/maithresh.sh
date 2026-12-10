@@ -24,7 +24,7 @@
 :root {
   --cobalt-300: #93c5fd;
   --cobalt-400: #60a5fa;
-  --cobalt-500: #3b82f6;
+  --cobalt-500: #2563eb;
   --cobalt-600: var(--color-accent, #2563eb);
   --obsidian: var(--color-background-body, #0b0d11);
   --inset: #0d1016;
@@ -32,7 +32,13 @@
   --surface-elevated: var(--color-background-card, #141821);
   --surface-muted: var(--color-background-muted, #181d28);
   --hairline: var(--color-border, #202634);
-  --hairline-strong: var(--color-border-emphasized, #334155);
+  --hairline-strong: var(--color-border-emphasized, #64748b);
+  --semantic-warning: var(--color-warning, #fbbf24);
+  --semantic-error: var(--color-error, #ef4444);
+  --semantic-success: var(--color-success, #64af4c);
+  --signal-track: #1e2534;
+  --error-soft: #fca5a5;
+  --radius-panel: 10px;
   --ink-primary: var(--color-text-primary, #f4f2ed);
   --ink-secondary: var(--color-text-secondary, #a1a8b5);
   --ink-body: #b8bfcc;
@@ -46,6 +52,7 @@
   --duration-snap: 160ms;
   --duration-panel: 260ms;
   --duration-trace: 420ms;
+  --duration-signal: 620ms;
 }
 
 /* ── Native Browser Surfaces ──────────────────────────────────────────────── */

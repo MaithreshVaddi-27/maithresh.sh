@@ -72,7 +72,7 @@ export default function ArchitectureWorkbench() {
               <div>
                 <div className="stage-code">{pane.sub}</div>
                 <div className="workbench-heading">
-                  <Heading level={3} size="lg" className="editorial-heading">
+                  <Heading level={3} className="editorial-heading">
                     {pane.name}
                   </Heading>
                 </div>
@@ -213,7 +213,7 @@ export default function ArchitectureWorkbench() {
             <Divider variant="subtle" />
 
             <div className="defense-panel">
-              <Heading level={4} size="base" className="editorial-heading">
+              <Heading level={4} className="editorial-heading">
                 {pane.defense.title}
               </Heading>
               {pane.defense.paras.map((para, i) => (
