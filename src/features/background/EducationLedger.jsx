@@ -53,7 +53,7 @@ export default function EducationLedger() {
         </div>
 
         <Heading level={3} className="editorial-heading">
-          Course &amp; Add-on Training
+          Certifications &amp; Training
         </Heading>
         <div className={CERTS.length === 1 ? 'ledger-stack' : 'editorial-ledger-grid editorial-ledger-grid--tight'}>
           {CERTS.map((cert) => (
