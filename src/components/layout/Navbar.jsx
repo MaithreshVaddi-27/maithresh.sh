@@ -7,7 +7,6 @@ import { StatusDot } from '@astryxdesign/core/StatusDot'
 import { VStack } from '@astryxdesign/core/VStack'
 import { GITHUB } from '../../data/content'
 import { prefetchSection } from '../../utils/sectionLoaders'
-import brandMarkUrl from '../../../assets/brand/maithresh-mark.svg?url'
 
 const LINKS = [
   ['#systems', 'Systems', 'systems'],
@@ -123,14 +122,24 @@ export default function Navbar() {
       <div className="monograph-container" ref={drawerSlotRef}>
         <nav className="nav-row" aria-label="Primary navigation">
           <a href="#top" className="brand-mark">
-            <img
-              src={brandMarkUrl}
-              alt=""
+            <svg
+              viewBox="0 0 256 256"
               aria-hidden="true"
               className="brand-glyph"
               width="22"
               height="22"
-            />
+            >
+              <path
+                className="brand-m"
+                fill="#f4f2ed"
+                d="M28 40 H68 L128 109.3 L168 40 V102 L128 171.3 L68 102 V216 H28 Z"
+              />
+              <path
+                className="brand-bar"
+                fill="#60a5fa"
+                d="M188 40 H228 V216 H188 Z"
+              />
+            </svg>
             <span>
               <span className="brand-tld">~/</span>maithresh
             </span>
