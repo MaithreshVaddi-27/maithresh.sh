@@ -75,6 +75,11 @@ html {
   -webkit-tap-highlight-color: transparent;
 }
 
+::selection {
+  background: var(--cobalt-500);
+  color: #ffffff;
+}
+
 body {
   background-color: var(--obsidian);
   color: var(--ink-primary);
