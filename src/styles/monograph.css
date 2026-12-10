@@ -714,14 +714,23 @@ main {
 }
 
 .system-metrics {
-  display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 1px;
   margin-top: 18px;
   background: var(--hairline);
   border: 1px solid var(--hairline);
   border-radius: var(--radius-element);
   overflow: hidden;
+}
+
+/* MetadataList nests the grid <dl> inside its root; the dl owns the tracks. */
+.system-metrics.astryx-metadata-list {
+  display: block;
+}
+
+.system-metrics > dl {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1px;
+  margin: 0;
 }
 
 .metric-box {
@@ -734,7 +743,7 @@ main {
   background: var(--surface);
 }
 
-.metric-val {
+.metric-box dt {
   font-family: var(--font-mono);
   font-variant-numeric: tabular-nums;
   font-size: 14px;
@@ -742,7 +751,7 @@ main {
   color: var(--cobalt-400);
 }
 
-.metric-desc {
+.metric-box dd {
   margin: 2px 0 0;
   font-size: 12px;
   color: var(--ink-subtle);
@@ -1461,11 +1470,11 @@ button:active:not(.contrib-legend-swatch):not(.contrib-bar-col) {
     grid-template-columns: repeat(3, minmax(0, 1fr));
   }
 
-  .system-metrics {
+  .system-metrics > dl {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 
-  .system-metrics > .metric-box:last-child:nth-child(3) {
+  .system-metrics .metric-box:last-child:nth-child(3) {
     grid-column: 1 / -1;
   }
 
@@ -1559,7 +1568,7 @@ button:active:not(.contrib-legend-swatch):not(.contrib-bar-col) {
 }
 
 @media (max-width: 360px) {
-  .system-metrics {
+  .system-metrics > dl {
     grid-template-columns: 1fr;
   }
 

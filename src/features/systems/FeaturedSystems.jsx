@@ -5,6 +5,7 @@ import { Badge } from '@astryxdesign/core/Badge'
 import { Button } from '@astryxdesign/core/Button'
 import { HStack } from '@astryxdesign/core/HStack'
 import { Icon } from '@astryxdesign/core/Icon'
+import { MetadataList, MetadataListItem } from '@astryxdesign/core/MetadataList'
 import { PROJECTS, MORE_PROJECTS } from '../../data/projects'
 
 const ARCHIVE_FILTERS = [
@@ -80,14 +81,17 @@ export default function FeaturedSystems() {
                   />
                 </div>
 
-                <dl className="system-metrics dl-reset">
+                <MetadataList
+                  columns={3}
+                  label={{ position: 'top' }}
+                  className="system-metrics dl-reset"
+                >
                   {project.metrics.map(([val, label]) => (
-                    <div className="metric-box" key={val + label}>
-                      <dt className="metric-val tabular-metric">{val}</dt>
-                      <dd className="metric-desc">{label}</dd>
-                    </div>
+                    <MetadataListItem key={val + label} className="metric-box" label={val}>
+                      {label}
+                    </MetadataListItem>
                   ))}
-                </dl>
+                </MetadataList>
 
                 <div className="system-prose">
                   <p>{project.desc}</p>
