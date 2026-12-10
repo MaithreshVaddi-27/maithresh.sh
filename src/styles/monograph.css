@@ -412,7 +412,6 @@ main {
 
 .specimen-portrait img {
   width: 100%;
-  max-width: 340px;
   height: auto;
   display: block;
   border-radius: var(--radius-element);
@@ -1542,10 +1541,6 @@ button:active:not(.contrib-legend-swatch):not(.contrib-bar-col) {
 
   .specimen-portrait {
     padding: 14px;
-  }
-
-  .specimen-portrait img {
-    max-width: 196px;
   }
 
   .contrib-bars {

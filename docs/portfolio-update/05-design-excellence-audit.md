@@ -240,10 +240,16 @@ Each phase: implement incrementally, run `npm run lint && npm test && npm run bu
 - **R16 metric overrides: FINAL SKIP.** `size-adjust`/ascent overrides for fallback metrics remain unverified; with swap + preloads the perceived cost is already covered. Fabricating metrics would be worse than the swap flash.
 - **R18 Card frames: EVALUATED, NOT MIGRATED (final).** Astryx Card docs state cards are "NOT the default layout tool" and suit discrete interactive items; monograph frames are layout ledgers (hairline grids, animated borders, `<article>` semantics, hover system rows). Migration would trade identity for a wrapper div. Completion = decided against with component-guidance evidence.
 - **R19 anchor marginalia: MOOT.** Grep verifies no annotation/margin-note elements exist in the workbench to anchor-position; nothing to implement.
-- **Newsreader note:** no `@font-face` for Newsreader exists anywhere in the repo — headlines have always rendered via the Georgia serif fallback in the stack. Screenshots consistent since inception; adding a webfont would change headline rendering and is out of leftover scope.
+- **Newsreader note:** no `@font-face` for Newsreader exists anywhere in the repo — headlines render via the self-hosted Newsreader Variable webfont (@fontsource-variable/newsreader imported in main.jsx) — an earlier note here wrongly claimed Georgia fallback; corrected 2026-12-10.
 - **TrustRAG push item: RESOLVED (no-op).** `My-Work/Github-repos/TrustRAG` sits on `feature/trustrag-refined` synced with its remote (no ahead commits); the earlier main-branch divergence is superseded by the branch workflow.
 - **Still manual (owner-only):** GitHub bio (needs `gh auth refresh -s user`), duplicate-repo archival (`CareerOS`, `Agentic_DocuChat_Pro`, `Maithresh.dev`), LinkedIn banner upload + profile edits (frozen by owner decision).
 - **Validation:** lint clean, tests 10/10, build + verify pass, doctor 25/0/0, Brave font runtime check above.
+
+### Hero portrait blend (post-07, owner-directed)
+- **SVG de-chromed + tight-cropped:** removed terminal window chrome (gradient bg, border rect, divider, traffic dots, title text) from `terminal-portrait.svg`; viewBox tightened to measured ink (`12 34 572 822` from text baselines 48.1–851, ink right edge x≈570). SMIL row-reveal clips and all glyphs untouched; file 37.9KB → 37.2KB.
+- **Resize:** removed `max-width` caps (340px base, 196px ≤480px) from `.specimen-portrait img` — portrait now renders at full well width (388×568px desktop measured, 328px mobile), sitting directly on the inset surface with no inner rectangle or double frame.
+- **Verified:** Brave captures desktop 1440 + mobile 390 after full SMIL reveal (7s wait, cache-busted reloads): no chrome, no clipping, prompt line complete, console clean. Lint/build/tests pass.
+- **Leftover closures:** dual nav-underline explained (current-link underline + `:focus-visible` underline on the focused link are independent, intended); GitHub bio scope refresh initiated via `gh auth refresh -s user` (owner completes device-code entry).
 
 ## Validation criteria for "done"
 
