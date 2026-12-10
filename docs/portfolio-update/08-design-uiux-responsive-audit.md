@@ -52,7 +52,7 @@ Widths: 320, 360, 390, 430, 768, 820, 1024, 1280, 1440, 1920, 2560 **plus breakp
 
 ## Evidence
 
-`docs/portfolio-update/08-evidence/`: desktop/mobile/tablet hero captures (before), mobile drawer, hero-top (before/after touchfix), contact-after, desktop-after (mid-scroll; also reproduces the known one-frame dual nav-underline noted in `07` — logged, not fixed), portrait-after (final frame).
+`docs/portfolio-update/08-evidence/`: `desktop-1440-hero-top.png` (final hero), `mobile-390-drawer.png`, `education-after.png`, `portrait-after-15s.png` (final frame). Duplicate/misfired captures (mid-scroll and blank-loading frames) were removed in the deep clean (report 12); the dual nav-underline observation from a mid-scroll capture is recorded in text above and in report 10.
 
 ## Unresolved (honest)
 
