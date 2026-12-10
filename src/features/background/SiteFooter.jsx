@@ -23,8 +23,8 @@ export default function SiteFooter() {
       <div className="monograph-container">
         <div className="footer-grid">
           <VStack gap={2} className="footer-identity">
-            <Text type="code" size="sm" weight="medium" color="primary">
-              ~/maithresh
+            <Text size="sm" weight="medium" color="primary" className="editorial-heading">
+              Maithresh Vaddi
             </Text>
             <Text size="sm" color="secondary">
               Maithresh Vaddi — AI, Generative AI, Agentic AI &amp; Backend Engineer.
