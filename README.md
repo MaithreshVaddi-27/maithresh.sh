@@ -1,13 +1,13 @@
 # ~/maithresh — Systems Monograph Portfolio
 
-Engineering portfolio for **Maithresh Vaddi** (AI/ML Engineer, Agentic Systems Builder, Backend Developer) — live at **[`https://maithresh.pages.dev/`](https://maithresh.pages.dev/)**.
+Engineering portfolio for **Maithresh Vaddi** (AI Engineer, Generative AI Engineer, Agentic AI Engineer, Backend Engineer) — live at **[`https://maithresh.pages.dev/`](https://maithresh.pages.dev/)**. Open to AI, Generative AI, Agentic AI and Backend internships — Hyderabad first, then Visakhapatnam, Vijayawada, Bengaluru and the rest of South India, on-site, hybrid, or remote.
 
-Built with **React 19**, **Vite 8**, and the **Astryx Design System** (`@astryxdesign/core`, `@astryxdesign/theme-neutral`, `@formkit/auto-animate`, `lucide-react`) in the **Systems Monograph** visual system: Newsreader Variable optical serif headings, self-hosted Inter & JetBrains Mono, and Cobalt Blue accents (`#2563eb` / `#60a5fa`) on warm obsidian (`#0b0d11`).
+Built with **React**, **Vite**, and the **Astryx Design System** (`@astryxdesign/core`, `@astryxdesign/theme-neutral`, `@formkit/auto-animate`, `lucide-react`) in the **Systems Monograph** visual system: Newsreader Variable optical serif headings, self-hosted Inter & JetBrains Mono, and Cobalt Blue accents (`#2563eb` / `#60a5fa`) on warm obsidian (`#0b0d11`).
 
 ## Highlights
 
-- **Hero & Specimen (`HeroSection.jsx`):** Asymmetric editorial hero (`6` core systems, `13` workflows, `8.0` CGPA) with `Resume PDF` access, `SPEC // MV-2027` hardware-spec card, and Verified Monolith SVG mark.
-- **Featured AI & Agentic Systems (`FeaturedSystems.jsx`):** Six systems (`TrustRAG` with 827 tests & RAGTruth 19,999-sentence proxy evaluation, `ApplyOS` dual Rust/Bun engine, `CareerOS-Pro`, `Agentic DocuChat`, `Resume Crew`, `MCP Agents Suite`) plus a 4-item Extended Systems Archive (`Open Skillbook`, `Home Credit LAP Voice Agent`, `AI Game Development Crew`, `F5-TTS Podcast Generator`) with `@formkit/auto-animate` category filtering.
+- **Hero & Specimen (`HeroSection.jsx`):** Asymmetric editorial hero (`5` core systems, `13` workflows, `8.0` CGPA) with `Resume PDF` access, `SPEC // MV-2027` hardware-spec card, and Verified Monolith SVG mark.
+- **Featured AI & Agentic Systems (`FeaturedSystems.jsx`):** Five systems (`TrustRAG` with 827 tests and a frozen 25-query evaluation, `CareerOS-Pro`, `Agentic DocuChat`, `Resume Crew`, `MCP Agents Suite`) plus a 4-item Extended Systems Archive (`Open Skillbook`, `Home Credit LAP Voice Agent`, `AI Game Development Crew`, `F5-TTS Podcast Generator`) with `@formkit/auto-animate` category filtering.
 - **Interactive Architecture Workbench (`ArchitectureWorkbench.jsx`):** 4-tab execution simulator (`TrustRAG`, `DocuChat`, `Resume Crew`, `CareerOS-Pro`) with WAI-ARIA `tablist` semantics, progressive `document.startViewTransition`, animated SVG signal conduit, and stage-by-stage nominal/recovery trace.
 - **Workflow Automations & Scoped Team ML (`AutomationsAndTeam.jsx`):** Direct-linked automations across n8n (`10` workflows), Make.com (`2` workflows), PodEase Pro (`live`), and Automation Anywhere (`rpa`) alongside team systems (`CrimeSleuth`, `SignatureSense`).
 - **Engineering Stack Matrix (`StackMatrix.jsx`):** Balanced four-domain tooling breakdown (`llm.sh`, `automation.sh`, `backend.sh` with `FastAPI` + `Uvicorn`, `cloud.sh`) backed by implemented repositories.
@@ -16,7 +16,7 @@ Built with **React 19**, **Vite 8**, and the **Astryx Design System** (`@astryxd
 
 ## Branches
 
-- `main` / `systems-monograph` — Active React 19 + Astryx Systems Monograph edition.
+- `main` / `systems-monograph` — Active React + Astryx Systems Monograph edition.
 - `cyber-terminal` — Archived v2 cyber-terminal snapshot.
 
 ## Quick Start
@@ -90,7 +90,7 @@ npm run refresh:contributions # Refresh bundled GitHub contribution snapshot
 
 ## Content & Inventory Policy
 
-Public inventory counts match verified repositories (`6` core AI/agentic systems, `13` automation workflows across n8n, Make.com, and Automation Anywhere), while architectural specifications (`8-stage pipeline`, `url_hash + content_hash dedup`, `3-agent crews`) reflect exact repository implementations.
+Public inventory counts match verified repositories (`5` core AI/agentic systems, `13` automation workflows across n8n, Make.com, and Automation Anywhere), while architectural specifications (`8-stage pipeline`, `url_hash + content_hash dedup`, `3-agent crews`) reflect exact repository implementations.
 
 ## Deployment
 

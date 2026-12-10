@@ -337,7 +337,9 @@ export default function BackgroundAndContact() {
           </div>
           <p className="section-subtitle">
             {total} contributions {isLive ? 'loaded live from GitHub' : 'in the local snapshot'} (as
-            of {fetchedAt}). Open to AI/ML, GenAI, and backend engineering internships.
+            of {fetchedAt}). Open to AI, Generative AI, Agentic AI and Backend internships —
+            Hyderabad first, then Visakhapatnam, Vijayawada, Bengaluru and the rest of South
+            India, on-site, hybrid, or remote.
           </p>
 
           <div
@@ -584,8 +586,10 @@ export default function BackgroundAndContact() {
                 ~/maithresh
               </Text>
               <Text size="sm" color="secondary">
-                Maithresh Vaddi — AI/ML &amp; Backend Engineer. Local-first RAG, MCP tool servers,
-                and deterministic backend systems. Hyderabad, India.
+                Maithresh Vaddi — AI, Generative AI, Agentic AI &amp; Backend Engineer.
+                Local-first RAG, MCP tool servers, and deterministic backend systems. Hyderabad
+                first, then Visakhapatnam, Vijayawada, Bengaluru and the rest of South India —
+                on-site, hybrid, or remote.
               </Text>
               <HStack gap={1.5} align="center">
                 <StatusDot variant="accent" label="Open to AI/ML and Backend Engineering internships" />
@@ -656,7 +660,7 @@ export default function BackgroundAndContact() {
 
           <HStack justify="between" align="center" wrap="wrap" gap={2} className="footer-colophon">
             <Text size="xsm" color="muted">
-              © 2026 Maithresh Vaddi · Systems Monograph · Built with React 19 &amp; Astryx
+              © 2026 Maithresh Vaddi · Systems Monograph · Built with React &amp; Astryx
             </Text>
             <Link href="#top" color="accent" type="code" size="sm">
               <HStack gap={1} align="center">

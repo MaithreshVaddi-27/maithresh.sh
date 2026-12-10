@@ -11,7 +11,7 @@ import portraitUrl from '../../../assets/illustrations/terminal-portrait.svg?url
 const RESUME_URL = `${import.meta.env.BASE_URL}resume/Resume.pdf`
 
 const LEDGER = [
-  ['6', 'Core AI & agentic systems'],
+  ['5', 'Core AI & agentic systems'],
   ['13', 'n8n, Make & RPA workflows'],
   ['8.0', 'B.Tech CSE CGPA · KMIT 2027'],
 ]
@@ -29,9 +29,9 @@ export default function HeroSection() {
             <div className="hero-location-line">
               <span>Maithresh Vaddi</span>
               <span>·</span>
-              <span>AI/ML &amp; Backend Engineer</span>
+              <span>AI / Generative AI / Agentic AI &amp; Backend Engineer</span>
               <span>·</span>
-              <span>Hyderabad, IN</span>
+              <span>Hyderabad, India</span>
             </div>
 
             <div className="hero-mobile-badge">

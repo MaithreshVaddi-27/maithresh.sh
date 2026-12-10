@@ -72,13 +72,13 @@ export const WORKSHOPS = [
   {
     file: 'outskill.sh',
     title: 'Outskill AI Mastermind — Applied AI Builds',
-    body: 'Custom GPTs, Claude Artifacts, AI image/video generation, and rapid prototype builds applied across early workflows.',
+    body: 'Custom GPTs, Claude Artifacts, and rapid AI prototypes across early workflows.',
     stack: ['Custom GPTs', 'Claude Artifacts', 'Rapid prototyping'],
   },
   {
     file: 'ai-2.0-workshop.sh',
     title: 'AI 2.0 Mega Workshop (NxtWave) — Product & Prompting',
-    body: 'Applied RACEF (Role-Action-Context-Example-Format) and Chain-of-Thought prompting to customer-driven MVP scoping, TAM/SAM/SOM sizing, user personas, branding, and rapid landing-page prototypes.',
+    body: 'RACEF and chain-of-thought prompting applied to MVP scoping, TAM/SAM/SOM sizing, personas, and landing-page prototypes.',
     stack: ['RACEF / CoT', 'MVP Scoping', 'TAM / SAM / SOM', 'Personas'],
   },
   {
@@ -90,7 +90,7 @@ export const WORKSHOPS = [
   {
     file: 'figma-ola.sh',
     title: 'Figma UX Design Workshop (NxtWave) — Ola Case Study',
-    body: 'Ran a Discover → Define → Design workflow across ride-booking apps (Uber, Rapido, Ola): problem framing, user journeys, information architecture, personas, and low-fi to high-fi Figma wireframes.',
+    body: 'Discover → Define → Design across Uber, Rapido, and Ola: problem framing, journeys, information architecture, and low- to high-fidelity wireframes.',
     stack: ['Figma', 'Competitor Audit', 'User Journeys', 'Wireframing'],
   },
 ]

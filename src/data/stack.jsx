@@ -6,7 +6,7 @@ export const STACK = [
     accent: ['LangChain', 'LangGraph', 'CrewAI'],
     chips: [
       'LangChain', 'LangGraph', 'CrewAI',
-      'MCP (JSON-RPC 2.0 · stdio · Composio · Cursor · n8n)',
+      'MCP (JSON-RPC · stdio · Composio · Cursor · n8n)',
       'Hybrid RAG (ONNX + BM25 RRF)', 'NLI verification', 'Cross-encoder reranking',
       'Qdrant', 'ChromaDB', 'ONNX Runtime', 'Ollama · llama.cpp · MLX',
       'Gemini API', 'DeepEval',
@@ -29,11 +29,11 @@ export const STACK = [
     title: 'Backend & Data',
     icon: 'db',
     chips: [
-      'Python', 'TypeScript', 'JavaScript (ES6+)', 'Rust', 'Java', 'C++', 'SQL',
-      'FastAPI', 'Uvicorn', 'Flask', 'Pydantic v2', 'SQLAlchemy', 'Bun · Node.js',
-      'MySQL 8', 'MongoDB 7', 'SQLite (FTS5)', 'Redis', 'Pandas · NumPy',
+      'Python', 'TypeScript', 'JavaScript (ES6+)', 'SQL',
+      'FastAPI', 'Uvicorn', 'Flask', 'Pydantic', 'SQLAlchemy', 'Node.js',
+      'MySQL', 'MongoDB', 'SQLite (FTS5)', 'Redis', 'Pandas · NumPy',
     ],
-    note: '26+ LeetCode SQL problems solved — joins, subqueries, aggregations.',
+    note: 'Java and C++ are DSA coursework; shipped work is Python and TypeScript services. SQL across coursework and backend projects — joins, subqueries, aggregations.',
   },
   {
     file: 'cloud.sh',
@@ -43,7 +43,7 @@ export const STACK = [
       'PyTorch', 'TensorFlow / Keras', 'Scikit-learn', 'YOLO',
       'pytest', 'Vitest', 'Playwright', 'k6', 'Ruff · oxlint',
       'Docker Compose', 'GitHub Actions', 'Cloudflare Pages',
-      'React 19 · Astryx', 'Gradio', 'LaTeX (lualatex)', 'Figma',
+      'React · Astryx', 'Gradio', 'LaTeX (lualatex)', 'Figma',
     ],
     note: 'Academic & workshop tooling: AWS (EC2, S3, Lambda, IAM, VPC) via KMIT coursework; Figma UX wireframing.',
   },

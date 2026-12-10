@@ -36,9 +36,9 @@ export const PANES = [
         </>,
         <>
           <strong>Decompose, then verify, then abstain:</strong> generation is never trusted because
-          it <i>looked</i> fluent. On RAGTruth (19,999 test sentences, commit <code>3154353</code>),
-          pure BGE cosine (<code>0.294</code> AUROC, <code>0.128</code> F1) and top-5 CE rerank (
-          <code>0.291</code> AUROC, <code>0.118</code> F1) over-flagged at <code>92%</code> (
+          it <i>looked</i> fluent. On RAGTruth (19,999 test sentences), pure BGE cosine scored
+          poorly as run (<code>0.128</code> F1; its AUROC was polarity-inverted, <code>0.706</code>{' '}
+          corrected) and top-5 CE rerank over-flagged heavily (
           <code>16,829</code> false positives). Each atomic claim instead gets an NLI verdict —
           supported, contradicted, or neutral — plus SHA-256 + temporal-validity checks, returning{' '}
           <span className="idef-bad">ABSTAIN</span> if the recovery budget fails.
@@ -70,7 +70,7 @@ export const PANES = [
     step2Tone: (mode) => (mode === 'tool' || mode === 'mcp' ? 'warn' : 'cobalt'),
     outcomes: {
       tool: { tone: 'warn', label: 'OUTCOME', title: 'Live Web Grounding', sub: 'Tavily via Composio MCP · cited' },
-      local: { tone: 'cobalt', label: 'OUTCOME', title: 'Local Vector Answer', sub: 'Cached content-hash hit · 1.9 s path' },
+      local: { tone: 'cobalt', label: 'OUTCOME', title: 'Local Vector Answer', sub: 'Cached content-hash hit · local inference' },
     },
     defense: {
       title: 'Why one agent replaced a multi-agent graph',

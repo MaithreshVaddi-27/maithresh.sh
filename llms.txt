@@ -1,6 +1,6 @@
-# Maithresh Vaddi — AI/ML & Backend Engineer
+# Maithresh Vaddi — AI · Generative AI · Agentic AI & Backend Engineer
 
-> Portfolio of Maithresh Vaddi (B.Tech CSE, KMIT Hyderabad, 2027, CGPA 8.0/10). 6 core AI/agentic systems and 13 automation workflows covering local-first RAG verification, Model Context Protocol (MCP) tool orchestration, and deterministic backend pipelines.
+> Portfolio of Maithresh Vaddi (B.Tech CSE, KMIT Hyderabad, 2027, CGPA 8.0/10). 5 core AI/agentic systems and 13 automation workflows covering local-first RAG verification, Model Context Protocol (MCP) tool orchestration, and deterministic backend pipelines. Open to AI, Generative AI, Agentic AI and Backend internships — Hyderabad first, then Visakhapatnam, Vijayawada, Bengaluru and the rest of South India, on-site, hybrid, or remote.
 
 ## Primary Links
 
@@ -11,10 +11,9 @@
 
 ## Featured Systems
 
-- [TrustRAG](https://github.com/MaithreshVaddi-27/TrustRAG): Local-first 8-stage RAG reliability workbench (ONNX BGE-small + BM25 RRF, atomic claim decomposition, NLI verification, SHA-256 audit, bounded LangGraph recovery, MCP JSON-RPC 2.0 server, MLX/llama.cpp/Ollama, 827 test functions across 71 pytest modules + Vitest/Playwright/k6; RAGTruth 19,999-sentence baseline proxy eval committed as 3154353).
-- [ApplyOS](https://github.com/MaithreshVaddi-27/ApplyOS): Local-first multi-runtime job application engine (5-crate Rust workspace `applyos-rs` + Bun 1.4.3 workspace, 16 providers, 9-gate deterministic ranker, LaTeX ATS PDF verification, 669+ Python tests & 4 offline eval suites).
-- [CareerOS-Pro](https://github.com/MaithreshVaddi-27/CareerOS-Pro): Self-hosted job-intelligence platform with deterministic normalization/deduplication, FastAPI 0.141, SQLAlchemy 2, MySQL 8, Qdrant 1.19, LangGraph 1.2 human-review interrupt, live URL scraping, Gemini grounding, and 261 collected pytest cases across 17 test suites.
-- [Agentic DocuChat](https://github.com/MaithreshVaddi-27/MCP_Agentic_DocuChat): Local-first PDF RAG (v3.2.1) with page-level citations, ChromaDB content-hash caching, Composio MCP tools, and 102 unit tests.
-- [Resume Crew](https://github.com/MaithreshVaddi-27/Resume_Crew): Evidence-only resume-to-JD match reports (v1.4.0) with MLX-LM/Ollama local inference, 9 exported artifacts per run, Docker support, and 52 pytest functions across 8 modules.
+- [TrustRAG](https://github.com/MaithreshVaddi-27/TrustRAG): Local-first 8-stage RAG reliability workbench (ONNX BGE-small + BM25 RRF, atomic claim decomposition, NLI verification, SHA-256 audit, bounded LangGraph recovery, MCP JSON-RPC server, MLX/llama.cpp/Ollama, 827 test functions across 71 pytest modules + Vitest/Playwright/k6; frozen 25-query evaluation reached 0.92 supported-claim coverage for the full pipeline vs 0.68 without recovery, single run).
+- [CareerOS-Pro](https://github.com/MaithreshVaddi-27/CareerOS-Pro): Self-hosted job-intelligence platform with deterministic normalization/deduplication, FastAPI, SQLAlchemy, MySQL, Qdrant, a LangGraph human-review interrupt, live URL scraping, Gemini grounding, and 261 collected pytest cases across 17 test suites.
+- [Agentic DocuChat](https://github.com/MaithreshVaddi-27/MCP_Agentic_DocuChat): Local-first PDF RAG with page-level citations, ChromaDB content-hash caching, Composio MCP tools, and 102 unit tests.
+- [Resume Crew](https://github.com/MaithreshVaddi-27/Resume_Crew): Evidence-only resume-to-JD match reports with MLX-LM/Ollama local inference, 9 exported artifacts per run, Docker support, and 52 pytest functions across 8 modules.
+- [MCP Agents Suite](https://github.com/MaithreshVaddi-27/MCP_SkillMap_Agent): Four multi-turn CLI agents over Composio MCP and LangGraph memory — SkillMap, SalaryInsights, CourseFinder, and a draft-only Email Inbox Summarizer.
 - [Open Skillbook](https://github.com/MaithreshVaddi-27/open-skillbook): Portable `agentskills.io` software engineering skills and zero-dependency Python verification auditors across 52 skills and 86 unit checks.
-- [SkillMap Agent](https://github.com/MaithreshVaddi-27/MCP_SkillMap_Agent) & [SalaryInsights Agent](https://github.com/MaithreshVaddi-27/MCP_SalaryInsights_Agent): Multi-turn CLI agents over Composio MCP and LangGraph memory (paired with CourseFinder and Email Inbox Summarizer).

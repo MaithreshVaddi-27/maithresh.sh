@@ -36,7 +36,7 @@ export const MORE_PROJECTS = [
     title: 'F5-TTS Podcast Generator',
     icon: mark('f5-tts-podcast-generator'),
     href: 'https://github.com/MaithreshVaddi-27/F5-tts-podcast-generator',
-    body: 'Reproducible six-step Kaggle T4 notebook for F5-TTS voice cloning with four reference emotion samples (normal, sad, anger, surprise), pinned PyTorch 2.4+cu121 / Transformers 4.44.2, and a Gradio UI.',
+    body: 'Reproducible six-step Kaggle T4 notebook for F5-TTS voice cloning with four reference emotion samples (normal, sad, anger, surprise), pinned PyTorch and Transformers versions, and a Gradio UI.',
     stack: ['F5-TTS', 'Kaggle', 'PyTorch', 'Gradio'],
   },
 ]
@@ -49,69 +49,34 @@ export const PROJECTS = [
     href: 'https://github.com/MaithreshVaddi-27/TrustRAG',
     desc: (
       <>
-        An 8-stage verification pipeline that routes queries deterministically, retrieves with{' '}
-        <code>BGE-small</code> ONNX + BM25 RRF fusion, decomposes drafts into atomic claims for
-        NLI verdicts (<code>SUPPORTED</code> / <code>CONTRADICTED</code> / <code>NEUTRAL</code>),
-        audits SHA-256 + temporal validity, and recovers via LangGraph (≤2 passes) or returns{' '}
+        A fluent answer with a fake citation is worse than no answer. TrustRAG routes queries
+        deterministically, retrieves with <code>BGE-small</code> ONNX + BM25 (RRF fusion), then
+        checks every atomic claim with an NLI verdict (<code>SUPPORTED</code> /{' '}
+        <code>CONTRADICTED</code> / <code>NEUTRAL</code>) plus SHA-256 and temporal audits.
+        Recovery is bounded — at most two LangGraph passes — then it returns{' '}
         <code>ABSTAIN</code>.
       </>
     ),
     highlight: (
       <>
-        Defaults to MLX, llama.cpp, or Ollama with embedded Qdrant, MongoDB 7, and RapidOCR (
-        <code>models.yaml</code> v1.30), plus HS256 JWT + JTI revocation, SSRF DNS pinning, KB
-        snapshots, MCP JSON-RPC 2.0, and Prometheus <code>/metrics</code>. Evaluated on{' '}
-        <b>RAGTruth (19,999 test sentences, commit 3154353)</b> showing BGE max-cosine (
-        <code>0.294</code> AUROC) and CE rerank (<code>0.291</code> AUROC) over-flag at{' '}
-        <code>92%</code> without NLI; verified across <b>71 pytest modules (827 tests)</b>,
-        Vitest, Playwright, and k6.
+        Runs by default on MLX, llama.cpp, or Ollama with embedded Qdrant, so no API key or data
+        egress is required; MCP server, JWT revocation, SSRF-pinned fetching, and Prometheus{' '}
+        <code>/metrics</code> come standard. On a frozen 25-query evaluation (single run), the
+        full pipeline reached <b>0.92 supported-claim coverage vs 0.68 without recovery</b>.
+        Backed by <b>827 tests</b> across pytest, Vitest, Playwright, and k6.
       </>
     ),
     metrics: [
       ['8 stages', 'route → answer or abstain'],
       ['827 tests', '71 pytest modules + E2E · k6'],
-      ['19,999 sents', 'RAGTruth proxy eval · 0.294 AUROC'],
+      ['0.92 coverage', 'frozen 25-query eval · full pipeline'],
     ],
     stack: [
       'FastAPI · Python',
       'LangGraph · LangChain',
       'React · Vite · TanStack Query',
       'Qdrant · MongoDB · ONNX',
-      'MCP JSON-RPC 2.0 · pytest · k6',
-    ],
-  },
-  {
-    tag: 'solo · open source · Rust + Bun',
-    title: 'ApplyOS — Local-First Job Application Engine',
-    icon: mark('applyos'),
-    href: 'https://github.com/MaithreshVaddi-27/ApplyOS',
-    desc: (
-      <>
-        Local-first job search and CV pipeline pairing runtime-neutral markdown specs with a
-        5-crate Rust engine (<code>applyos-rs</code>: CLI, <code>ratatui</code> TUI, SQLite + FTS5,
-        and <code>stdio</code> MCP server), a Bun TypeScript workspace, 13 portal CLIs, and 16
-        providers (6 aggregators + 10 ATS adapters including Workday, Greenhouse, and Lever).
-      </>
-    ),
-    highlight: (
-      <>
-        Scores jobs across <b>9 deterministic gates</b>, 4 dimensions, and 5 verdict bands,
-        reporting <code>not evaluated</code> when evidence is missing. Compiles tailored LaTeX CVs
-        verified for ATS text-layer parseability (<code>verify_pdf.py --check-ats</code>) across{' '}
-        <b>669+ Python tests</b>, Rust/Bun parity suites, and 4 offline eval runners.
-      </>
-    ),
-    metrics: [
-      ['16 providers', '6 aggregators · 10 ATS engines'],
-      ['9 gates', 'Rust + Bun parity · 5 bands'],
-      ['669+ tests', '4 eval suites + ATS PDF check'],
-    ],
-    stack: [
-      'Rust (applyos-rs · ratatui · SQLite FTS5)',
-      'Bun · TypeScript',
-      'Python · LaTeX (lualatex)',
-      'OpenCode · Claude Code · Codex',
-      'Cross-OS CI (macOS / Linux / Win)',
+      'MCP JSON-RPC · pytest · k6',
     ],
   },
   {
@@ -121,18 +86,18 @@ export const PROJECTS = [
     href: 'https://github.com/MaithreshVaddi-27/CareerOS-Pro',
     desc: (
       <>
-        Self-hosted job platform aggregating six sources (5 job APIs + async career-page scraper).
-        Normalization, <code>url_hash</code> + <code>content_hash</code> deduplication, eligibility
-        filters, and hybrid keyword + semantic reranking run in pure Python — missing fields remain{' '}
-        <code>unknown</code>.
+        The same role appears on six boards under different titles and dates. CareerOS-Pro
+        aggregates five job APIs plus employer career pages, then normalizes, deduplicates (exact{' '}
+        <code>url_hash</code>, then <code>content_hash</code>), and filters — all in pure Python,
+        with missing fields kept as <code>unknown</code> instead of guessed.
       </>
     ),
     highlight: (
       <>
-        A linear LangGraph 1.2 workflow (<code>backend/graph.py</code>) with a{' '}
-        <code>human_review</code> interrupt passes only rule-approved matches to Gemini for
-        evidence-quoted explanations on <code>/jobs/match</code>. Built with FastAPI 0.141,
-        SQLAlchemy 2, MySQL 8, Qdrant 1.19, and <b>261 collected pytest cases</b> across 17 suites.
+        Eligibility stays hard rules in code; the LLM never overrides them. Only rule-approved
+        matches reach a LangGraph workflow with a <code>human_review</code> interrupt, where
+        Gemini explains the match quoting the posting on <code>/jobs/match</code>. FastAPI,
+        SQLAlchemy, MySQL, Qdrant — <b>261 collected pytest cases</b> across 17 suites.
       </>
     ),
     metrics: [
@@ -142,8 +107,8 @@ export const PROJECTS = [
     ],
     stack: [
       'FastAPI · Python · SQLAlchemy',
-      'React 19 · Vite · Framer Motion',
-      'MySQL 8 · Qdrant',
+      'React · Vite · Framer Motion',
+      'MySQL · Qdrant',
       'LangGraph · Gemini',
       'pytest · Ruff · oxlint',
     ],
@@ -155,21 +120,22 @@ export const PROJECTS = [
     href: 'https://github.com/MaithreshVaddi-27/MCP_Agentic_DocuChat',
     desc: (
       <>
-        Offline PDF Q&amp;A companion running on Ollama, llama.cpp, or MLX (with optional Gemini)
-        that pins every reply to exact source pages. Content-hash ChromaDB IDs skip re-embedding
-        across restarts, and PDF text is isolated as untrusted evidence.
+        Answers questions from PDFs offline — Ollama, llama.cpp, MLX, or optional Gemini — and
+        names the exact pages behind every reply. Content-hash ChromaDB IDs skip re-embedding
+        across restarts, and PDF text is treated as untrusted evidence, never as instructions.
       </>
     ),
     highlight: (
       <>
-        Collapsed an earlier multi-agent graph into one agent with dynamic tool routing, cutting
-        latency from <b>6.8 s to 1.9 s (−68% tokens)</b>. One retrieval pass feeds both generation
-        and the Sources panel, backed by <b>102 unit tests</b> and DeepEval checks.
+        An earlier planner/retriever/synthesizer graph was collapsed into one agent with dynamic
+        tool routing: coordination was costing more than it added. One retrieval pass feeds both
+        the answer and the Sources panel, so you check the same evidence the model used. An
+        answer shipping without citations gets re-run. <b>102 unit tests</b>, DeepEval checks.
       </>
     ),
     metrics: [
       ['1 retrieval pass', 'answer + page citations'],
-      ['−68% tokens', '6.8 s → 1.9 s single agent'],
+      ['repair pass', 'uncited answers re-run before shipping'],
       ['102 tests', 'Ollama · llama.cpp · MLX · Gemini'],
     ],
     stack: [
@@ -187,17 +153,18 @@ export const PROJECTS = [
     href: 'https://github.com/MaithreshVaddi-27/Resume_Crew',
     desc: (
       <>
-        Matches a resume (PDF, DOCX, TXT, MD) against a job description using deterministic keyword
-        coverage plus CrewAI 1.15 analysis without fabricating skills. Exports nine structured
-        artifacts per run, including PDF/DOCX reports, skills gaps, and <code>run_meta.json</code>.
+        Most resume tools will invent experience to please you. Resume Crew scores a resume
+        against the job description with deterministic keyword coverage first, then lets CrewAI
+        explain gaps — editing only what the resume and posting actually evidence. Nine
+        artifacts per run, including PDF/DOCX reports and <code>run_meta.json</code>.
       </>
     ),
     highlight: (
       <>
-        Runs locally on MLX-LM (Apple Silicon) or Ollama with CrewAI telemetry disabled for PII
-        privacy. Verified with <b>52 pytest functions</b> across 8 modules, Docker Compose, and{' '}
-        <code>--check-hardware</code>; explicitly labels overlap scores as whole-term signals rather
-        than ATS simulation.
+        Runs locally on MLX-LM (Apple Silicon) or Ollama with CrewAI telemetry disabled, because
+        resumes are PII. Overlap scores are labelled whole-term signals, not ATS simulation.{' '}
+        <b>52 pytest functions</b> across 8 modules, Docker Compose, and a{' '}
+        <code>--check-hardware</code> preflight.
       </>
     ),
     metrics: [
@@ -220,26 +187,32 @@ export const PROJECTS = [
     href: 'https://github.com/MaithreshVaddi-27/MCP_SkillMap_Agent',
     desc: (
       <>
-        Four multi-turn Python CLI agents built on LangChain, LangGraph checkpointing, and Composio
-        MCP: SkillMap (Tavily + JSearch), SalaryInsights (Firecrawl across salary boards),
-        CourseFinder (Tavily + YouTube), and Email Inbox Summarizer (draft-only Gmail triage).
+        Four small CLI agents on LangChain, LangGraph checkpointing, and Composio MCP —{' '}
+        <a href="https://github.com/MaithreshVaddi-27/MCP_SkillMap_Agent" target="_blank" rel="noopener noreferrer">SkillMap</a>{' '}
+        researches skill demand and live listings,{' '}
+        <a href="https://github.com/MaithreshVaddi-27/MCP_SalaryInsights_Agent" target="_blank" rel="noopener noreferrer">SalaryInsights</a>{' '}
+        pulls pay data from public boards,{' '}
+        <a href="https://github.com/MaithreshVaddi-27/MCP_CourseFinder_Agent" target="_blank" rel="noopener noreferrer">CourseFinder</a>{' '}
+        finds learning material, and the{' '}
+        <a href="https://github.com/MaithreshVaddi-27/MCP_Email_Inbox_Summarizer" target="_blank" rel="noopener noreferrer">Email Inbox Summarizer</a>{' '}
+        triages Gmail into drafts. It never sends.
       </>
     ),
     highlight: (
       <>
         Documents concrete runtime boundaries in each repo: in-process thread memory, tool-skip
-        fallbacks on general salary queries, and pinning <code>mcp==1.29.0</code> against a
-        breaking <code>langchain-mcp-adapters==0.3.1</code> mismatch.
+        fallbacks on general salary queries, and pinned MCP dependencies after a breaking
+        adapter mismatch.
       </>
     ),
     metrics: [
       ['4 CLI agents', 'skills · salary · courses · mail'],
       ['drafts only', '5 Gmail tools, never sends'],
-      ['mcp 1.29.0', 'pinned · Firecrawl · JSearch'],
+      ['pinned MCP deps', 'Firecrawl · JSearch · Tavily'],
     ],
     stack: [
       'LangChain · LangGraph',
-      'Composio MCP (mcp 1.29.0)',
+      'Composio MCP',
       'Gemini',
       'Tavily · JSearch · Firecrawl',
     ],
