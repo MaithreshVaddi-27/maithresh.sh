@@ -6,12 +6,13 @@ Built with **React**, **Vite**, and the **Astryx Design System** (`@astryxdesign
 
 ## Highlights
 
-- **Hero & Specimen (`HeroSection.jsx`):** Asymmetric editorial hero (`5` core systems, `13` workflows, `8.0` CGPA) with `Resume PDF` access, `SPEC // MV-2027` hardware-spec card, and Verified Monolith SVG mark.
-- **Featured AI & Agentic Systems (`FeaturedSystems.jsx`):** Five systems (`TrustRAG` with 827 tests and a frozen 25-query evaluation, `CareerOS-Pro`, `Agentic DocuChat`, `Resume Crew`, `Open Skillbook`) plus a 4-item Extended Systems Archive (`MCP Agents Suite`, `Home Credit LAP Voice Agent`, `AI Game Development Crew`, `F5-TTS Podcast Generator`) with `@formkit/auto-animate` category filtering.
+- **Hero & Specimen (`HeroSection.jsx`):** Asymmetric editorial hero (`5` core systems, `13` workflows, `8.0` CGPA) with `Resume PDF` access, `SPEC // MV-2027` hardware-spec card, and the animated Verified Monolith mark.
+- **Pointer Effects (`pointerEffects.js`):** Cobalt reveal glow following the cursor across system/ledger cards, plus a full-replacement dot & trailing ring cursor (`brand-barlife` pulse, press feedback) — fine pointers only; the native cursor is restored untouched on touch and under reduced-motion.
+- **Featured AI & Agentic Systems (`FeaturedSystems.jsx`):** Five systems (`TrustRAG` with 827 pytest tests and a frozen 25-query evaluation, `CareerOS-Pro`, `Agentic DocuChat`, `Resume Crew`, `Open Skillbook`) plus a 4-item Extended Systems Archive (`MCP Agents Suite`, `Home Credit LAP Voice Agent`, `AI Game Development Crew`, `F5-TTS Podcast Generator`) with `@formkit/auto-animate` category filtering (CrewAI / Voice & Speech / MCP Agents).
 - **Interactive Architecture Workbench (`ArchitectureWorkbench.jsx`):** 4-tab execution simulator (`TrustRAG`, `DocuChat`, `Resume Crew`, `CareerOS-Pro`) with WAI-ARIA `tablist` semantics, progressive `document.startViewTransition`, animated SVG signal conduit, and stage-by-stage nominal/recovery trace.
 - **Workflow Automations & Scoped Team ML (`AutomationsAndTeam.jsx`):** Direct-linked automations across n8n (`10` workflows), Make.com (`2` workflows), PodEase Pro (`live`), and Automation Anywhere (`rpa`) alongside team systems (`CrimeSleuth`, `SignatureSense`).
-- **Engineering Stack Matrix (`StackMatrix.jsx`):** Balanced four-domain tooling breakdown (`llm.sh`, `automation.sh`, `backend.sh` with `FastAPI` + `Uvicorn`, `cloud.sh`) backed by implemented repositories.
-- **Education, Training, Workshops, Telemetry & Footer (`BackgroundAndContact.jsx`):** Track-grouped KMIT B.Tech CSE coursework (`CGPA 8.0/10`), `NxtWave` add-on training (GenAI/LLM Apps, MCP across Cursor/n8n/Agents, Automations, Python, Adv JS, DSA, MySQL/SQLite, Bootstrap) plus `Outskill AI Mastermind` certification training, 3 Workshops (`AI 2.0 [NxtWave]`, `StudyComrade`, `Figma UX [NxtWave]`), keyboard-accessible GitHub telemetry (`12M Matrix`, `90D Zoom`, `Monthly`), and a 3-column WCAG-compliant Astryx footer.
+- **Engineering Stack (`StackMatrix.jsx`):** Four-domain tooling breakdown (LLM / Agentic AI, Automation & Voice, Backend & Data, ML, Testing & Tooling) backed by implemented repositories.
+- **Education, Certifications & Training, Workshops, Telemetry & Footer (`EducationLedger.jsx`, `BackgroundAndContact.jsx`, `SiteFooter.jsx`):** Track-grouped KMIT B.Tech CSE coursework (`CGPA 8.0/10`), `NxtWave` training (GenAI/LLM Apps, MCP across Cursor/n8n/Agents, Automations, Python, Adv JS, DSA, MySQL/SQLite, Bootstrap) plus `Outskill AI Mastermind` certification training, 3 Workshops (`AI 2.0 [NxtWave]`, `StudyComrade`, `Figma UX [NxtWave]`), keyboard-accessible GitHub telemetry (`12M Matrix`, `90D Zoom`, `Monthly`), and a 3-column WCAG-compliant Astryx footer.
 - **Discovery & Security:** Machine-readable `/llms.txt` and `/.well-known/ard.json` (ARD manifest), JSON-LD `Person` schema, `robots.txt` + `sitemap.xml`, and Cloudflare `_headers` (`script-src 'self'`, `object-src 'none'`, COOP/CORP, immutable `/assets/*` caching).
 
 ## Branches
@@ -47,7 +48,7 @@ npm run refresh:contributions # Refresh bundled GitHub contribution snapshot
 ├── .well-known/
 │   └── ard.json                      # Agentic Resource Discovery (ARD) manifest
 ├── assets/
-│   ├── brand/                        # Verified Monolith icons, favicons, PWA icons, brand kit
+│   ├── brand/                        # Verified Monolith icons & favicons (masters in brand/)
 │   ├── illustrations/                # Hero terminal portrait SVG
 │   ├── project-icons/                # System and archive SVG badges
 │   ├── og-image.jpg                  # OpenGraph & Twitter share card (1200x630)
@@ -59,7 +60,7 @@ npm run refresh:contributions # Refresh bundled GitHub contribution snapshot
 │   ├── README.md                     # Documentation index
 │   ├── SYSTEMS_AUDIT_AND_UPGRADES.md # Design, UX, performance, and accessibility audit report
 │   ├── free-deploy-options.md        # Cloudflare Pages & static deployment notes
-│   └── portfolio-update/             # Phase 1–4 audits, content plans & QA reports
+│   └── portfolio-update/             # Audit cycles 01–12: content, design, security, animation & cleanup reports
 ├── resume/
 │   └── Resume.pdf                    # Compiled resume PDF copied into dist/resume/Resume.pdf
 ├── scripts/
@@ -72,18 +73,19 @@ npm run refresh:contributions # Refresh bundled GitHub contribution snapshot
 │   ├── data/                         # Verified projects, architecture simulation, stack, contributions
 │   ├── features/
 │   │   ├── architecture/             # ArchitectureWorkbench.jsx (View Transitions + StatusDot trace)
-│   │   ├── background/               # BackgroundAndContact.jsx (Telemetry heatmap, monthly bars, inspector)
+│   │   ├── background/               # EducationLedger, BackgroundAndContact (telemetry heatmap), SiteFooter
 │   │   ├── hero/                     # HeroSection.jsx + SPEC // MV-2027 card
 │   │   ├── stack/                    # StackMatrix.jsx
 │   │   ├── systems/                  # FeaturedSystems.jsx (AutoAnimate filtering + external icons)
 │   │   └── workflows/                # AutomationsAndTeam.jsx
-│   ├── fonts/                        # Self-hosted Inter & JetBrains Mono WOFF2
 │   ├── styles/
 │   │   ├── tokens.css                # External head stylesheet: @font-face, tokens, obsidian ground
 │   │   └── monograph.css             # External component, telemetry & scroll-driven motion rules
 │   ├── theme/
 │   │   └── monographTheme.js         # Astryx defineTheme overrides (crisp motion + Cobalt tokens)
-│   └── utils/                        # sectionLoaders.js, viewTransition.js, contribStats.js
+│   └── utils/                        # sectionLoaders, viewTransition, contribStats, pointerEffects
+├── public/
+│   └── fonts/                        # Self-hosted Inter & JetBrains Mono WOFF2
 └── tests/
     └── verify.js                     # Automated structure, CSP, SEO, and dist/ verification gate
 ```
