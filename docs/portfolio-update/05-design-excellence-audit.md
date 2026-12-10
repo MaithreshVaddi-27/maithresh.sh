@@ -248,7 +248,8 @@ Each phase: implement incrementally, run `npm run lint && npm test && npm run bu
 ### Hero portrait blend (post-07, owner-directed)
 - **SVG de-chromed + tight-cropped:** removed terminal window chrome (gradient bg, border rect, divider, traffic dots, title text) from `terminal-portrait.svg`; viewBox tightened to measured ink (`12 34 572 822` from text baselines 48.1–851, ink right edge x≈570). SMIL row-reveal clips and all glyphs untouched; file 37.9KB → 37.2KB.
 - **Resize:** removed `max-width` caps (340px base, 196px ≤480px) from `.specimen-portrait img` — portrait now renders at full well width (388×568px desktop measured, 328px mobile), sitting directly on the inset surface with no inner rectangle or double frame.
-- **Verified:** Brave captures desktop 1440 + mobile 390 after full SMIL reveal (7s wait, cache-busted reloads): no chrome, no clipping, prompt line complete, console clean. Lint/build/tests pass.
+- **Correction (same day):** the first crop (right edge 584) was based on an early canvas measurement and clipped true ink extending to x=820 (computed from `textLength` advances + canvas Y-extent 38–853). Owner screenshot caught the live clipping. viewBox corrected to `10 30 820 831`; re-verified desktop + mobile with cache-busted reloads and 7s SMIL waits: full figure, no clipping either side.
+- **Verified:** Brave captures desktop 1440 + mobile 390 after full SMIL reveal: no chrome, prompt line complete, console clean. Lint/build/tests pass.
 - **Leftover closures:** dual nav-underline explained (current-link underline + `:focus-visible` underline on the focused link are independent, intended); GitHub bio scope refresh initiated via `gh auth refresh -s user` (owner completes device-code entry).
 
 ## Validation criteria for "done"
