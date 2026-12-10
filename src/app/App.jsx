@@ -14,8 +14,11 @@ import {
   prefetchBelowFold,
   prefetchSection,
 } from '../utils/sectionLoaders'
+import { initPointerEffects } from '../utils/pointerEffects'
 
 export default function App() {
+  useEffect(() => initPointerEffects(), [])
+
   useEffect(() => {
     if (typeof window === 'undefined') return undefined
     if (typeof window.requestIdleCallback === 'function') {

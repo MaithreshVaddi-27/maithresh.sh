@@ -697,6 +697,8 @@ main {
 }
 
 .system-row-inner {
+  position: relative;
+  z-index: 1;
   transition: transform var(--duration-panel) var(--ease-editorial);
 }
 
@@ -881,6 +883,7 @@ main {
 }
 
 .ledger-entry {
+  position: relative;
   border-top: 1px solid var(--hairline);
   padding-top: var(--spacing-5);
   display: flex;
@@ -892,6 +895,7 @@ main {
 }
 
 .ledger-entry > * {
+  position: relative;
   min-width: 0;
 }
 
@@ -899,8 +903,88 @@ main {
   margin-top: var(--spacing-7);
 }
 
-.ledger-entry:hover {
+.ledger-entry:hover,
+.ledger-entry:focus-within {
   border-top-color: var(--cobalt-400);
+}
+
+/* Pointer reveal: cobalt glow following the cursor across cards (fine pointers only). */
+@media (hover: hover) and (pointer: fine) {
+  .system-row::after,
+  .ledger-entry::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    opacity: 0;
+    transition: opacity var(--duration-panel) var(--ease-editorial);
+    background: radial-gradient(
+      520px circle at var(--mx, 50%) var(--my, 50%),
+      rgba(96, 165, 250, 0.1),
+      transparent 55%
+    );
+  }
+
+  .system-row:hover::after,
+  .system-row:focus-within::after,
+  .ledger-entry:hover::after,
+  .ledger-entry:focus-within::after {
+    opacity: 1;
+  }
+}
+
+/* Full replacement: native cursor hidden only after JS init adds the class.
+   Any failure path (no JS, coarse, reduced-motion) never gets the class. */
+html.has-custom-cursor,
+html.has-custom-cursor * {
+  cursor: none !important;
+}
+
+/* Cursor: instant centre dot + lerped trailing ring. */
+.pointer-cursor-dot,
+.pointer-cursor-ring {
+  position: fixed;
+  top: 0;
+  left: 0;
+  border-radius: 50%;
+  pointer-events: none;
+  z-index: 200;
+  opacity: 0;
+  transition: opacity 180ms ease;
+}
+
+.pointer-cursor-dot {
+  box-sizing: border-box;
+  width: 8px;
+  height: 8px;
+  margin: -4px 0 0 -4px;
+  background: var(--ink-primary);
+  border: 1px solid var(--cobalt-400);
+}
+
+.pointer-cursor-ring {
+  width: 30px;
+  height: 30px;
+  margin: -15px 0 0 -15px;
+  border: 1px solid rgba(96, 165, 250, 0.45);
+}
+
+.pointer-cursor-dot.is-visible,
+.pointer-cursor-ring.is-visible {
+  opacity: 1;
+}
+
+.pointer-cursor-ring.is-active {
+  border-color: rgba(96, 165, 250, 0.85);
+}
+
+@media print {
+  .system-row::after,
+  .ledger-entry::after,
+  .pointer-cursor-dot,
+  .pointer-cursor-ring {
+    display: none;
+  }
 }
 
 .ledger-entry p {

@@ -31,6 +31,7 @@ const required = [
   'src/utils/sectionLoaders.js',
   'src/utils/viewTransition.js',
   'src/utils/contribStats.js',
+  'src/utils/pointerEffects.js',
   'src/features/hero/HeroSection.jsx',
   'src/features/architecture/ArchitectureWorkbench.jsx',
   'src/features/systems/FeaturedSystems.jsx',
