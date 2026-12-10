@@ -29,7 +29,7 @@ export default function AutomationsAndTeam() {
                 <HStack justify="between" align="center" className="ledger-head">
                   <HStack gap={1.5} align="center">
                     {item.live && (
-                      <StatusDot variant="accent" isPulsing label="Live workflow deployment" />
+                      <StatusDot variant="accent" isPulsing label="Live" />
                     )}
                     <Badge
                       variant={item.live ? 'blue' : 'neutral'}
@@ -38,6 +38,7 @@ export default function AutomationsAndTeam() {
                   </HStack>
                   <Button
                     label="Inspect"
+                    aria-label={`${item.title} (opens in new tab)`}
                     variant="ghost"
                     size="sm"
                     endContent={<Icon icon="externalLink" size="sm" />}
@@ -78,6 +79,7 @@ export default function AutomationsAndTeam() {
                   <Badge variant="info" label={proj.tag} />
                   <Button
                     label="Repo"
+                    aria-label={`${proj.title} repository on GitHub (opens in new tab)`}
                     variant="ghost"
                     size="sm"
                     endContent={<Icon icon="externalLink" size="sm" />}

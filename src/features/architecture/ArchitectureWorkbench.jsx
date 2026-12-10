@@ -51,7 +51,7 @@ export default function ArchitectureWorkbench() {
         </p>
 
         <div className="workbench-frame">
-          <TabList value={activeId} onChange={handleTabChange} role="tablist" hasDivider overflow="auto">
+          <TabList value={activeId} onChange={handleTabChange} role="tablist" aria-label="Architecture pipeline traces" hasDivider overflow="auto">
             {PANES.map((p) => (
               <Tab
                 key={p.id}
@@ -67,6 +67,7 @@ export default function ArchitectureWorkbench() {
             key={pane.id}
             id={`workbench-panel-${pane.id}`}
             role="tabpanel"
+            aria-label={pane.name}
           >
             <HStack justify="between" align="center" wrap="wrap" gap={2}>
               <div>
@@ -96,7 +97,11 @@ export default function ArchitectureWorkbench() {
                     variant="ghost"
                     size="sm"
                     icon={<Icon icon={RotateCcw} size="sm" />}
-                    onClick={() => setSimMode(null)}
+                    onClick={(e) => {
+                      const wrap = e.currentTarget.parentElement
+                      setSimMode(null)
+                      requestAnimationFrame(() => wrap?.querySelector('button')?.focus())
+                    }}
                   />
                 )}
               </HStack>
@@ -191,7 +196,7 @@ export default function ArchitectureWorkbench() {
                     <StatusDot
                       variant={statusVariant}
                       isPulsing={Boolean(simMode)}
-                      label={activeOutcome ? `Simulation active: ${activeOutcome.title}` : 'Simulation idle'}
+                      label={activeOutcome ? activeOutcome.title : 'Idle'}
                     />
                     <Badge
                       variant={

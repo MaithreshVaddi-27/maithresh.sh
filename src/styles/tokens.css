@@ -69,6 +69,7 @@ html {
   caret-color: var(--cobalt-400);
   scrollbar-color: #252c3d var(--obsidian);
   scrollbar-width: thin;
+  -webkit-tap-highlight-color: transparent;
 }
 
 body {

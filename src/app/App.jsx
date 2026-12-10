@@ -31,22 +31,32 @@ export default function App() {
         Skip to main content
       </a>
       <Navbar />
-      <main id="main">
+      <main id="main" tabIndex={-1}>
         <ErrorBoundary>
           <HeroSection />
-          <Suspense fallback={<SectionSkeleton cards={3} height={180} />}>
+        </ErrorBoundary>
+        <ErrorBoundary>
+          <Suspense fallback={<SectionSkeleton cards={5} height={320} />}>
             <FeaturedSystems />
           </Suspense>
-          <Suspense fallback={<SectionSkeleton cards={1} height={320} />}>
+        </ErrorBoundary>
+        <ErrorBoundary>
+          <Suspense fallback={<SectionSkeleton cards={1} height={620} />}>
             <ArchitectureWorkbench />
           </Suspense>
-          <Suspense fallback={<SectionSkeleton cards={2} height={150} />}>
+        </ErrorBoundary>
+        <ErrorBoundary>
+          <Suspense fallback={<SectionSkeleton cards={6} height={180} />}>
             <AutomationsAndTeam />
           </Suspense>
-          <Suspense fallback={<SectionSkeleton cards={2} height={140} />}>
+        </ErrorBoundary>
+        <ErrorBoundary>
+          <Suspense fallback={<SectionSkeleton cards={4} height={200} />}>
             <StackMatrix />
           </Suspense>
-          <Suspense fallback={<SectionSkeleton cards={2} height={160} />}>
+        </ErrorBoundary>
+        <ErrorBoundary>
+          <Suspense fallback={<SectionSkeleton cards={6} height={240} />}>
             <BackgroundAndContact />
           </Suspense>
         </ErrorBoundary>

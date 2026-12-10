@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from 'react'
-import { useAutoAnimate } from '@formkit/auto-animate/react'
+import { useAutoAnimateReducedMotion } from '../../utils/useAutoAnimateReducedMotion'
 import { Button } from '@astryxdesign/core/Button'
 import { HStack } from '@astryxdesign/core/HStack'
 import { Icon } from '@astryxdesign/core/Icon'
@@ -15,29 +15,43 @@ const LINKS = [
   ['#automations', 'Automations', 'automations'],
   ['#stack', 'Stack', 'stack'],
   ['#background', 'Background', 'background'],
+  ['#contact', 'Contact', 'background'],
 ]
+
+function scrollAndFocusSection(href) {
+  const target = document.querySelector(href)
+  if (!target) return false
+  target.scrollIntoView({ behavior: 'smooth' })
+  if (!target.hasAttribute('tabindex')) target.setAttribute('tabindex', '-1')
+  target.focus({ preventScroll: true })
+  return true
+}
 
 export default function Navbar() {
   const [menuOpen, setMenuOpen] = useState(false)
   const [isScrolled, setIsScrolled] = useState(false)
-  const [activeHash, setActiveHash] = useState('#systems')
+  const [activeHash, setActiveHash] = useState('#top')
   const headerRef = useRef(null)
-  const [drawerSlotRef] = useAutoAnimate({ duration: 200 })
+  const [drawerSlotRef] = useAutoAnimateReducedMotion({ duration: 200 })
 
   useEffect(() => {
     let rafId = 0
+    const supportsScrollTimeline =
+      typeof CSS !== 'undefined' && CSS.supports('animation-timeline: scroll()')
 
     const updateActive = () => {
       rafId = 0
       const scrollY = window.scrollY
       setIsScrolled(scrollY > 16)
 
-      const maxScroll = Math.max(1, document.documentElement.scrollHeight - window.innerHeight)
-      const ratio = Math.min(1, Math.max(0, scrollY / maxScroll))
-      headerRef.current?.style.setProperty('--scroll-progress', ratio.toFixed(4))
+      if (!supportsScrollTimeline) {
+        const maxScroll = Math.max(1, document.documentElement.scrollHeight - window.innerHeight)
+        const ratio = Math.min(1, Math.max(0, scrollY / maxScroll))
+        headerRef.current?.style.setProperty('--scroll-progress', ratio.toFixed(4))
+      }
 
-      const headerOffset = 140
-      let current = LINKS[0][0]
+      const headerOffset = 100
+      let current = '#top'
       for (const [href] of LINKS) {
         const el = document.querySelector(href)
         if (el && el.getBoundingClientRect().top <= headerOffset) {
@@ -45,7 +59,7 @@ export default function Navbar() {
         }
       }
       if (window.innerHeight + scrollY >= document.documentElement.scrollHeight - 48) {
-        current = '#background'
+        current = '#contact'
       }
       setActiveHash((prev) => (prev === current ? prev : current))
     }
@@ -129,6 +143,15 @@ export default function Navbar() {
                   aria-current={activeHash === href ? 'location' : undefined}
                   onMouseEnter={() => prefetchSection(loaderKey)}
                   onFocus={() => prefetchSection(loaderKey)}
+                  onClick={() => {
+                    prefetchSection(loaderKey)
+                    if (!document.querySelector(href)) {
+                      window.setTimeout(
+                        () => document.querySelector(href)?.scrollIntoView({ behavior: 'smooth' }),
+                        400
+                      )
+                    }
+                  }}
                 >
                   {label}
                 </a>
@@ -176,8 +199,17 @@ export default function Navbar() {
                   key={href}
                   href={href}
                   className={`mobile-nav-link${activeHash === href ? ' is-current' : ''}`}
+                  aria-current={activeHash === href ? 'location' : undefined}
                   onMouseEnter={() => prefetchSection(loaderKey)}
-                  onClick={() => setMenuOpen(false)}
+                  onFocus={() => prefetchSection(loaderKey)}
+                  onClick={(e) => {
+                    e.preventDefault()
+                    setMenuOpen(false)
+                    prefetchSection(loaderKey)
+                    if (!scrollAndFocusSection(href)) {
+                      window.setTimeout(() => scrollAndFocusSection(href), 400)
+                    }
+                  }}
                 >
                   {label}
                 </a>

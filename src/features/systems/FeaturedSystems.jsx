@@ -1,5 +1,5 @@
 import { useState } from 'react'
-import { useAutoAnimate } from '@formkit/auto-animate/react'
+import { useAutoAnimateReducedMotion } from '../../utils/useAutoAnimateReducedMotion'
 import { Heading } from '@astryxdesign/core/Heading'
 import { Badge } from '@astryxdesign/core/Badge'
 import { Button } from '@astryxdesign/core/Button'
@@ -25,8 +25,8 @@ function matchesFilter(item, filter) {
 export default function FeaturedSystems() {
   const [showArchive, setShowArchive] = useState(false)
   const [archiveFilter, setArchiveFilter] = useState('all')
-  const [archiveParentRef] = useAutoAnimate({ duration: 220 })
-  const [gridParentRef] = useAutoAnimate({ duration: 220 })
+  const [archiveParentRef] = useAutoAnimateReducedMotion({ duration: 220 })
+  const [gridParentRef] = useAutoAnimateReducedMotion({ duration: 220 })
 
   const filteredArchive = MORE_PROJECTS.filter((item) => matchesFilter(item, archiveFilter))
 
@@ -70,6 +70,7 @@ export default function FeaturedSystems() {
 
                   <Button
                     label="Source Repo"
+                    aria-label={`${project.title} source code on GitHub (opens in new tab)`}
                     variant="secondary"
                     size="sm"
                     endContent={<Icon icon="externalLink" size="sm" />}
@@ -157,6 +158,7 @@ export default function FeaturedSystems() {
                         </HStack>
                         <Button
                           label="Repo"
+                          aria-label={`${item.title} repository on GitHub (opens in new tab)`}
                           variant="ghost"
                           size="sm"
                           endContent={<Icon icon="externalLink" size="sm" />}

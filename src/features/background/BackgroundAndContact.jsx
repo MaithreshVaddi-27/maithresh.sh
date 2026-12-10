@@ -1,5 +1,4 @@
 import { useEffect, useMemo, useRef, useState } from 'react'
-import { useAutoAnimate } from '@formkit/auto-animate/react'
 import { Heading } from '@astryxdesign/core/Heading'
 import { Badge } from '@astryxdesign/core/Badge'
 import { Button } from '@astryxdesign/core/Button'
@@ -50,9 +49,16 @@ export default function BackgroundAndContact() {
   const [isSyncingLive, setIsSyncingLive] = useState(
     () => typeof navigator === 'undefined' || !navigator.connection?.saveData
   )
-  const [viewMode, setViewMode] = useState('12m')
+  const [viewMode, setViewMode] = useState(() =>
+    typeof window !== 'undefined' &&
+    (window.matchMedia('(max-width: 760px)').matches ||
+      window.matchMedia('(pointer: coarse)').matches)
+      ? '90d'
+      : '12m'
+  )
   const [hoveredDay, setHoveredDay] = useState(null)
   const [hoveredMonth, setHoveredMonth] = useState(null)
+  const [selectedMonth, setSelectedMonth] = useState(null)
   const [hoverLevel, setHoverLevel] = useState(null)
   const [lockedLevel, setLockedLevel] = useState(null)
   const [isRevealed, setIsRevealed] = useState(false)
@@ -60,7 +66,6 @@ export default function BackgroundAndContact() {
 
   const copyTimerRef = useRef(null)
   const contribWrapRef = useRef(null)
-  const [stageAnimateRef] = useAutoAnimate({ duration: 220 })
 
   useEffect(() => {
     if (typeof navigator !== 'undefined' && navigator.connection?.saveData) {
@@ -148,6 +153,7 @@ export default function BackgroundAndContact() {
       setViewMode(nextMode)
       setHoveredDay(null)
       setHoveredMonth(null)
+      setSelectedMonth(null)
     })
   }
 
@@ -161,22 +167,29 @@ export default function BackgroundAndContact() {
 
   const handleHeatmapKeyDown = (e) => {
     if (!grid.cells.length) return
-    const currentIdx = hoveredDay ? grid.cells.findIndex((c) => c.date === hoveredDay.date) : -1
-    let nextIdx = -1
-    if (e.key === 'ArrowRight') nextIdx = currentIdx < 0 ? 0 : Math.min(grid.cells.length - 1, currentIdx + 1)
-    else if (e.key === 'ArrowLeft') nextIdx = currentIdx < 0 ? grid.cells.length - 1 : Math.max(0, currentIdx - 1)
-    else if (e.key === 'ArrowDown') nextIdx = currentIdx < 0 ? 0 : Math.min(grid.cells.length - 1, currentIdx + 7)
-    else if (e.key === 'ArrowUp') nextIdx = currentIdx < 0 ? grid.cells.length - 1 : Math.max(0, currentIdx - 7)
-    else if (e.key === 'Home') nextIdx = 0
-    else if (e.key === 'End') nextIdx = grid.cells.length - 1
+    // Cells are column-major (col = week, row = weekday), so spatial arrows
+    // step by ±7 horizontally and ±1 vertically.
+    const byPos = new Map(grid.cells.map((c) => [`${c.col},${c.row}`, c]))
+    const current = hoveredDay ? grid.cells.find((c) => c.date === hoveredDay.date) : null
+    let next = null
+    if (e.key === 'ArrowRight') next = current ? byPos.get(`${current.col + 1},${current.row}`) : grid.cells[0]
+    else if (e.key === 'ArrowLeft') next = current ? byPos.get(`${current.col - 1},${current.row}`) : grid.cells.at(-1)
+    else if (e.key === 'ArrowDown') next = current ? byPos.get(`${current.col},${current.row + 1}`) : grid.cells[0]
+    else if (e.key === 'ArrowUp') next = current ? byPos.get(`${current.col},${current.row - 1}`) : grid.cells.at(-1)
+    else if (e.key === 'Home') next = grid.cells[0]
+    else if (e.key === 'End') next = grid.cells.at(-1)
     else if (e.key === 'Escape') {
       setHoveredDay(null)
       return
     } else {
       return
     }
+    if (!next) return
     e.preventDefault()
-    setHoveredDay(grid.cells[nextIdx])
+    setHoveredDay(next)
+    e.currentTarget
+      .querySelector(`[data-date="${next.date}"]`)
+      ?.scrollIntoView({ block: 'nearest', inline: 'nearest' })
   }
 
   const activeLevel = hoverLevel !== null ? hoverLevel : lockedLevel
@@ -193,6 +206,8 @@ export default function BackgroundAndContact() {
   const svgWidth = gutterX + grid.totalCols * step - (step - cellSize)
   const svgHeight = topAxisY + 7 * step - (step - cellSize)
 
+  const shownMonth = hoveredMonth || selectedMonth
+
   let readoutText = `Peak: ${stats.peakDay.count} commits on ${formatContributionDate(
     stats.peakDay.date
   )} · Last 30d: ${stats.recent30Total} · Hover cells or swatches to inspect`
@@ -203,12 +218,12 @@ export default function BackgroundAndContact() {
     const lvlDesc = LEVEL_LABELS[hoveredDay.level] || LEVEL_LABELS[0]
     readoutText = `${formatContributionDate(hoveredDay.date)} · ${hoveredDay.count} ${noun} · ${lvlDesc}`
     readoutLevel = hoveredDay.level
-  } else if (hoveredMonth) {
-    const noun = hoveredMonth.count === 1 ? 'contribution' : 'contributions'
-    readoutText = `${hoveredMonth.label} ${hoveredMonth.year} · ${hoveredMonth.count} ${noun} across ${hoveredMonth.activeDays} active days`
+  } else if (shownMonth) {
+    const noun = shownMonth.count === 1 ? 'contribution' : 'contributions'
+    readoutText = `${shownMonth.label} ${shownMonth.year} · ${shownMonth.count} ${noun} across ${shownMonth.activeDays} active days`
     let monthLvl = 3
-    if (hoveredMonth.count === 0) monthLvl = 0
-    else if (hoveredMonth.count >= 80) monthLvl = 4
+    if (shownMonth.count === 0) monthLvl = 0
+    else if (shownMonth.count >= 80) monthLvl = 4
     readoutLevel = monthLvl
   } else if (activeLevel !== null) {
     const matchingDays = grid.days.filter((d) => d.level === activeLevel).length
@@ -392,6 +407,7 @@ export default function BackgroundAndContact() {
                 onMouseLeave={() => setHoveredDay(null)}
                 onFocus={() => setHoveredDay(stats.peakDay)}
                 onBlur={() => setHoveredDay(null)}
+                aria-pressed={hoveredDay?.date === stats.peakDay.date}
                 onClick={() =>
                   setHoveredDay((prev) =>
                     prev?.date === stats.peakDay.date ? null : stats.peakDay
@@ -408,20 +424,16 @@ export default function BackgroundAndContact() {
 
             <Divider variant="subtle" />
 
-            <div className="contrib-stage" ref={stageAnimateRef}>
+            <div className="contrib-stage">
               {viewMode === 'monthly' ? (
-                <div
-                  className="contrib-bars"
-                  role="img"
-                  aria-label="12-month GitHub contribution bar chart"
-                >
+                <div className="contrib-bars">
                   {stats.monthlyTotals.map((month, idx) => {
                     const heightPct =
                       month.count === 0
                         ? 4
                         : Math.max(10, Math.round((month.count / stats.peakMonthCount) * 100))
                     const isPeakMonth = month.count === stats.peakMonthCount && month.count > 0
-                    const isActiveBar = hoveredMonth?.key === month.key
+                    const isActiveBar = shownMonth?.key === month.key
                     return (
                       <button
                         key={month.key}
@@ -434,6 +446,10 @@ export default function BackgroundAndContact() {
                         onMouseLeave={() => setHoveredMonth(null)}
                         onFocus={() => setHoveredMonth(month)}
                         onBlur={() => setHoveredMonth(null)}
+                        onClick={() =>
+                          setSelectedMonth((prev) => (prev?.key === month.key ? null : month))
+                        }
+                        aria-pressed={selectedMonth?.key === month.key}
                         aria-label={`${month.label} ${month.year}: ${month.count} contributions`}
                       >
                         <span className="contrib-bar-count tabular-metric">{month.count}</span>
@@ -494,6 +510,7 @@ export default function BackgroundAndContact() {
                           height={cellSize}
                           rx={2.5}
                           data-level={day.level}
+                          data-date={day.date}
                           style={{ '--col': day.col }}
                           className={`contrib-cell${
                             isDayActive || isLevelMatch ? ' is-highlighted' : ''
@@ -532,6 +549,8 @@ export default function BackgroundAndContact() {
                     aria-pressed={lockedLevel === lvl}
                     onMouseEnter={() => setHoverLevel(lvl)}
                     onMouseLeave={() => setHoverLevel(null)}
+                    onFocus={() => setHoverLevel(lvl)}
+                    onBlur={() => setHoverLevel(null)}
                     onClick={() => setLockedLevel((prev) => (prev === lvl ? null : lvl))}
                   />
                 ))}
@@ -574,6 +593,9 @@ export default function BackgroundAndContact() {
               onClick={handleCopyEmail}
               title={`Copy ${EMAIL_ADDRESS} to clipboard`}
             />
+            <span aria-live="polite" role="status" className="sr-only">
+              {copiedEmail ? 'Email address copied to clipboard' : ''}
+            </span>
           </HStack>
         </div>
       </section>

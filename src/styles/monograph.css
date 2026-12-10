@@ -9,6 +9,18 @@
   font-variant-numeric: tabular-nums;
 }
 
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  padding: 0;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+  border: 0;
+}
+
 .dl-reset {
   margin: 0;
 }
@@ -130,7 +142,8 @@
 }
 
 .nav-link.is-current::after,
-.nav-link:hover::after {
+.nav-link:hover::after,
+.nav-link:focus-visible::after {
   transform: scaleX(1);
 }
 
@@ -172,6 +185,11 @@
 .mobile-nav-link.is-current,
 .mobile-nav-link:hover {
   color: var(--cobalt-400);
+}
+
+.mobile-nav-link:focus-visible {
+  color: var(--cobalt-400);
+  background: var(--surface);
 }
 
 /* ── Section Rhythm ───────────────────────────────────────────────────────── */
@@ -399,23 +417,11 @@
   border-color: var(--hairline-strong);
 }
 
-@keyframes panel-enter {
-  from {
-    opacity: 0;
-    transform: translateY(6px);
-  }
-  to {
-    opacity: 1;
-    transform: translateY(0);
-  }
-}
-
 .workbench-body {
   padding: 26px;
   display: grid;
   grid-template-columns: minmax(0, 1fr);
   gap: 22px;
-  animation: panel-enter 220ms var(--ease-editorial) both;
 }
 
 .workbench-body > * {
@@ -782,7 +788,6 @@
 
 .archive-reveal {
   margin-top: 20px;
-  animation: panel-enter 260ms var(--ease-editorial) both;
 }
 
 .archive-icon {
@@ -1021,6 +1026,7 @@
   overflow-x: auto;
   -webkit-overflow-scrolling: touch;
   padding-bottom: 4px;
+  mask-image: linear-gradient(to right, transparent, black 16px, black calc(100% - 16px), transparent);
 }
 
 .contrib-svg {
@@ -1059,7 +1065,7 @@
 }
 
 .contrib-wrap.is-revealed .contrib-cell {
-  animation: contrib-cell-enter 200ms var(--ease-editorial) both;
+  animation: contrib-cell-enter 200ms var(--ease-editorial) backwards;
   animation-delay: calc(var(--col, 0) * 4ms);
 }
 
@@ -1175,26 +1181,40 @@
 .contrib-legend-swatch {
   appearance: none;
   border: 1px solid transparent;
-  width: 14px;
-  height: 14px;
-  border-radius: 3px;
+  width: 24px;
+  height: 24px;
+  position: relative;
   display: inline-block;
   cursor: pointer;
   padding: 0;
+  background: transparent;
   transition: transform var(--duration-snap) var(--ease-editorial), border-color var(--duration-snap);
+}
+
+.contrib-legend-swatch::before {
+  content: '';
+  position: absolute;
+  inset: 5px;
+  border-radius: 3px;
+  background: var(--swatch-color, transparent);
+  border: 1px solid var(--swatch-border, transparent);
 }
 
 .contrib-legend-swatch:hover,
 .contrib-legend-swatch.is-locked {
-  border-color: var(--cobalt-300);
   transform: scale(1.18);
 }
 
-.contrib-legend-swatch[data-level='0'] { background: var(--contrib-0); border-color: var(--hairline); }
-.contrib-legend-swatch[data-level='1'] { background: var(--contrib-1); }
-.contrib-legend-swatch[data-level='2'] { background: var(--contrib-2); }
-.contrib-legend-swatch[data-level='3'] { background: var(--contrib-3); }
-.contrib-legend-swatch[data-level='4'] { background: var(--contrib-4); }
+.contrib-legend-swatch:hover::before,
+.contrib-legend-swatch.is-locked::before {
+  border-color: var(--cobalt-300);
+}
+
+.contrib-legend-swatch[data-level='0'] { --swatch-color: var(--contrib-0); --swatch-border: var(--hairline); }
+.contrib-legend-swatch[data-level='1'] { --swatch-color: var(--contrib-1); }
+.contrib-legend-swatch[data-level='2'] { --swatch-color: var(--contrib-2); }
+.contrib-legend-swatch[data-level='3'] { --swatch-color: var(--contrib-3); }
+.contrib-legend-swatch[data-level='4'] { --swatch-color: var(--contrib-4); }
 
 @keyframes contrib-cell-enter {
   from {
@@ -1330,7 +1350,7 @@
 
 /* ── Tactile Press Feedback ───────────────────────────────────────────────── */
 a:active,
-button:active {
+button:active:not(.contrib-legend-swatch):not(.contrib-bar-col) {
   transform: scale(0.985);
 }
 
@@ -1504,9 +1524,24 @@ button:active {
     align-items: center;
   }
 
-  .contrib-legend-swatch {
-    width: 16px;
-    height: 16px;
+  .ledger-head button,
+  .systems-archive-block button,
+  .workbench-body button,
+  .mobile-toggle button {
+    min-height: 44px;
+  }
+}
+
+/* Touch devices: hover lifts must not stick after tap */
+@media (hover: none) {
+  .brand-mark:hover .brand-glyph,
+  .specimen-card:hover .specimen-portrait img,
+  .system-row:hover .system-row-inner,
+  .system-row:hover .system-icon,
+  .tech-chip:hover,
+  .contrib-cell:hover,
+  .contrib-legend-swatch:hover {
+    transform: none;
   }
 }
 
@@ -1523,6 +1558,12 @@ button:active {
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    transition: none !important;
   }
 
   .hero-arrive,
