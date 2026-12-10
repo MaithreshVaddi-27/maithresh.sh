@@ -23,4 +23,4 @@ Net tracked saving ≈ 5.5 MB of binary evidence/asset weight; no source files d
 ## Verification
 
 - `rm -rf dist && npm run build` from scratch: pass (proves no stale artifact dependencies), plus `tests/verify.js`, lint, unit tests 10/10 — all after cleanup.
-- Post-push: live homepage serves the same JS/CSS hashes as the clean local build; removed banner URL expected 404 (checked), all referenced assets (favicons, manifest icons, og-image, project icons, portrait, resume PDF) resolve from dist as before.
+- Post-push: live homepage serves the same JS/CSS hashes as the clean local build. Removed banner URL: **404 on the GitHub Pages build** (verified); Cloudflare production still served the cached copy at last check (`cf-cache` + 1-year immutable header; no `CLOUDFLARE_API_TOKEN` in this env to list/purge deployments) — new Cloudflare deployments no longer include the file, so it clears on cache expiry/purge. All referenced assets (favicons, manifest icons, og-image, project icons, portrait, resume PDF) resolve from dist as before.
