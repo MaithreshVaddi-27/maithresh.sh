@@ -61,7 +61,7 @@ export const PROJECTS = [
       <>
         Runs by default on MLX, llama.cpp, or Ollama with embedded Qdrant, so no API key or data
         egress is required; MCP server, JWT revocation, SSRF-pinned fetching, and Prometheus{' '}
-        <code>/metrics</code> come standard. On a frozen 25-query evaluation (single run), the
+        <code>/api/v1/metrics</code> come standard. On a frozen 25-query evaluation (single run), the
         full pipeline reached <b>0.92 supported-claim coverage vs 0.68 without recovery</b>.
         Backed by <b>827 tests</b> across pytest, Vitest, Playwright, and k6.
       </>
@@ -87,7 +87,8 @@ export const PROJECTS = [
     desc: (
       <>
         The same role appears on six boards under different titles and dates. CareerOS-Pro
-        aggregates five job APIs plus employer career pages, then normalizes, deduplicates (exact{' '}
+        aggregates five job APIs (JSearch, Adzuna, Remotive, RemoteOK, Arbeitnow) plus employer
+        career pages, then normalizes, deduplicates (exact{' '}
         <code>url_hash</code>, then <code>content_hash</code>), and filters — all in pure Python,
         with missing fields kept as <code>unknown</code> instead of guessed.
       </>
@@ -121,8 +122,9 @@ export const PROJECTS = [
     desc: (
       <>
         Answers questions from PDFs offline — Ollama, llama.cpp, MLX, or optional Gemini — and
-        names the exact pages behind every reply. Content-hash ChromaDB IDs skip re-embedding
-        across restarts, and PDF text is treated as untrusted evidence, never as instructions.
+        names the exact pages behind every reply. Local bge-large embeddings with MMR retrieval
+        over ChromaDB; content-hash IDs skip re-embedding across restarts, and PDF text is
+        treated as untrusted evidence, never as instructions.
       </>
     ),
     highlight: (
