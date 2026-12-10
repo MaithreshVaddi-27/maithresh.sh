@@ -1,0 +1,186 @@
+# Design Excellence — Research, Audit & Recommendations
+
+**Date:** 2026-12-10 · **Status:** Awaiting approval — no site implementation yet
+**Method:** three parallel read-only audits (design tokens/visual system; UX/interaction/responsive/a11y; external portfolio research) + direct visual evidence (live-site captures at 1440px desktop and 390px mobile via Brave) + runtime verification of key claims (computed styles, font network log).
+**Hard constraints honored:** Astryx stays primary; no redesign/rewrite; no new dependencies; no content/copy changes in this phase; no screenshots added; contribution heatmap kept; uncommitted work preserved (tree was clean); nothing committed/pushed/deployed from this phase yet.
+
+---
+
+## Executive summary
+
+**No redesign is needed. The Systems Monograph identity is already distinctive** — bone-on-obsidian, cobalt, hairline ledgers, serif/mono specimen system. What separates it from excellent is not taste but **four mechanical defects**:
+
+1. **The type hierarchy the code asks for does not render.** Astryx `Heading` (0.7.17) has no `size` prop; 15 `size=` usages are dead. Verified at runtime: every `h3` computes to 17px and every `h4` to 14px, against a 44px `h2` — project titles are undersized by accident, not by design.
+2. **Tokens exist in three hand-copied places and have drifted**, including a latent contrast trap: docs say `--cobalt-500` is `#2563eb` (5.17:1), code defines it as `#3b82f6` (3.68:1, fails AA) — currently unused, waiting to bite.
+3. **Interaction details fight the user**: hover states stick on touch (no `(hover:hover)` guard anywhere in custom CSS), heatmap arrow keys move spatially inverted, legend swatches are 14–16px targets, monthly bars are buttons with no action.
+4. **Mobile hero composition**: identity line wraps raggedly, hero ledger stacks into three full-width blocks, and each project's 3-metric grid leaves an empty orphan cell in the new 2-column mobile layout.
+
+Everything below is refinement of the existing system. Prioritized, evidence-linked, ordered by impact ÷ complexity.
+
+---
+
+## Strengths to preserve (verified)
+
+- **Contrast of core pairs is excellent**: bone `#f4f2ed` on obsidian 17.38:1; secondary ink 8.13:1; white on cobalt `#2563eb` 5.17:1; cobalt-400 on canvas 7.65:1.
+- **Hairline ledger discipline**: 1px rules everywhere; the `gap:1px; background:hairline` metric-grid trick is elegant and consistent.
+- **Accessibility engineering is real**: skip link, global `:focus-visible`, reduced-motion block that kills animations/stagger, `prefers-contrast: more`, coarse-pointer 44px bumps for major targets, `font-optical-sizing: auto` with opsz fonts actually imported. Heading order (h1→h2→h3→h4) is clean across all sections.
+- **Section order and footer are complete** (sections, profiles, resume, back-to-top).
+- **Workbench View Transitions + `view()` entrances** already implement what current award sites are praised for — scoped, feature-detected in spirit, reduced-motion aware.
+- **Heatmap is already cobalt** (ramp `#171c26 → #60a5fa` in tokens), not GitHub-green. External research assumed otherwise; correction: the only heatmap color problem is low-end contrast (level 0 vs panel 1.08:1), not hue.
+
+---
+
+## Findings by area
+
+### Tokens & color
+- `design-system/tokens.json` is orphaned: nothing imports it, no generator script exists, and its naming scheme (`color.surface.panel`) matches neither `tokens.css` (`--surface`) nor Astryx (`--color-background-surface`). Version says 3.4.0 vs package 3.0.0.
+- **Cobalt off-by-one trap**: `--cobalt-500: #3b82f6` in `tokens.css:27` vs documented `#2563eb`; the real primary hides in `--cobalt-600`. Zero current uses — latent AA failure.
+- **Semantic collapse**: theme sets success = info = accent = `#60a5fa`. Any future Astryx "success" surface renders cobalt. Code already routes around it (`accent`/`blue` instead of `success` in 6 call sites). Neutral's real success green computes 7.20:1 on canvas — usable if distinctness is wanted.
+- **Undocumented working tokens**: `--ink-body` (main prose color), `--ink-subtle`, `--ink-strong` exist in no token file/README. `--inset` is hardcoded instead of aliased like siblings.
+- **Custom CSS consumes zero Astryx tokens directly** (0 `var(--color-*)`/`--spacing-*`/`--radius-*` in 1,580 lines of `monograph.css`); warning/error hexes hardcoded 8×; two different inline-code colors for the same element type; invented untokenised colors (`#1e2534` signal track, `#fca5a5` soft red).
+- **Boundary contrast**: `--hairline` 1.29:1 and `--hairline-strong` 1.88:1 vs canvas — below the 3:1 non-text threshold; adjacent surfaces differ by only 1.03–1.06:1, so depth is border-only and borders are faint. Even `prefers-contrast: more` reaches only 2.57:1.
+- **Badge palette leak**: `Badge variant="blue"` renders neutral's `#253c5a/#a1caff`, a visibly different blue from site cobalt.
+- "Warm obsidian" in docs describes a blue-grey ground with warm ink — fine pairing, inaccurate label.
+
+### Typography
+- **Dead `Heading size=` ×15** (verified in `Heading.d.ts` and at runtime: h3=17px, h4=14px everywhere). `Heading type="display-*"` is used zero times. `.editorial-heading` sets family/weight/tracking but no size.
+- **24 `!important`** in `monograph.css`, 12 of them fighting Astryx's own heading weights. Three trackings for one display face; hero clamp in code contradicts `tokens.json`.
+- No type scale in custom CSS: 42 font-size declarations, 15 values including a one-off 14.5px on the most-read prose. Astryx `Text` used only 10 times vs 19 raw `<p>`, 51 `<span>`.
+- 9–11px muted labels (`--ink-muted` 5.5:1) pass AA legally but are the least legible text on the page; small-text leading mostly unset.
+
+### Spacing, surfaces, depth
+- No spacing scale in the token layer at all; Astryx `--spacing-*` consumed only via `HStack/VStack gap` props. 125 ad-hoc px values (30 distinct, incl. off-grid 13/14/15/18/22/26/34/52/68px).
+- Container 1180px/28px is a magic number in no token file. Three unrelated section rhythms (68px sections, 64/72px hero, 32px rows).
+- Radii: token says 6/8/12/999px; CSS actually uses 9 values — containers alone use 12px, 10px, and 8px. Pill token used zero times.
+- Shadows: 4 declarations, zero tokenised; the one elevation moment (scrolled header) is an untokenised one-off. Depth is honestly flat/border-only — maintainable, but the faint borders (above) make it fragile.
+- Singletons: one `backdrop-filter: blur(16px)` header, one radial top glow (untokenised rgba). Generic dark-portfolio starter elements, mitigated by the ledger system elsewhere.
+
+### Astryx integration
+Used correctly where used (14 primitives). Bypassed in the middle: 94 `<div>`, 232 classNames, hand-rolled container/cards/grids/chips. Two chip systems coexist (Astryx `Badge` for tags, custom `.tech-chip` spans with unexplained cobalt-first-two highlighting).
+Verified 1:1 replacements exist in installed 0.7.17: `Card`+`Layout` (specimen/workbench frames), `MetadataList` (metric `<dl>`s), `Token`/`Badge` (tech chips), `Grid` responsive form, `Section` (section padding/dividers), `Code` (inline code), `VisuallyHidden` (skip link), `ClickableCard` (metric tiles). Not all 94 divs should die — semantic `<article>/<dl>` and animation wrappers are legitimate. Present as optional pattern-by-pattern phase, not a migration.
+
+### Navigation & IA
+- **No Contact (or email) in the sticky header**; hero CTAs omit email too. The primary email action exists only after the full heatmap section at page bottom. Highest-intent recruiter action is hardest to reach.
+- **Scrollspy lies at both ends**: initial state underlines "Systems" while in hero; the contact section force-maps to "Background" (contact isn't a nav target). 140px scrollspy threshold disagrees with 84px `scroll-margin-top`.
+- **Dead-anchor window**: lazy section ids don't exist until chunks mount; mobile drawer lacks focus/touch prefetch; fast activation scrolls nowhere and nothing retries.
+- **One ErrorBoundary for all below-fold content**: one chunk failure removes everything including footer/contact.
+- Skip-link target `<main>` has no `tabindex="-1"`.
+- Sticky 68px header never shrinks when scrolled.
+- Drawer: Tab escapes behind it (no containment), no scroll lock, activating a link unmounts the focused element.
+
+### Interactions & states
+- **No `@media (hover:hover)` guard**: all 31 local hover rules stick on touch tap (Astryx internals guard correctly; custom layer doesn't).
+- Hover affordances on non-interactive elements (chip `<span>`s lift, stage `<div>`s paint) teach that decoration is clickable.
+- **Touch targets**: legend swatches 14px (16px coarse) fail even WCAG 2.5.8 AA 24px; Astryx `sm` buttons are 28px; ≤480px workbench buttons only reach 32px.
+- Global `a:active,button:active{scale(.985)}` is indiscriminate (defeated on legend swatches by higher-specificity hover scale; no tap-highlight reset).
+- Focus ≠ hover in places: desktop nav underline doesn't expand on `:focus-visible`; mobile current state is color-only; legend swatches have **no focus preview** (no `onFocus`) unlike monthly bars/peak tile.
+- Heatmap legend hover vs locked render identically; hovering silently overrides the locked filter.
+- Monthly bar `<button>`s have **no `onClick`** — keyboard activation is a no-op. Peak-day tile conflates preview and toggle with no `aria-pressed`.
+- Sim Reset unmounts itself → focus drops to body.
+- No disabled/loading states; copy-email feedback has no `aria-live`.
+- Identical accessible names for distinct destinations ("Repo" ×4, "Inspect" ×4, "Source Repo" ×5); new-tab links have no programmatic warning.
+
+### Motion
+- **Triple-stacked motion** on single updates: heatmap switch runs View Transition + auto-animate FLIP + cell keyframes at once; workbench tab switch runs VT + panel-enter keyframe. Competing easings = mush.
+- **Contrib-cell hover is dead after reveal**: `animation-fill-mode: both` final keyframe overrides the `:hover` transform forever.
+- **Reduced-motion is partial**: transitions survive everywhere (no blanket `transition:none`); `::before` hover transforms uncovered; header progress itself not excluded. Auto-animate reads the media at mount only and call sites discard `setEnabled`, so OS toggles after mount are ignored.
+- Dual scroll-progress systems (JS writes `--scroll-progress` every rAF frame *and* CSS `scroll()` timeline overrides where supported) — one of them is always wasted work, plus 5 `getBoundingClientRect` + subtree `MutationObserver` per frame.
+- Motion tokens defined then ignored: `--duration-trace` used 0×, ~15 duration literals elsewhere, two easing dialects (`ease` ×12 vs the cubic-bezier ×31), theme `tempo:0.85` governs only Astryx-internal motion despite docs implying it drives simulations. A fourth system (auto-animate 220ms literals ×3) sits on top.
+- `view()` entrances are transform-only (8px pop at full opacity) — nearly invisible where supported, absent in Firefox. Content is visible by default (good), effect is weak.
+
+### Responsive
+- Six breakpoints (1040/960/760/640/480/360) for a single-column page; 1040 and 360 exist for single elements. Gaps vanish instead of stepping (36px column-gap → straight to 1 column at 960).
+- **Ultra-wide**: container capped at 1180px with type clamps stopped — at 2560px, ~690px dead gutters per side; grids frozen at laptop widths.
+- **761–960px**: desktop nav row is near-fit with `overflow-x:hidden` silently clipping any overflow.
+- **≤960px**: specimen card (~500px tall) stacks before the first H2; single-column ledgers make the page 12+ viewports on mobile.
+- **Heatmap on mobile**: default 12M view is a 680px-minimum pan-inside-card (nested-scroll trap, ~48% visible at 360px, no edge hint, 10px cells while panning) — while the fitting 90d view exists but isn't default. Axis labels render ≈8.5px effective.
+- Workbench tabs: last tabs hidden behind `overflow:auto` with no peek/fade hint on touch.
+- **My captures (390px)**: identity line wraps raggedly (`Maithresh Vaddi ·` dangling / title / `· Hyderabad, India` starting a line); hero ledger stacks 1-column into three full-width blocks; 2-column project metrics leave an empty orphan cell beside the third metric.
+
+### Accessibility (beyond 4C fixes already shipped)
+- Heatmap keyboard model is **spatially inverted**: ArrowRight moves visually down, ArrowDown visually right (array is column-major). Active cell doesn't scroll into view inside the pan container; SVG is `role="img"` with tabindex and no `aria-activedescendant`.
+- Monthly bars: focusable `<button>`s inside `role="img"` container — semantics at war with themselves.
+- Inspector `aria-live` fed by per-cell mouseenter → announcement spam when sweeping.
+- Tablist unnamed; tabpanel has no `aria-labelledby` back to its tab.
+- StatusDot labels post-4C still duplicate adjacent text differently per site (generic "Availability" + text; "Active" next to "HYD · 2027" with no visible equivalent; double announcements in workbench verdict/live badge).
+- Color-only residues: "primary" chips (color-only distinction, no legend), amber warn stage border/bg only.
+- Landmark noise: decorative `<aside aria-label>`, nested `role="region"` per tabpanel, `aria-label` on generic div (ignored), sections without `aria-labelledby`, drawer links outside `<nav>`, mobile current link missing `aria-current`.
+- Loading silent: skeletons `aria-hidden` with no `role="status"`/`aria-busy`.
+- Contrast-more block retunes only 4 tokens; contrib fills and amber/red titles untouched.
+
+### Performance-relevant UX
+- Bulk idle prefetch imports all five lazy chunks ~1s after mount (Save-Data respected; no `effectiveType`, no proximity). Hover prefetch is then redundant after 900ms.
+- **Skeleton heights guarantee CLS**: fallbacks assume 3/1/2/2/2 cards vs reality 5 rows / 1 tall workbench / 4+2 / 4 / multi-screen background chunk. Scrollspy rect math shifts under the user (the `MutationObserver` exists because of this).
+- Fonts: `display:swap` with plain fallbacks and no metric overrides (`size-adjust`) — headline re-wrap on swap. No font/preload for hero portrait (LCP asset discovered only after JS mount). `noscript` = blank page. Preconnect warms the contributions API (needed near page bottom) instead of fonts.
+- Backdrop blur over animated heatmap/view() content = continuous compositor cost on low-end mobile GPUs.
+
+---
+
+## External research — transferable principles (verified examples)
+
+Award references verified during research: Stefan Vitasović Portfolio25 (Awwwards SOTD + Developer Award; repeating "motion motif"), Cyd Stumpel Portfolio 2025 (SOTD; View Transitions + scroll-driven animations, strict 2-colour palette), Roman Jean-Elie Portfolio '25 (single-page anchor nav, dated specimen steps), Griflan Labs (SOTD; two colours only). Principles that transfer to this system — and where this site already complies:
+
+1. **Left-anchored layer-cake scanning** (NNGroup): index number + title in the same leftmost column everywhere; mono metadata column aligned. *Already mostly true — protect it; all asymmetry stays in margins/rules, never title starts.*
+2. **Slim sticky chapter index** (NNGroup/Smashing): already have the sticky bar + scroll-margin; fix scrollspy truthfulness instead of adding chrome.
+3. **One repeated motion motif**: translate Vitasović's motif to *the hairline draws in from its index number* (`scaleX`, compositor-only, early in viewport range, identical every section). *Not present today — the candidate signature move, enhancement-only.*
+4. **Native scroll-driven animation, content visible by default**: Baseline 2026 (Chrome/Edge 115+, Safari 26+, Firefox 159+). Use `view()`/`scroll()` only inside `no-preference` + `@supports`, never hide content awaiting animation. *Site already does this correctly for entrances; apply to motif #3.*
+5. **View Transitions scoped to the workbench**: *already implemented* — validates existing direction; keep scoped, don't go whole-page.
+6. **Specimen numbering via CSS counters**: extend the workbench's numbered-figure captions (`§01`/`FIG. 02`) into one DOM-order counter system on section headings/groups. Generated metadata, no copy added, theme-token styled. *Distinctive identity detail available cheaply.*
+7. **Anchor-positioned marginalia** (Baseline Jan 2026): only for existing notes, stacked fallback first. *Defer — browser floor + Astryx prop support unverified.*
+8. **Two-value palette discipline**: cobalt already reserved for indices/active/links/heatmap ramp (verified corrected above). Remaining work is token hygiene + low-end ramp contrast, not recoloring.
+9. **Progressive disclosure inside the workbench only**: primary path/disclose secondary on activation (keyboard-operable). Don't accordion the ledgers — hurts scanning/search/AT.
+10. **Token-stepped asymmetry** at most: indent variation via spacing tokens on rules/margins, never headings. Lowest priority.
+
+Explicitly avoided per research conflicts: preloaders/intro sequences, custom cursor, virtual/infinite scroll (breaks find-in-page/keyboard/SR), character-split headings, parallax (WCAG 2.3.3), image-led proof grids (also violates the no-screenshots constraint).
+
+---
+
+## Prioritized recommendations
+
+### P0 — high impact, low/medium complexity (Phase D1)
+| # | Recommendation | Evidence |
+|---|---|---|
+| R1 | **Restore the type hierarchy**: set heading sizes via theme tokens (`--text-heading-*-size/leading/weight`) and/or `Heading type="display-*"`, delete 15 dead `size=` props and the `!important` heading classes. Intended: h2 44px → project h3 visibly larger than 17px → h4 distinct. | Runtime-verified 17px/14px; `Heading.d.ts` has no `size` |
+| R2 | **Single-source tokens**: generate `tokens.css` aliases + theme from `tokens.json` (small no-dep script) or demote JSON to docs explicitly; fix `--cobalt-500` trap; alias undocumented inks, radii, `--duration-signal`; consume `var(--color-warning/error)` etc. in CSS; unify the two inline-code colors. | Drift map §Tokens |
+| R3 | **Pointer-safe hover + real targets**: wrap local `:hover` in `@media (hover:hover)`; 44px hit areas for legend swatches (visual stays small); include `sm` buttons in coarse-pointer block; nav-link `:focus-visible` underline parity; swatch `onFocus` preview. | 31 unguarded hovers; 14px swatches |
+| R4 | **Heatmap keyboard fix**: ArrowRight/Left ↔ Up/Down to spatial axes; scroll active cell into view in pan container; bars get real toggle behavior (mirror peak tile) or lose button semantics; debounced/live-region discipline. | Inverted axes; no-op buttons |
+| R5 | **Boundary & ramp contrast**: `--hairline-strong` → ≥3:1 (`#64748b` ≈ 4.09:1) everywhere, not only in contrast-more; contrib levels 0–1 separation; 9–10px muted labels → `--ink-subtle`. | Computed 1.88:1 / 2.57:1 / 1.08:1 |
+| R6 | **Badge blue leak**: override `--color-background-blue/--color-text-blue` in theme to cobalt-derived values (or switch badges to `info`). | Neutral `#253c5a/#a1caff` |
+
+### P1 — high/medium impact (Phase D2)
+| # | Recommendation | Evidence |
+|---|---|---|
+| R7 | **Recruiter path**: Contact in sticky header (reuse footer link), scrollspy maps `#contact` correctly, threshold aligned to scroll-margin, `<main tabindex="-1">`. | §Navigation 1–2,6 |
+| R8 | **Resilience + CLS**: per-section ErrorBoundaries; skeleton heights matched to real content counts; `role="status"` on fallbacks. | One boundary loses footer too |
+| R9 | **Motion consolidation**: one system per update (drop `panel-enter` where VT runs; drop auto-animate on contrib stage); cell hover via fill `backwards`; blanket `transition:none` under reduce; wire auto-animate `setEnabled` to media listener; skip JS progress writes when `scroll()` supported. | Triple-stack §Motion |
+| R10 | **Success semantics**: restore distinct success token (adapted neutral green 7.2:1) *or* document cobalt-success as intentional — decide once, stop routing OK states through `accent`/`blue` aliases. | Theme tokens line 30 |
+| R11 | **Mobile hero composition**: identity line stacks intentionally on ≤640px (name / role / location as deliberate lines, no dangling separators); hero ledger compact (3-col micro-cells or 2+1); mobile metric orphan cell spans full width. | 390px captures |
+| R12 | **Names & labels**: tablist `aria-label`, tabpanel `aria-labelledby`, distinct accessible names for Repo/Inspect links (visible text unchanged), sr-only new-window note, specimen StatusDot gets visible/icon pair. | §A11y; WCAG 2.4.4 |
+| R13 | **Drawer + defaults**: focus destination section on drawer activation; mobile default heatmap view = fitting 90d on narrow/coarse (widget itself kept per prior decision — this changes only the initial view on small screens); selected workbench tab scrolled into view. | §Navigation/Responsive |
+
+### P2 — medium impact, higher complexity/risk (Phase D3, optional items flagged)
+| # | Recommendation | Evidence |
+|---|---|---|
+| R14 | **Spacing/radii tokenisation**: migrate paddings/gaps to `--spacing-*` aliases; collapse container radii onto theme tokens (or define `--radius-panel`); header shadow via `var(--shadow-low)`. Screenshot-diff every breakpoint — visual regression risk is real. | 125 ad-hoc px values |
+| R15 | **Specimen numbering system** (CSS counters `§01`/`FIG. 02`) + **hairline-draws-in motif** (`scaleX` on section rules via `view()`, enhancement-only, reduced-motion safe). The identity signature move from research. | Research #3, #6 |
+| R16 | **Performance stability**: proximity-based prefetch (IntersectionObserver) replacing bulk idle; preload Newsreader latin + portrait; `@font-face` metric overrides; drop JS progress path when CSS timeline wins. | §Perf 1,4,5 |
+| R17 | **Ultra-wide step**: container cap steps up once >1600px (e.g. 1320px) instead of frozen 1180px; grids reflow via breakpoints rather than dead gutters. | 2560px ≈ 690px dead gutters |
+| R18 | *(Optional, separate decision)* **Astryx pattern migrations** pattern-by-pattern: `MetadataList` (metrics) + `Token` (chips) first (low risk), `Card`+`Layout` frames later. Each needs before/after captures. Not a big-bang migration — AGENTS.md "keep template frame" rule respected. | §Astryx table |
+| R19 | *(Defer)* Anchor-positioned marginalia for workbench annotations — browser floor Safari 26+/Firefox 147+, Astryx prop support unverified. Research only for now. | Research #7 |
+
+### Explicit non-goals
+No redesign or new visual identity search; no light mode (document dark-only as a decision, incl. a print stylesheet consideration); no screenshots/media additions; no content/copy changes (separate phase); no heatmap removal (prior decision — R13 only changes its small-screen default view); no new dependencies; no character-split/parallax/preloader/virtual-scroll effects.
+
+---
+
+## Proposed implementation phases (on approval)
+
+- **D1 — Tokens & type** (R1, R2, R5, R6, R10): single-source tokens, restored hierarchy, contrast floors. Validate: computed-style checks vs intended scale, contrast recomputation, desktop+mobile captures vs current.
+- **D2 — Interaction, motion & a11y** (R3, R4, R7, R8, R9, R12, R13): hover/touch/focus, heatmap keyboard, header/contact path, error boundaries/skeletons, motion consolidation. Validate: keyboard-only pass, Brave reduced-motion + coarse-pointer emulation, console clean, drawer/tabs/heatmap exercised.
+- **D3 — Responsive & identity polish** (R11, R14, R15, R16, R17; R18 only if approved): mobile hero composition, spacing tokenisation with screenshot diffs, numbering/motif, prefetch/fonts, ultra-wide step. Validate: captures at 360/390/768/1440/2560, before/after comparison, build + doctor + tests.
+
+Each phase: implement incrementally, run `npm run lint && npm test && npm run build`, Astryx doctor, and visual captures before reporting. No commit/push/deploy without explicit approval per phase.
+
+## Validation criteria for "done"
+
+Computed heading sizes match the intended scale (no dead props); zero `!important` in heading classes; cobalt-500 either removed or AA-safe; swatches ≥24px targets (44px hit area); heatmap arrows move spatially correctly and highlighted cell scrolls into view; reduced-motion emulation shows no non-essential animation *or* transition motion; mobile hero has no dangling separators or orphan metric cell; captures at five widths reviewed; console error-free; doctor/tests/build green.
