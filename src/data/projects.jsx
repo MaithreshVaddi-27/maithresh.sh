@@ -8,12 +8,12 @@ const mark = (name) => projectIcons[`../../assets/project-icons/${name}.svg`]
 
 export const MORE_PROJECTS = [
   {
-    tag: 'solo · agent skills · Python',
-    title: 'Open Skillbook',
+    tag: 'solo · MCP · CLI agents',
+    title: 'MCP Agents Suite — SkillMap, SalaryInsights & more',
     icon: mark('mcp-suite'),
-    href: 'https://github.com/MaithreshVaddi-27/open-skillbook',
-    body: 'Portable software engineering skills for coding agents (agentskills.io), paired with zero-dependency Python auditors for WCAG contrast, SQL migration locks, auth boundaries, and E2E flakes. Validated across 52 skills and 86 unit checks.',
-    stack: ['Python', 'Agent Skills', 'GitHub Actions'],
+    href: 'https://github.com/MaithreshVaddi-27/MCP_SkillMap_Agent',
+    body: 'Four multi-turn CLI agents on LangChain, LangGraph checkpointing, and Composio MCP: SkillMap (Tavily + JSearch), SalaryInsights (Firecrawl), CourseFinder (Tavily + YouTube), and a draft-only Gmail inbox summarizer. Each repo documents its runtime boundaries and pinned MCP dependencies.',
+    stack: ['LangChain · LangGraph', 'Composio MCP', 'Gemini', 'Tavily · JSearch · Firecrawl'],
   },
   {
     tag: 'solo · Retell AI · voice agent',
@@ -183,40 +183,31 @@ export const PROJECTS = [
     ],
   },
   {
-    tag: 'solo · MCP · CLI agents',
-    title: 'MCP Agents Suite — SkillMap & SalaryInsights',
-    icon: mark('mcp-suite'),
-    href: 'https://github.com/MaithreshVaddi-27/MCP_SkillMap_Agent',
+    tag: 'solo · agent skills · Python',
+    title: 'Open Skillbook — Agent Skills with Auditors',
+    icon: mark('open-skillbook'),
+    href: 'https://github.com/MaithreshVaddi-27/open-skillbook',
     desc: (
       <>
-        Four small CLI agents on LangChain, LangGraph checkpointing, and Composio MCP —{' '}
-        <a href="https://github.com/MaithreshVaddi-27/MCP_SkillMap_Agent" target="_blank" rel="noopener noreferrer">SkillMap</a>{' '}
-        researches skill demand and live listings,{' '}
-        <a href="https://github.com/MaithreshVaddi-27/MCP_SalaryInsights_Agent" target="_blank" rel="noopener noreferrer">SalaryInsights</a>{' '}
-        pulls pay data from public boards,{' '}
-        <a href="https://github.com/MaithreshVaddi-27/MCP_CourseFinder_Agent" target="_blank" rel="noopener noreferrer">CourseFinder</a>{' '}
-        finds learning material, and the{' '}
-        <a href="https://github.com/MaithreshVaddi-27/MCP_Email_Inbox_Summarizer" target="_blank" rel="noopener noreferrer">Email Inbox Summarizer</a>{' '}
-        triages Gmail into drafts. It never sends.
+        Coding agents guess instead of checking. Open Skillbook is 52 portable skills
+        (<code>agentskills.io</code>) where every rule ships with a zero-dependency Python
+        auditor — WCAG contrast, SQL migration locks, auth boundaries, E2E flakes. The skill
+        tells the agent what to do; the auditor proves it did.
       </>
     ),
     highlight: (
       <>
-        Documents concrete runtime boundaries in each repo: in-process thread memory, tool-skip
-        fallbacks on general salary queries, and pinned MCP dependencies after a breaking
-        adapter mismatch.
+        Listed on <code>skills.sh</code> and validated in CI across Ubuntu, macOS, and Windows:
+        every skill spec, 52 golden cases, a full repo self-audit, and <b>86 unit checks</b> on
+        each change. Python standard library only, so any agent harness can run the auditors
+        without installing anything.
       </>
     ),
     metrics: [
-      ['4 CLI agents', 'skills · salary · courses · mail'],
-      ['drafts only', '5 Gmail tools, never sends'],
-      ['pinned MCP deps', 'Firecrawl · JSearch · Tavily'],
+      ['52 skills', 'spec + Python auditor each'],
+      ['86 checks', 'CI · Ubuntu / macOS / Windows'],
+      ['0 dependencies', 'stdlib only · skills.sh listed'],
     ],
-    stack: [
-      'LangChain · LangGraph',
-      'Composio MCP',
-      'Gemini',
-      'Tavily · JSearch · Firecrawl',
-    ],
+    stack: ['Python', 'Agent Skills', 'GitHub Actions', 'Claude Code · Codex · Cursor'],
   },
 ]

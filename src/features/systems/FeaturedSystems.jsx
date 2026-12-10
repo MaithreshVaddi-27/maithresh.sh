@@ -19,7 +19,7 @@ function matchesFilter(item, filter) {
   const tag = item.tag.toLowerCase()
   if (filter === 'crewai') return tag.includes('crewai')
   if (filter === 'voice') return tag.includes('voice') || tag.includes('speech')
-  return tag.includes('skill')
+  return tag.includes('skill') || tag.includes('mcp')
 }
 
 export default function FeaturedSystems() {

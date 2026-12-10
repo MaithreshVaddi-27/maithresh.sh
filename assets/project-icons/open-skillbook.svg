@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64" role="img" aria-labelledby="t">
+  <title id="t">Open Skillbook</title>
+  <rect x="2" y="2" width="60" height="60" rx="12" fill="#11141b" stroke="#202634" stroke-width="2"/>
+  <path d="M32 19c-4.5-3.4-10-4.4-15-3.2v30c5-1.2 10.5-.2 15 3.2 4.5-3.4 10-4.4 15-3.2v-30c-5-1.2-10.5-.2-15 3.2z" fill="#2563eb" fill-opacity=".14" stroke="#f4f2ed" stroke-width="2.75" stroke-linejoin="round"/>
+  <path d="M32 19v30" stroke="#f4f2ed" stroke-width="2"/>
+  <path d="M22 26h6M22 32h6M22 38h4" stroke="#a1a8b5" stroke-width="2.25" stroke-linecap="round"/>
+  <path d="M37 30l3 3 6-6.5" fill="none" stroke="#60a5fa" stroke-width="2.75" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>

@@ -1389,9 +1389,12 @@ button:active {
   }
 
   .hero-ledger,
-  .system-metrics,
   .pipeline-rail {
     grid-template-columns: 1fr;
+  }
+
+  .system-metrics {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 
   .mono-section,
@@ -1471,6 +1474,10 @@ button:active {
 }
 
 @media (max-width: 360px) {
+  .system-metrics {
+    grid-template-columns: 1fr;
+  }
+
   .nav-row {
     gap: 8px;
   }
