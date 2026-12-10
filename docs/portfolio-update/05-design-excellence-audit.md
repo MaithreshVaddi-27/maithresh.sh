@@ -234,6 +234,17 @@ Each phase: implement incrementally, run `npm run lint && npm test && npm run bu
 - **Cleanup:** duplicate `::selection` block (pre-existing rgba + attention-pass solid) collapsed to the solid cobalt rule.
 - **Validation:** lint clean, tests 10/10, build + verify pass, doctor 25/0/0; Brave captures featured/stack + all-token count; headless print PDF pages 1–2 inspected.
 
+### Leftover completion (2026-12-10, owner-directed)
+- **R16 proximity prefetch: DONE.** `SectionSkeleton` gained `prefetchKey` (renders `data-prefetch`); App observes skeletons with `IntersectionObserver` (rootMargin 600px) and calls the existing gated `prefetchSection` (Save-Data + slow-2g/2g still respected in `sectionLoaders.js`). Idle bulk prefetch remains as backstop. Caveat: on localhost chunks settle before observation is externally measurable; path mirrors the verified hover/focus prefetch.
+- **R16 font preloads: DONE.** Fonts moved `src/fonts/` → `public/fonts/` (stable unhashed URLs); `@font-face` srcs now `/fonts/*.woff2`; matching `<link rel=preload as=font crossorigin>` in `index.html`. Dist verified: `dist/fonts/` present, CSS + preload reference identical URLs once each; Brave runtime: each font fetched exactly once (48.7KB / 31.6KB), `document.fonts.check` true for Inter + JetBrains Mono.
+- **R16 metric overrides: FINAL SKIP.** `size-adjust`/ascent overrides for fallback metrics remain unverified; with swap + preloads the perceived cost is already covered. Fabricating metrics would be worse than the swap flash.
+- **R18 Card frames: EVALUATED, NOT MIGRATED (final).** Astryx Card docs state cards are "NOT the default layout tool" and suit discrete interactive items; monograph frames are layout ledgers (hairline grids, animated borders, `<article>` semantics, hover system rows). Migration would trade identity for a wrapper div. Completion = decided against with component-guidance evidence.
+- **R19 anchor marginalia: MOOT.** Grep verifies no annotation/margin-note elements exist in the workbench to anchor-position; nothing to implement.
+- **Newsreader note:** no `@font-face` for Newsreader exists anywhere in the repo — headlines have always rendered via the Georgia serif fallback in the stack. Screenshots consistent since inception; adding a webfont would change headline rendering and is out of leftover scope.
+- **TrustRAG push item: RESOLVED (no-op).** `My-Work/Github-repos/TrustRAG` sits on `feature/trustrag-refined` synced with its remote (no ahead commits); the earlier main-branch divergence is superseded by the branch workflow.
+- **Still manual (owner-only):** GitHub bio (needs `gh auth refresh -s user`), duplicate-repo archival (`CareerOS`, `Agentic_DocuChat_Pro`, `Maithresh.dev`), LinkedIn banner upload + profile edits (frozen by owner decision).
+- **Validation:** lint clean, tests 10/10, build + verify pass, doctor 25/0/0, Brave font runtime check above.
+
 ## Validation criteria for "done"
 
 Computed heading sizes match the intended scale (no dead props); zero `!important` in heading classes; cobalt-500 either removed or AA-safe; swatches ≥24px targets (44px hit area); heatmap arrows move spatially correctly and highlighted cell scrolls into view; reduced-motion emulation shows no non-essential animation *or* transition motion; mobile hero has no dangling separators or orphan metric cell; captures at five widths reviewed; console error-free; doctor/tests/build green.

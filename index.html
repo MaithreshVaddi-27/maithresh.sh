@@ -14,6 +14,9 @@
 <link rel="manifest" href="/assets/site.webmanifest">
 
 <!-- External CSS & machine-readable discovery links -->
+<!-- Critical fonts: stable public URLs so preload matches @font-face exactly (no double download) -->
+<link rel="preload" href="/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/fonts/jetbrains-mono-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/src/styles/tokens.css">
 <link rel="preconnect" href="https://github-contributions-api.jogruber.de" crossorigin>
 

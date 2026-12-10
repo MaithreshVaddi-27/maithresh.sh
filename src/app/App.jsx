@@ -12,6 +12,7 @@ import {
   FeaturedSystems,
   StackMatrix,
   prefetchBelowFold,
+  prefetchSection,
 } from '../utils/sectionLoaders'
 
 export default function App() {
@@ -25,6 +26,25 @@ export default function App() {
     return () => window.clearTimeout(timerId)
   }, [])
 
+  // Proximity prefetch: warm a section chunk when its skeleton nears the viewport.
+  useEffect(() => {
+    const targets = document.querySelectorAll('[data-prefetch]')
+    if (!targets.length || typeof IntersectionObserver === 'undefined') return undefined
+    const observer = new IntersectionObserver(
+      (entries) => {
+        for (const entry of entries) {
+          if (entry.isIntersecting) {
+            prefetchSection(entry.target.getAttribute('data-prefetch'))
+            observer.unobserve(entry.target)
+          }
+        }
+      },
+      { rootMargin: '600px 0px' }
+    )
+    targets.forEach((target) => observer.observe(target))
+    return () => observer.disconnect()
+  }, [])
+
   return (
     <Theme theme={monographTheme} mode="dark">
       <a href="#main" className="skip-link">
@@ -36,27 +56,27 @@ export default function App() {
           <HeroSection />
         </ErrorBoundary>
         <ErrorBoundary>
-          <Suspense fallback={<SectionSkeleton cards={5} height={320} />}>
+          <Suspense fallback={<SectionSkeleton cards={5} height={320} prefetchKey="systems" />}>
             <FeaturedSystems />
           </Suspense>
         </ErrorBoundary>
         <ErrorBoundary>
-          <Suspense fallback={<SectionSkeleton cards={1} height={620} />}>
+          <Suspense fallback={<SectionSkeleton cards={1} height={620} prefetchKey="workbench" />}>
             <ArchitectureWorkbench />
           </Suspense>
         </ErrorBoundary>
         <ErrorBoundary>
-          <Suspense fallback={<SectionSkeleton cards={6} height={180} />}>
+          <Suspense fallback={<SectionSkeleton cards={6} height={180} prefetchKey="automations" />}>
             <AutomationsAndTeam />
           </Suspense>
         </ErrorBoundary>
         <ErrorBoundary>
-          <Suspense fallback={<SectionSkeleton cards={4} height={200} />}>
+          <Suspense fallback={<SectionSkeleton cards={4} height={200} prefetchKey="stack" />}>
             <StackMatrix />
           </Suspense>
         </ErrorBoundary>
         <ErrorBoundary>
-          <Suspense fallback={<SectionSkeleton cards={6} height={240} />}>
+          <Suspense fallback={<SectionSkeleton cards={6} height={240} prefetchKey="background" />}>
             <BackgroundAndContact />
           </Suspense>
         </ErrorBoundary>

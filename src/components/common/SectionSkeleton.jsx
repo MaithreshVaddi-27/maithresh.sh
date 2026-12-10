@@ -3,9 +3,9 @@ import { HStack } from '@astryxdesign/core/HStack'
 import { VStack } from '@astryxdesign/core/VStack'
 
 /** Structural placeholder rendered per lazy section while its JS chunk loads. */
-export default function SectionSkeleton({ cards = 2, height = 148 }) {
+export default function SectionSkeleton({ cards = 2, height = 148, prefetchKey }) {
   return (
-    <section className="mono-section" role="status" aria-label="Loading section content">
+    <section className="mono-section" role="status" aria-label="Loading section content" data-prefetch={prefetchKey}>
       <div className="monograph-container">
         <HStack justify="between" align="center" wrap="wrap" gap={2}>
           <Skeleton width="min(340px, 75vw)" height={34} radius={2} index={0} />
