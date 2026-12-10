@@ -1,6 +1,8 @@
 # Design Excellence — Research, Audit & Recommendations
 
-**Date:** 2026-12-10 · **Status:** Awaiting approval — no site implementation yet
+**Date:** 2026-12-10 · **Status:** Revised per owner decisions (below) — awaiting implementation approval; no site changes yet
+
+**Revision log (2026-12-10):** Owner directed: retain the full scope (all P0–P2 recommendations, visual and correctness tracks both); R10 resolved to a **distinct success green** adapted to obsidian; R13 **approved** (90D default heatmap view on narrow/coarse screens only — widget otherwise unchanged); R18 kept as an **optional later phase**, pattern-by-pattern with before/after captures. Nothing was dropped.
 **Method:** three parallel read-only audits (design tokens/visual system; UX/interaction/responsive/a11y; external portfolio research) + direct visual evidence (live-site captures at 1440px desktop and 390px mobile via Brave) + runtime verification of key claims (computed styles, font network log).
 **Hard constraints honored:** Astryx stays primary; no redesign/rewrite; no new dependencies; no content/copy changes in this phase; no screenshots added; contribution heatmap kept; uncommitted work preserved (tree was clean); nothing committed/pushed/deployed from this phase yet.
 
@@ -153,10 +155,10 @@ Explicitly avoided per research conflicts: preloaders/intro sequences, custom cu
 | R7 | **Recruiter path**: Contact in sticky header (reuse footer link), scrollspy maps `#contact` correctly, threshold aligned to scroll-margin, `<main tabindex="-1">`. | §Navigation 1–2,6 |
 | R8 | **Resilience + CLS**: per-section ErrorBoundaries; skeleton heights matched to real content counts; `role="status"` on fallbacks. | One boundary loses footer too |
 | R9 | **Motion consolidation**: one system per update (drop `panel-enter` where VT runs; drop auto-animate on contrib stage); cell hover via fill `backwards`; blanket `transition:none` under reduce; wire auto-animate `setEnabled` to media listener; skip JS progress writes when `scroll()` supported. | Triple-stack §Motion |
-| R10 | **Success semantics**: restore distinct success token (adapted neutral green 7.2:1) *or* document cobalt-success as intentional — decide once, stop routing OK states through `accent`/`blue` aliases. | Theme tokens line 30 |
+| R10 | **Success semantics — RESOLVED (owner): distinct success green** adapted to obsidian (neutral `#64af4c` = 7.2:1). No current UI uses success surfaces, so nothing visible changes; stop routing OK states through `accent`/`blue` aliases where `success` is meant. | Theme tokens line 30 |
 | R11 | **Mobile hero composition**: identity line stacks intentionally on ≤640px (name / role / location as deliberate lines, no dangling separators); hero ledger compact (3-col micro-cells or 2+1); mobile metric orphan cell spans full width. | 390px captures |
 | R12 | **Names & labels**: tablist `aria-label`, tabpanel `aria-labelledby`, distinct accessible names for Repo/Inspect links (visible text unchanged), sr-only new-window note, specimen StatusDot gets visible/icon pair. | §A11y; WCAG 2.4.4 |
-| R13 | **Drawer + defaults**: focus destination section on drawer activation; mobile default heatmap view = fitting 90d on narrow/coarse (widget itself kept per prior decision — this changes only the initial view on small screens); selected workbench tab scrolled into view. | §Navigation/Responsive |
+| R13 | **Drawer + defaults — APPROVED (owner, mobile default only)**: focus destination section on drawer activation; mobile default heatmap view = fitting 90d on narrow/coarse (widget itself kept per prior decision — this changes only the initial view on small screens); selected workbench tab scrolled into view. | §Navigation/Responsive |
 
 ### P2 — medium impact, higher complexity/risk (Phase D3, optional items flagged)
 | # | Recommendation | Evidence |
@@ -165,7 +167,7 @@ Explicitly avoided per research conflicts: preloaders/intro sequences, custom cu
 | R15 | **Specimen numbering system** (CSS counters `§01`/`FIG. 02`) + **hairline-draws-in motif** (`scaleX` on section rules via `view()`, enhancement-only, reduced-motion safe). The identity signature move from research. | Research #3, #6 |
 | R16 | **Performance stability**: proximity-based prefetch (IntersectionObserver) replacing bulk idle; preload Newsreader latin + portrait; `@font-face` metric overrides; drop JS progress path when CSS timeline wins. | §Perf 1,4,5 |
 | R17 | **Ultra-wide step**: container cap steps up once >1600px (e.g. 1320px) instead of frozen 1180px; grids reflow via breakpoints rather than dead gutters. | 2560px ≈ 690px dead gutters |
-| R18 | *(Optional, separate decision)* **Astryx pattern migrations** pattern-by-pattern: `MetadataList` (metrics) + `Token` (chips) first (low risk), `Card`+`Layout` frames later. Each needs before/after captures. Not a big-bang migration — AGENTS.md "keep template frame" rule respected. | §Astryx table |
+| R18 | *(Optional later phase — owner confirmed)* **Astryx pattern migrations** pattern-by-pattern: `MetadataList` (metrics) + `Token` (chips) first (low risk), `Card`+`Layout` frames later. Each needs before/after captures. Not a big-bang migration — AGENTS.md "keep template frame" rule respected. Runs only after D1–D3 settle. | §Astryx table |
 | R19 | *(Defer)* Anchor-positioned marginalia for workbench annotations — browser floor Safari 26+/Firefox 147+, Astryx prop support unverified. Research only for now. | Research #7 |
 
 ### Explicit non-goals
