@@ -58,6 +58,12 @@ Read via the logged-in Brave profile; **no edits made** (flag-only decision stan
 - **Featured links:** portfolio (maithresh.pages.dev) + GitHub profile — current.
 - 287 connections / 287 followers at read time (context only).
 
+## Continuation updates (post-push, owner-directed)
+
+1. **Archive filter mislabel fixed:** the Extended Archive filter was "Agent Skills" and captured the MCP Agents Suite via an `mcp` fallback — wrong category (Open Skillbook, the actual skills project, is featured). Filter renamed to **MCP Agents** matching `tag includes 'mcp'` only; archive subtitle updated to "MCP CLI agents, voice AI, speech synthesis, and CrewAI game builds." Verified in Brave: filters = All / CrewAI / Voice & Speech / MCP Agents; MCP Agents → 1 card (MCP Suite); CrewAI → 1 card.
+2. **Outskill AI Mastermind → certification/training:** moved from `WORKSHOPS` to `CERTS` (Course & Add-on Training), matching the resume's "Certifications & Training" grouping. Section meta now reads "2 training programs · 3 workshops" (grammar fixed in `EducationLedger.jsx`); README updated to match. Verified in Brave (DOM + screenshot `08-evidence/education-after.png`).
+3. **Education recheck:** 2nd-year KR23 syllabus PDF (text layer) confirms Database Management Systems, Data Structures, Operating Systems, Machine Learning, Automata Theory and Compiler Design. The 3-1/3-2/4th-year PDFs are scanned images (3-1 text layer = AECS lab only), so Artificial Intelligence, Data Mining, Information Retrieval, Data Visualization, JavaScript, Computer Networks, Middleware Technologies, Cloud Computing (AWS) and Cyber Security & Lab could not be re-verified from those files this cycle — nothing contradicts them, and the resume corroborates ML/DL, Data Mining, IR and AWS. Course lists left unchanged. StudyComrade remains a Workshop in the portfolio (its title says Workshop) though the resume groups it under Certifications & Training — flagged, not moved, as only Outskill was directed.
+
 ## No other copy changes
 
 Hero, section, stack, education, workshop, automation and footer copy were verified against sources and left as-is this cycle — the Dec 10 `c6a5686`/`ab10a0d` commits already unified titles/locations and removed AI-slop phrasing; no further drift was found that execution could prove.

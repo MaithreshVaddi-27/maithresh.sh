@@ -15,7 +15,7 @@ export default function EducationLedger() {
             Education &amp; Applied Training
           </Heading>
           <span className="section-index-meta">
-            KMIT 2023–2027 · {CERTS.length} training program · {WORKSHOPS.length} workshops
+            KMIT 2023–2027 · {CERTS.length} training programs · {WORKSHOPS.length} workshops
           </span>
         </div>
 

@@ -59,14 +59,14 @@ export const CERTS = [
     body: 'Completed GenAI & LLM app development (RAG, LangChain agents, MCP across Cursor IDE, n8n, and AI agents, prompt engineering), workflow automations, Python, Advanced JavaScript, DSA, Bootstrap, and MySQL/SQLite (schema design, joins, BCNF normalization).',
     stack: ['GenAI / LLM Apps', 'MCP (Cursor · n8n · Agents)', 'Automations', 'Python', 'Advanced JS', 'DSA', 'MySQL / SQLite', 'Bootstrap'],
   },
-]
-
-export const WORKSHOPS = [
   {
     title: 'Outskill AI Mastermind — Applied AI Builds',
     body: 'Custom GPTs, Claude Artifacts, and rapid AI prototypes across early workflows.',
     stack: ['Custom GPTs', 'Claude Artifacts', 'Rapid prototyping'],
   },
+]
+
+export const WORKSHOPS = [
   {
     title: 'AI 2.0 Mega Workshop (NxtWave) — Product & Prompting',
     body: 'RACEF and chain-of-thought prompting applied to MVP scoping, TAM/SAM/SOM sizing, personas, and landing-page prototypes.',

@@ -13,7 +13,7 @@ const ARCHIVE_FILTERS = [
   ['all', 'All'],
   ['crewai', 'CrewAI'],
   ['voice', 'Voice & Speech'],
-  ['skills', 'Agent Skills'],
+  ['mcp', 'MCP Agents'],
 ]
 
 function matchesFilter(item, filter) {
@@ -21,7 +21,7 @@ function matchesFilter(item, filter) {
   const tag = item.tag.toLowerCase()
   if (filter === 'crewai') return tag.includes('crewai')
   if (filter === 'voice') return tag.includes('voice') || tag.includes('speech')
-  return tag.includes('skill') || tag.includes('mcp')
+  return tag.includes('mcp')
 }
 
 export default function FeaturedSystems() {
@@ -116,7 +116,7 @@ export default function FeaturedSystems() {
                 Extended Systems Archive ({MORE_PROJECTS.length} additional builds)
               </Heading>
               <p className="section-subtitle archive-subtitle">
-                Portable agent skills, voice AI, speech synthesis, and CrewAI game builds.
+                MCP CLI agents, voice AI, speech synthesis, and CrewAI game builds.
               </p>
             </div>
             <Button
