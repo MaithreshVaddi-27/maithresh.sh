@@ -53,4 +53,22 @@ export const monographTheme = defineTheme({
     '--radius-element': '8px',
     '--radius-container': '12px',
   },
+  components: {
+    token: {
+      base: {
+        fontFamily: 'var(--font-family-code)',
+        fontSize: '11px',
+        borderRadius: 'var(--radius-inner)',
+        padding: '4px 10px',
+        backgroundColor: '#141821',
+        color: '#cbd5e1',
+        borderColor: '#202634',
+      },
+      'color:blue': {
+        backgroundColor: 'transparent',
+        color: '#93c5fd',
+        borderColor: 'rgba(96, 165, 250, 0.42)',
+      },
+    },
+  },
 })

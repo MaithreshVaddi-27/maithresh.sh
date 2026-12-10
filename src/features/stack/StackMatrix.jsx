@@ -1,4 +1,5 @@
 import { Heading } from '@astryxdesign/core/Heading'
+import { Token } from '@astryxdesign/core/Token'
 import { STACK } from '../../data/stack'
 
 export default function StackMatrix() {
@@ -27,12 +28,12 @@ export default function StackMatrix() {
 
                 <div className="chip-row chip-row--flush">
                   {group.chips.map((chip) => (
-                    <span
+                    <Token
                       key={chip}
-                      className={`tech-chip${group.accent?.includes(chip) ? ' is-primary' : ''}`}
-                    >
-                      {chip}
-                    </span>
+                      label={chip}
+                      size="sm"
+                      color={group.accent?.includes(chip) ? 'blue' : 'default'}
+                    />
                   ))}
                 </div>
               </div>

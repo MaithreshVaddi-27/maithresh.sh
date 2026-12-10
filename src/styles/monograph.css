@@ -792,30 +792,17 @@ main {
   margin-top: 0;
 }
 
-.tech-chip {
-  font-family: var(--font-mono);
-  font-size: 11px;
-  padding: var(--spacing-1) 10px;
-  border-radius: var(--radius-inner);
-  background: var(--surface-elevated);
-  border: 1px solid var(--hairline);
-  color: var(--ink-strong);
+.astryx-token {
   transition: border-color var(--duration-snap) ease,
-    color var(--duration-snap) ease,
     transform var(--duration-snap) var(--ease-editorial);
 }
 
-.tech-chip:hover {
+.astryx-token:hover {
   border-color: var(--hairline-strong);
   transform: translateY(-1px);
 }
 
-.tech-chip.is-primary {
-  border-color: rgba(96, 165, 250, 0.42);
-  color: var(--cobalt-300);
-}
-
-.tech-chip.is-primary:hover {
+.astryx-token[data-color='blue']:hover {
   border-color: var(--cobalt-400);
 }
 
@@ -1628,7 +1615,7 @@ button:active:not(.contrib-legend-swatch):not(.contrib-bar-col) {
   .specimen-card:hover .specimen-portrait img,
   .system-row:hover .system-row-inner,
   .system-row:hover .system-icon,
-  .tech-chip:hover,
+  .astryx-token:hover,
   .contrib-cell:hover,
   .contrib-legend-swatch:hover {
     transform: none;
@@ -1692,7 +1679,7 @@ button:active:not(.contrib-legend-swatch):not(.contrib-bar-col) {
   .system-row:hover .system-row-inner,
   .system-row:hover .system-icon,
   .brand-mark:hover .brand-glyph,
-  .tech-chip:hover,
+  .astryx-token:hover,
   .contrib-cell:hover,
   .contrib-cell.is-highlighted,
   .contrib-legend-swatch:hover,
@@ -1700,5 +1687,87 @@ button:active:not(.contrib-legend-swatch):not(.contrib-bar-col) {
   a:active,
   button:active {
     transform: none !important;
+  }
+}
+
+/* ── Print (recruiter handout): light paper version of the monograph ──────── */
+@media print {
+  :root {
+    color-scheme: light;
+    --obsidian: #ffffff;
+    --ink-primary: #111827;
+    --ink-body: #1f2937;
+    --ink-secondary: #374151;
+    --ink-subtle: #4b5563;
+    --ink-strong: #111827;
+    --ink-muted: #6b7280;
+    --surface: #ffffff;
+    --surface-elevated: #f9fafb;
+    --surface-muted: #f3f4f6;
+    --inset: #f9fafb;
+    --hairline: #d1d5db;
+    --hairline-strong: #9ca3af;
+    --cobalt-300: #1d4ed8;
+    --cobalt-400: #2563eb;
+    --signal-track: #e5e7eb;
+    --color-text-primary: #111827;
+    --color-text-secondary: #374151;
+    --color-text-accent: #1d4ed8;
+    --color-background-body: #ffffff;
+    --color-background-surface: #ffffff;
+    --color-background-card: #f9fafb;
+    --color-background-muted: #f3f4f6;
+    --color-border: #d1d5db;
+    --color-border-emphasized: #9ca3af;
+  }
+
+  body {
+    background: #ffffff !important;
+    background-image: none !important;
+  }
+
+  .hero-section {
+    background-image: none !important;
+  }
+
+  .site-header,
+  .skip-link {
+    display: none !important;
+  }
+
+  .contrib-wrap {
+    --contrib-0: #e5e7eb;
+    --contrib-1: #bfdbfe;
+    --contrib-2: #60a5fa;
+    --contrib-3: #2563eb;
+    --contrib-4: #1e3a8a;
+  }
+
+  .system-row,
+  .specimen-card,
+  .ledger-entry,
+  .metric-box {
+    break-inside: avoid;
+  }
+
+  a[href^='https://github.com']::after {
+    content: ' (' attr(href) ')';
+    font-size: 10px;
+    color: var(--ink-subtle);
+  }
+
+  /* Interactive controls are inert on paper; Astryx button text tokens are
+     runtime-injected dark, so force readable ink on surviving link-buttons. */
+  button,
+  .hero-cta-row {
+    display: none !important;
+  }
+
+  .system-row a,
+  .ledger-entry a,
+  .site-footer a {
+    color: #111827 !important;
+    background: transparent !important;
+    border-color: #d1d5db !important;
   }
 }

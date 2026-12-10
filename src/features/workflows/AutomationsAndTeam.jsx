@@ -5,6 +5,7 @@ import { HStack } from '@astryxdesign/core/HStack'
 import { Divider } from '@astryxdesign/core/Divider'
 import { Icon } from '@astryxdesign/core/Icon'
 import { StatusDot } from '@astryxdesign/core/StatusDot'
+import { Token } from '@astryxdesign/core/Token'
 import { AUTOMATIONS, GROUP_PROJECTS } from '../../data/sections'
 
 export default function AutomationsAndTeam() {
@@ -55,9 +56,7 @@ export default function AutomationsAndTeam() {
 
               <div className="chip-row chip-row--flush">
                 {item.stack.map((tech) => (
-                  <span className="tech-chip" key={tech}>
-                    {tech}
-                  </span>
+                  <Token key={tech} label={tech} size="sm" />
                 ))}
               </div>
             </article>
@@ -97,9 +96,7 @@ export default function AutomationsAndTeam() {
 
               <div className="chip-row chip-row--flush">
                 {proj.stack.map((tech) => (
-                  <span className="tech-chip" key={tech}>
-                    {tech}
-                  </span>
+                  <Token key={tech} label={tech} size="sm" />
                 ))}
               </div>
             </article>

@@ -6,6 +6,7 @@ import { Button } from '@astryxdesign/core/Button'
 import { HStack } from '@astryxdesign/core/HStack'
 import { Icon } from '@astryxdesign/core/Icon'
 import { MetadataList, MetadataListItem } from '@astryxdesign/core/MetadataList'
+import { Token } from '@astryxdesign/core/Token'
 import { PROJECTS, MORE_PROJECTS } from '../../data/projects'
 
 const ARCHIVE_FILTERS = [
@@ -100,9 +101,7 @@ export default function FeaturedSystems() {
 
                 <div className="chip-row">
                   {project.stack.map((item, i) => (
-                    <span key={item} className={`tech-chip${i < 2 ? ' is-primary' : ''}`}>
-                      {item}
-                    </span>
+                    <Token key={item} label={item} size="sm" color={i < 2 ? 'blue' : 'default'} />
                   ))}
                 </div>
               </div>
@@ -179,9 +178,7 @@ export default function FeaturedSystems() {
 
                     <div className="chip-row chip-row--flush">
                       {item.stack.map((tech) => (
-                        <span className="tech-chip" key={tech}>
-                          {tech}
-                        </span>
+                        <Token key={tech} label={tech} size="sm" />
                       ))}
                     </div>
                   </article>

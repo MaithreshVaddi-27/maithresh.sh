@@ -10,6 +10,7 @@ import { SegmentedControl, SegmentedControlItem } from '@astryxdesign/core/Segme
 import { Spinner } from '@astryxdesign/core/Spinner'
 import { StatusDot } from '@astryxdesign/core/StatusDot'
 import { Text } from '@astryxdesign/core/Text'
+import { Token } from '@astryxdesign/core/Token'
 import { VStack } from '@astryxdesign/core/VStack'
 import { Mail, FileText } from 'lucide-react'
 import { CERTS, WORKSHOPS, CONTACT_LINKS } from '../../data/sections'
@@ -291,9 +292,7 @@ export default function BackgroundAndContact() {
                 </div>
                 <div className="chip-row chip-row--flush">
                   {cert.stack.map((tech) => (
-                    <span className="tech-chip" key={tech}>
-                      {tech}
-                    </span>
+                    <Token key={tech} label={tech} size="sm" />
                   ))}
                 </div>
               </article>
@@ -318,9 +317,7 @@ export default function BackgroundAndContact() {
                 </div>
                 <div className="chip-row chip-row--flush">
                   {workshop.stack.map((tech) => (
-                    <span className="tech-chip" key={tech}>
-                      {tech}
-                    </span>
+                    <Token key={tech} label={tech} size="sm" />
                   ))}
                 </div>
               </article>
