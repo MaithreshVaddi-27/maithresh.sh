@@ -8,7 +8,7 @@ export default function StackMatrix() {
       <div className="monograph-container">
         <div className="section-header-row">
           <Heading level={2} id="stack-title" className="section-title">
-            Engineering Stack &amp; Build Method
+            Engineering Stack
           </Heading>
           <span className="section-index-meta">4 domains · local + cloud</span>
         </div>
