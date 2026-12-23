@@ -651,6 +651,7 @@ main {
   line-height: 1.68;
   color: var(--ink-body);
   overflow-wrap: anywhere;
+  max-width: 78ch;
 }
 
 .defense-panel strong {

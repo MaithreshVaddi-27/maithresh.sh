@@ -35,18 +35,18 @@ export const PANES = [
           the model stays out of it.
         </>,
         <>
-          <strong>Decompose, then verify, then abstain:</strong> generation is never trusted because
-          it <i>looked</i> fluent. On RAGTruth (19,999 test sentences), pure BGE cosine scored
+          <strong>Decompose, then verify, then abstain:</strong> an answer is never trusted just
+          because it reads well. On RAGTruth (19,999 test sentences), pure BGE cosine scored
           poorly as run (<code>0.128</code> F1; AUROC <code>0.2936</code> as scored — polarity-inverted,
-          reproduced bit-for-bit Dec 2026) and top-5 CE rerank over-flagged heavily (
-          <code>16,829</code> false positives). Each atomic claim instead gets an NLI verdict —
-          supported, contradicted, or neutral — plus SHA-256 + temporal-validity checks, returning{' '}
-          <span className="idef-bad">ABSTAIN</span> if the recovery budget fails.
+          reproduced bit-for-bit Dec 2026), and a top-5 cross-encoder rerank over-flagged heavily (
+          <code>16,829</code> false positives). So each claim is checked on its own: an NLI verdict
+          — supported, contradicted, or neutral — plus SHA-256 and temporal-validity checks. If
+          the recovery budget runs out, it returns <span className="idef-bad">ABSTAIN</span>.
         </>,
         <>
-          <strong>Local inference changes the deployment story:</strong> MLX, llama.cpp, and Ollama
-          with ONNX Runtime embeddings mean the default path needs no API key and no data egress.
-          Gemini and Tavily exist as opt-in cloud extras, not requirements.
+          <strong>Local by default:</strong> MLX, llama.cpp, and Ollama, with ONNX Runtime
+          embeddings, need no API key and send nothing out. Gemini and Tavily are optional extras
+          you turn on, not requirements.
         </>,
       ],
     },
