@@ -44,39 +44,39 @@ export const MORE_PROJECTS = [
 export const PROJECTS = [
   {
     tag: 'solo · verification · local-first',
-    title: 'TrustRAG — Local-First RAG Reliability Workbench',
-    icon: mark('trustrag'),
-    href: 'https://github.com/MaithreshVaddi-27/TrustRAG',
+    title: 'CiteLatch — Claim-Level Verification & Selective Abstention',
+    icon: mark('citelatch'),
+    href: 'https://github.com/MaithreshVaddi-27/Citelatch/tree/feature/citelatch-rebrand',
     desc: (
       <>
-        A fluent answer with a fake citation is worse than no answer. TrustRAG routes queries
+        A fluent answer can still misrepresent its sources. CiteLatch routes queries
         deterministically, retrieves with <code>BGE-small</code> ONNX + BM25 (RRF fusion), then
         checks every atomic claim with an NLI verdict (<code>SUPPORTED</code> /{' '}
         <code>CONTRADICTED</code> / <code>NEUTRAL</code>) plus SHA-256 and temporal audits.
-        Recovery is bounded — at most two LangGraph passes — then it returns{' '}
-        <code>ABSTAIN</code>.
+        Recovery is bounded — at most two LangGraph passes — then it abstains rather than guess.
       </>
     ),
     highlight: (
       <>
-        Runs by default on MLX, llama.cpp, or Ollama with embedded Qdrant, so no API key or data
-        egress is required; MCP server, JWT revocation, SSRF-pinned fetching, and Prometheus{' '}
-        <code>/api/v1/metrics</code> come standard. On a frozen 25-query evaluation (single run), the
-        full pipeline reached <b>0.92 supported-claim coverage vs 0.68 without recovery</b>.
-        Backed by <b>827 pytest tests</b> across 71 modules, plus Vitest, Playwright, and k6 suites.
+        Runs by default on MLX, llama.cpp (Llama App), or Ollama with embedded Qdrant, so no API
+        key or data egress is required; Gemini and web search are opt-in cloud extras. On the
+        frozen 27-query baseline (Dec 23, 2026), retrieval reached Recall@8 0.9583 and
+        Ollama <code>granite4.2:3b</code> matched <b>22/27</b> expected answer-or-abstain outcomes
+        at 0.7632 citation correctness, ahead of MLX Llama-3.2-3B (17/27). Backed by{' '}
+        <b>1,176 passing backend tests</b> (84.06% coverage) plus 134 frontend tests.
       </>
     ),
     metrics: [
-      ['8 stages', 'route → answer or abstain'],
-      ['827 pytest tests', '71 modules · + Vitest / E2E / k6'],
-      ['0.92 coverage', 'frozen 25-query eval · full pipeline'],
+      ['8 stages', 'answer or abstain'],
+      ['1,176 tests', 'backend · 134 frontend · 84.06% coverage'],
+      ['22/27 outcomes', 'frozen 27-query · granite4.2:3b'],
     ],
     stack: [
-      'FastAPI · Python',
+      'FastAPI · Python 3.11–3.12',
       'LangGraph · LangChain',
-      'React · Vite · TanStack Query',
-      'Qdrant · MongoDB · ONNX',
-      'MCP JSON-RPC · pytest · k6',
+      'React 18 · Vite · TanStack Query',
+      'Qdrant · MongoDB · ONNX BGE-small',
+      'MCP · pytest · Vitest · k6',
     ],
   },
   {

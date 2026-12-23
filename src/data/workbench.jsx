@@ -5,12 +5,12 @@ const node = (stage, title, sub, tiny) => ({ stage, title, sub, tiny })
 
 export const PANES = [
   {
-    id: 'trustrag',
+    id: 'citelatch',
     index: '01',
-    tab: 'TrustRAG',
+    tab: 'CiteLatch',
     name: 'Reliability pipeline telemetry',
     sub: '// 8_STAGES · LOCAL_INFERENCE',
-    ariaLabel: 'Interactive TrustRAG Pipeline Flow Diagram',
+    ariaLabel: 'Interactive CiteLatch Pipeline Flow Diagram',
     nodes: [
       node('STAGE 01-02 // ROUTE + RETRIEVE', 'Deterministic Route → Hybrid RRF', 'BGE-small ONNX dense + BM25', 'Cross-encoder rerank optional'),
       node('STAGE 03-05 // GENERATE + VERIFY', 'Cited Generation → Claim Decomposition', 'Atomic claims + NLI verdicts', 'SHA-256 + temporal audit'),
@@ -37,8 +37,8 @@ export const PANES = [
         <>
           <strong>Decompose, then verify, then abstain:</strong> generation is never trusted because
           it <i>looked</i> fluent. On RAGTruth (19,999 test sentences), pure BGE cosine scored
-          poorly as run (<code>0.128</code> F1; its AUROC was polarity-inverted, <code>0.706</code>{' '}
-          corrected) and top-5 CE rerank over-flagged heavily (
+          poorly as run (<code>0.128</code> F1; AUROC <code>0.2936</code> as scored — polarity-inverted,
+          reproduced bit-for-bit Dec 2026) and top-5 CE rerank over-flagged heavily (
           <code>16,829</code> false positives). Each atomic claim instead gets an NLI verdict —
           supported, contradicted, or neutral — plus SHA-256 + temporal-validity checks, returning{' '}
           <span className="idef-bad">ABSTAIN</span> if the recovery budget fails.
