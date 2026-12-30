@@ -5,10 +5,8 @@ import { Icon } from '@astryxdesign/core/Icon'
 import { Text } from '@astryxdesign/core/Text'
 import { ArrowRight, ExternalLink, FileText, Mail, Moon, Sun } from 'lucide-react'
 import { PROJECTS, MORE_PROJECTS } from '../../data/projects'
-import { GITHUB, RESUME_URL } from '../../data/content'
+import { EMAIL_ADDRESS, GITHUB, RESUME_URL } from '../../data/content'
 import { prefetchSection } from '../../utils/sectionLoaders'
-
-const EMAIL_ADDRESS = 'maithreshvaddi16@gmail.com'
 
 function jumpTo(href, loaderKey) {
   if (loaderKey) prefetchSection(loaderKey)

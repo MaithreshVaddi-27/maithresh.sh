@@ -42,7 +42,7 @@ Widths 320 / 360 / 390 / 430 / **761** / 768 / 820 / 1024 / 1280 / 1440 / 1920 /
 
 ## Evidence
 
-`09-evidence/stack-desktop.png` (new heading), `mobile-390-drawer.png`, `mobile-390-top.png`.
+`09-evidence/stack-desktop.png` (new heading), `mobile-390-drawer.png`. *(Earlier `mobile-390-top.png` capture was removed in the deep clean, report 12.)*
 
 ## Known residuals (unchanged, by decision)
 

@@ -51,43 +51,46 @@ npm run refresh:contributions # Refresh bundled GitHub contribution snapshot
 ├── brand/maithresh-mark-kit/         # Logo masters, lockups & USAGE.md
 ├── assets/
 │   ├── brand/                        # Adaptive light/dark favicon.svg, ICO & PWA PNGs
-│   ├── illustrations/                # Reduced-motion-safe ASCII terminal portrait SVG
+│   ├── illustrations/                # Reduced-motion-safe ASCII portrait SVG & external paper-grain.svg
 │   ├── project-icons/                # 9 palette-matched project SVG badges
 │   ├── og-image.jpg                  # OpenGraph & Twitter share card (1200x630, CiteLatch)
 │   └── site.webmanifest              # PWA manifest
 ├── design-system/
-│   ├── README.md                     # Systems Monograph v3.4 design specification
+│   ├── README.md                     # Systems Monograph v4.0.0 design specification
 │   └── tokens.json                   # Design tokens (palette, typography, radii, motion)
 ├── docs/
 │   ├── README.md                     # Documentation index
 │   ├── SYSTEMS_AUDIT_AND_UPGRADES.md # Design, UX, performance, and accessibility audit report
 │   ├── free-deploy-options.md        # Cloudflare Pages & static deployment notes
-│   └── portfolio-update/             # Audit cycles 01–12: content, design, security, animation & cleanup reports
+│   ├── portfolio-update/             # Audit cycles 01–12: content, design, security, animation & cleanup reports
+│   └── final-phase-audit-2026-12-30/ # Final-phase audit, visual research, My-Work verification & plan
 ├── resume/
 │   └── Resume.pdf                    # Compiled resume PDF copied into dist/resume/Resume.pdf
 ├── scripts/
 │   └── refresh-contributions.mjs     # CLI job to update src/data/contributions.json
 ├── src/
-│   ├── app/                          # App.jsx (idle-prefetched per-section Suspense) & main.jsx
+│   ├── app/                          # App.jsx (idle-prefetched per-section Suspense + CommandPalette) & main.jsx
 │   ├── components/
-│   │   ├── common/                   # ErrorBoundary.jsx & SectionSkeleton.jsx
-│   │   └── layout/                   # Navbar.jsx (scroll spy, hover prefetch, ~/maithresh brand)
+│   │   ├── common/                   # ErrorBoundary, SectionSkeleton & PortfolioCommandPalette (⌘K)
+│   │   ├── icons/                    # BrandIcons.jsx (CC0 monochrome GitHub/LinkedIn/LeetCode/HackerRank marks)
+│   │   └── layout/                   # Navbar.jsx (scroll spy, theme toggle, MobileNav, ~/maithresh brand)
 │   ├── data/                         # Verified projects, architecture simulation, stack, contributions
 │   ├── features/
-│   │   ├── architecture/             # ArchitectureWorkbench.jsx (View Transitions + StatusDot trace)
+│   │   ├── architecture/             # ArchitectureWorkbench.jsx (View Transitions, StatusDot & CodeBlock trace)
 │   │   ├── background/               # EducationLedger, BackgroundAndContact (telemetry heatmap), SiteFooter
 │   │   ├── hero/                     # HeroSection.jsx + SPEC // MV-2027 card
-│   │   ├── stack/                    # StackMatrix.jsx
-│   │   ├── systems/                  # FeaturedSystems.jsx (AutoAnimate filtering + external icons)
-│   │   └── workflows/                # AutomationsAndTeam.jsx
+│   │   ├── stack/                    # StackMatrix.jsx (Lucide domain icons + Cobalt highlights)
+│   │   ├── systems/                  # FeaturedSystems.jsx + SystemDetailDrawer.jsx (Astryx Drawer)
+│   │   └── workflows/                # AutomationsAndTeam.jsx (SignatureSense scoped frontend entry)
 │   ├── styles/
-│   │   ├── tokens.css                # External head stylesheet: @font-face, tokens, obsidian ground
-│   │   └── monograph.css             # External component, telemetry & scroll-driven motion rules
+│   │   ├── tokens.css                # Zero-FOUC palette + universal [data-astryx-theme] token bridge
+│   │   └── monograph.css             # External component, telemetry, high-contrast & print rules
 │   ├── theme/
-│   │   └── monographTheme.js         # Astryx defineTheme overrides (crisp motion + Cobalt tokens)
-│   └── utils/                        # sectionLoaders, viewTransition, contribStats, pointerEffects
+│   │   └── monographTheme.js         # Astryx defineTheme overrides (dual-mode Cobalt, Lucide icon map)
+│   └── utils/                        # sectionLoaders, viewTransition, contribStats, pointerEffects, useThemeMode
 ├── public/
-│   └── fonts/                        # Self-hosted Inter & JetBrains Mono WOFF2
+│   ├── fonts/                        # Self-hosted Inter & JetBrains Mono WOFF2
+│   └── theme-init.js                 # CSP-safe external theme initializer (zero FOUC)
 └── tests/
     └── verify.js                     # Automated structure, CSP, SEO, and dist/ verification gate
 ```

@@ -16,7 +16,7 @@ export function GitHubMark({ size = 15, className = '' }) {
   )
 }
 
-export function LinkedInMark({ size = 15, className = '' }) {
+function LinkedInMark({ size = 15, className = '' }) {
   return (
     <svg
       viewBox="0 0 24 24"
@@ -31,7 +31,7 @@ export function LinkedInMark({ size = 15, className = '' }) {
   )
 }
 
-export function LeetCodeMark({ size = 15, className = '' }) {
+function LeetCodeMark({ size = 15, className = '' }) {
   return (
     <svg
       viewBox="0 0 24 24"
@@ -46,7 +46,7 @@ export function LeetCodeMark({ size = 15, className = '' }) {
   )
 }
 
-export function HackerRankMark({ size = 15, className = '' }) {
+function HackerRankMark({ size = 15, className = '' }) {
   return (
     <svg
       viewBox="0 0 24 24"

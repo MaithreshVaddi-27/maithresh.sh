@@ -220,15 +220,6 @@
   display: none;
 }
 
-.mobile-drawer {
-  border-top: 1px solid var(--hairline);
-  padding-bottom: 10px;
-}
-
-.mobile-nav-github {
-  display: none;
-}
-
 .mobile-nav-link {
   display: inline-flex;
   align-items: center;
@@ -261,6 +252,8 @@ main {
 
 .mono-section {
   counter-increment: section;
+  padding-block: var(--section-pad);
+  border-bottom: 1px solid var(--hairline);
 }
 
 .section-title::before {
@@ -272,11 +265,6 @@ main {
   letter-spacing: 0.18em;
   color: var(--cobalt-400);
   margin-bottom: 10px;
-}
-
-.mono-section {
-  padding-block: var(--section-pad);
-  border-bottom: 1px solid var(--hairline);
 }
 
 .mono-section--last {
@@ -344,7 +332,7 @@ main {
   inset: 0;
   pointer-events: none;
   opacity: var(--hero-grain-opacity);
-  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  background-image: url('../../assets/illustrations/paper-grain.svg');
   background-size: 180px 180px;
 }
 
@@ -482,11 +470,12 @@ main {
 
 .specimen-portrait {
   padding: var(--spacing-5);
-  /* Terminal console stays dark obsidian in both themes for crisp ASCII contrast. */
-  background: #0d1016;
+  /* Dual-mode terminal viewport: warm paper in Light, dark obsidian in Dark. */
+  background: var(--inset);
   display: flex;
   justify-content: center;
   border-bottom: 1px solid var(--hairline);
+  transition: background-color 200ms ease;
 }
 
 .specimen-portrait img {
@@ -494,7 +483,13 @@ main {
   height: auto;
   display: block;
   border-radius: var(--radius-element);
-  transition: transform var(--duration-panel) var(--ease-editorial);
+  mix-blend-mode: screen;
+  transition: transform var(--duration-panel) var(--ease-editorial), filter 200ms ease;
+}
+
+html[data-theme='light'] .specimen-portrait img {
+  filter: invert(1) contrast(1.08);
+  mix-blend-mode: multiply;
 }
 
 .specimen-card:hover .specimen-portrait img {
@@ -798,7 +793,7 @@ main {
   width: 38px;
   height: 38px;
   border-radius: var(--radius-element);
-  background: #11141b;
+  background: var(--media-icon-plate);
   border: 1px solid var(--hairline);
   padding: 5px;
   object-fit: contain;
@@ -950,29 +945,6 @@ main {
   color: var(--ink-subtle);
 }
 
-.system-prose {
-  margin-top: 18px;
-  display: grid;
-  gap: 10px;
-  max-width: 78ch;
-  font-size: 14.5px;
-  line-height: 1.72;
-  color: var(--ink-body);
-}
-
-.system-prose code {
-  font-family: var(--font-mono);
-  font-size: 12px;
-  background: var(--surface-muted);
-  padding: 2px 5px;
-  border-radius: 4px;
-  color: var(--cobalt-300);
-}
-
-.system-prose b {
-  color: var(--ink-primary);
-}
-
 .chip-row {
   display: flex;
   flex-wrap: wrap;
@@ -1012,6 +984,8 @@ main {
 
 .archive-icon {
   border-radius: 4px;
+  background: var(--media-icon-plate);
+  border: 1px solid var(--hairline);
 }
 
 /* ── Editorial Two-Column Ledger ──────────────────────────────────────────── */
@@ -1100,10 +1074,6 @@ main {
 
 .ledger-head {
   margin-bottom: 10px;
-}
-
-.ledger-head--stack {
-  margin-bottom: var(--spacing-3);
 }
 
 .ledger-body-copy {
@@ -1346,7 +1316,7 @@ main {
 }
 
 .contrib-cell.is-dimmed {
-  opacity: 0.22 !important;
+  opacity: 0.22;
 }
 
 .contrib-bars {
@@ -1636,10 +1606,14 @@ button:active:not(.contrib-legend-swatch):not(.contrib-bar-col) {
   }
 }
 
-@media (max-width: 1040px) {
+@media (max-width: 1160px) {
   .nav-availability,
   .cmd-trigger-desktop {
     display: none;
+  }
+
+  .nav-links {
+    gap: var(--spacing-4);
   }
 
   .hero-mobile-badge {
@@ -1674,14 +1648,6 @@ button:active:not(.contrib-legend-swatch):not(.contrib-bar-col) {
     padding-inline: var(--container-pad-sm);
   }
 
-  .nav-links {
-    display: none;
-  }
-
-  .mobile-toggle {
-    display: inline-flex;
-  }
-
   .pipeline-rail {
     grid-template-columns: 1fr;
   }
@@ -1712,8 +1678,8 @@ button:active:not(.contrib-legend-swatch):not(.contrib-bar-col) {
   }
 }
 
-/* 761-768px: desktop nav row overflows by up to 5px before the GitHub pill fits. */
-@media (max-width: 768px) {
+/* 860px: desktop nav with theme toggle + GitHub pill needs ~854px cleanly. */
+@media (max-width: 860px) {
   .nav-links {
     display: none;
   }
@@ -1787,6 +1753,10 @@ button:active:not(.contrib-legend-swatch):not(.contrib-bar-col) {
     padding: 14px;
   }
 
+  .edu-term-meta {
+    white-space: normal;
+  }
+
   .contrib-bars {
     grid-template-columns: repeat(4, minmax(0, 1fr));
   }
@@ -1816,10 +1786,6 @@ button:active:not(.contrib-legend-swatch):not(.contrib-bar-col) {
   .brand-mark {
     font-size: 13px;
     gap: 6px;
-  }
-
-  .mobile-nav-github {
-    display: inline-flex;
   }
 }
 
@@ -1884,11 +1850,30 @@ button:active:not(.contrib-legend-swatch):not(.contrib-bar-col) {
 
 /* ── Contrast & Reduced Motion ────────────────────────────────────────────── */
 @media (prefers-contrast: more) {
-  :root {
+  html[data-theme='dark'],
+  html[data-theme='dark'][data-astryx-theme],
+  html[data-theme='dark'] [data-astryx-theme] {
     --hairline: #64748b;
     --hairline-strong: #94a3b8;
-    --ink-secondary: #cbd5e1;
-    --ink-muted: #cbd5e1;
+    --ink-secondary: #d5dce6;
+    --ink-subtle: #d5dce6;
+    --ink-muted: #d5dce6;
+    --color-border: #64748b;
+    --color-border-emphasized: #94a3b8;
+    --color-text-secondary: #d5dce6;
+  }
+
+  html[data-theme='light'],
+  html[data-theme='light'][data-astryx-theme],
+  html[data-theme='light'] [data-astryx-theme] {
+    --hairline: #64748b;
+    --hairline-strong: #334155;
+    --ink-secondary: #1e293b;
+    --ink-subtle: #1e293b;
+    --ink-muted: #1e293b;
+    --color-border: #64748b;
+    --color-border-emphasized: #334155;
+    --color-text-secondary: #1e293b;
   }
 }
 
@@ -1904,11 +1889,6 @@ button:active:not(.contrib-legend-swatch):not(.contrib-bar-col) {
   *::after {
     animation-duration: 0.01ms !important;
     animation-iteration-count: 1 !important;
-  }
-
-  *,
-  *::before,
-  *::after {
     transition: none !important;
   }
 
@@ -1916,7 +1896,6 @@ button:active:not(.contrib-legend-swatch):not(.contrib-bar-col) {
   .hero-arrive--delayed,
   .ledger-cell,
   .workbench-body,
-  .archive-reveal,
   .system-row,
   .ledger-entry,
   .contrib-cell,
@@ -1925,10 +1904,11 @@ button:active:not(.contrib-legend-swatch):not(.contrib-bar-col) {
     view-transition-name: none !important;
   }
 
-  .contrib-cell {
+  .contrib-cell:not(.is-dimmed) {
     opacity: 1 !important;
   }
 
+  .ledger-cell,
   .stage-node,
   .signal-stop,
   .contrib-cell,
@@ -1961,7 +1941,11 @@ button:active:not(.contrib-legend-swatch):not(.contrib-bar-col) {
 
 /* ── Print (recruiter handout): light paper version of the monograph ──────── */
 @media print {
-  :root {
+  :root,
+  html[data-theme='dark'],
+  html[data-theme='light'],
+  html[data-astryx-theme],
+  [data-astryx-theme] {
     color-scheme: light;
     --obsidian: #ffffff;
     --ink-primary: #111827;
@@ -1990,7 +1974,8 @@ button:active:not(.contrib-legend-swatch):not(.contrib-bar-col) {
     --color-border-emphasized: #9ca3af;
   }
 
-  body {
+  body,
+  [data-astryx-theme] {
     background: #ffffff !important;
     background-image: none !important;
   }
@@ -2013,7 +1998,12 @@ button:active:not(.contrib-legend-swatch):not(.contrib-bar-col) {
   }
 
   .specimen-portrait {
-    background: #111827 !important;
+    background: #ffffff !important;
+  }
+
+  .specimen-portrait img {
+    filter: invert(1) contrast(1.15) !important;
+    mix-blend-mode: multiply !important;
   }
 
   .system-row,

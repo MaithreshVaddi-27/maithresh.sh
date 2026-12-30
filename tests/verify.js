@@ -109,7 +109,7 @@ const distHtml = read('dist/index.html')
 need(distHtml.includes('rel="ard"'), 'Missing ARD discovery link in dist/index.html')
 need(distHtml.includes('rel="author"'), 'Missing author llms.txt link in dist/index.html')
 need(distHtml.includes('rel="sitemap"'), 'Missing sitemap link in dist/index.html')
-need(!distHtml.includes('data:application/') && !distHtml.includes('data:text/'), 'Unexpected inlined data URI in dist/index.html')
+need(!/data:(image|application|text|font)\//.test(distHtml), 'Unexpected inlined data URI in dist/index.html')
 need(existsSync(join(root, 'dist/robots.txt')), 'Missing dist/robots.txt')
 need(existsSync(join(root, 'dist/sitemap.xml')), 'Missing dist/sitemap.xml')
 need(existsSync(join(root, 'dist/llms.txt')), 'Missing dist/llms.txt')
@@ -122,6 +122,8 @@ need(existsSync(join(root, 'dist/assets/brand/icon-192.png')), 'Missing dist/ass
 need(existsSync(join(root, 'dist/assets/brand/icon-512.png')), 'Missing dist/assets/brand/icon-512.png')
 need(existsSync(join(root, 'dist/assets/brand/maskable-512.png')), 'Missing dist/assets/brand/maskable-512.png')
 need(existsSync(join(root, 'dist/resume/Resume.pdf')), 'Missing dist/resume/Resume.pdf')
+need(!existsSync(join(root, 'dist/resume/.gitkeep')), 'Unnecessary dist/resume/.gitkeep emitted')
+need(!existsSync(join(root, 'dist/resume/README.md')), 'Unnecessary dist/resume/README.md emitted')
 
 const iconHrefMatch = distHtml.match(/<link rel="icon" href="([^"]+)"/)
 need(Boolean(iconHrefMatch), 'Missing <link rel="icon"> in dist/index.html')
@@ -133,6 +135,11 @@ if (iconHrefMatch) {
 const distAssets = existsSync(join(root, 'dist/assets')) ? readdirSync(join(root, 'dist/assets')) : []
 need(!distAssets.some((f) => /figtree/i.test(f)), 'Unused Figtree font leaked into dist/assets/')
 need(!distAssets.includes('site.webmanifest'), 'Duplicate unhashed dist/assets/site.webmanifest emitted')
+need(distAssets.some((f) => /^paper-grain-.*\.svg$/.test(f)), 'Missing externalized paper-grain SVG asset in dist/assets/')
+for (const cssFile of distAssets.filter((f) => f.endsWith('.css'))) {
+  const builtCss = read(join('dist/assets', cssFile))
+  need(!/data:(image|application|text|font)\//.test(builtCss), `Unexpected inlined data URI in dist/assets/${cssFile}`)
+}
 
 if (errors.length) {
   console.error('❌ Verification failed:')

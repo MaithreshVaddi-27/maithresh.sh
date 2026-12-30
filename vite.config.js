@@ -17,8 +17,9 @@ const STATIC_FILES = [
   'assets/brand/icon-192.png',
   'assets/brand/icon-512.png',
   'assets/brand/maskable-512.png',
+  'resume/Resume.pdf',
 ]
-const STATIC_DIRS = ['resume', '.well-known']
+const STATIC_DIRS = ['.well-known']
 
 export default defineConfig({
   base: BASE,

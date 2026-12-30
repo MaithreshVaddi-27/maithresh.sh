@@ -1,3 +1,5 @@
+import { EMAIL_ADDRESS, GITHUB } from './content.js'
+
 export const AUTOMATIONS = [
   {
     status: 'live',
@@ -87,9 +89,9 @@ export const WORKSHOPS = [
 ]
 
 export const CONTACT_LINKS = [
-  ['mailto:maithreshvaddi16@gmail.com?subject=Full-time%20%2F%20Internship%20opportunity%20—%20via%20maithresh.pages.dev', 'maithreshvaddi16@gmail.com'],
+  [`mailto:${EMAIL_ADDRESS}?subject=Full-time%20%2F%20Internship%20opportunity%20—%20via%20maithresh.pages.dev`, EMAIL_ADDRESS],
   ['https://www.linkedin.com/in/maithreshvaddi/', 'LinkedIn'],
-  ['https://github.com/MaithreshVaddi-27', 'GitHub'],
+  [GITHUB, 'GitHub'],
   ['https://leetcode.com/u/MaithreshV/', 'LeetCode'],
   ['https://www.hackerrank.com/profile/maithreshvaddi16', 'HackerRank'],
 ]

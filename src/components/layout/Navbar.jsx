@@ -85,7 +85,7 @@ export default function Navbar({ themeMode = 'dark', onToggleTheme, onOpenPalett
     }
 
     const onResize = () => {
-      if (window.innerWidth > 768) {
+      if (window.innerWidth > 860) {
         setMenuOpen(false)
       }
       onScroll()

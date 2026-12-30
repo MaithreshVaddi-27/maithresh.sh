@@ -9,7 +9,7 @@ import { Spinner } from '@astryxdesign/core/Spinner'
 import { StatusDot } from '@astryxdesign/core/StatusDot'
 import { Mail, FileText } from 'lucide-react'
 import { CONTACT_LINKS } from '../../data/sections'
-import { RESUME_URL } from '../../data/content.js'
+import { EMAIL_ADDRESS, RESUME_URL } from '../../data/content.js'
 import { BrandIconForUrl } from '../../components/icons/BrandIcons'
 import EducationLedger from './EducationLedger'
 import SiteFooter from './SiteFooter'
@@ -22,7 +22,6 @@ import {
 import { runViewTransition } from '../../utils/viewTransition'
 
 const CONTRIB_ENDPOINT = 'https://github-contributions-api.jogruber.de/v4/MaithreshVaddi-27?y=last'
-const EMAIL_ADDRESS = 'maithreshvaddi16@gmail.com'
 const WEEKDAY_LABELS = [
   [1, 'Mon'],
   [3, 'Wed'],
@@ -262,9 +261,7 @@ export default function BackgroundAndContact() {
 
           <div
             ref={contribWrapRef}
-            className={`contrib-wrap${isRevealed ? ' is-revealed' : ''}${
-              activeLevel !== null ? ' is-filtering' : ''
-            }`}
+            className={`contrib-wrap${isRevealed ? ' is-revealed' : ''}`}
             aria-label={`GitHub contribution telemetry showing ${total} contributions`}
           >
             <div className="contrib-toolbar">

@@ -50,7 +50,9 @@ html[data-theme='dark'] {
   --hairline-strong: #64748b;
   --semantic-warning: #fbbf24;
   --semantic-error: #ef4444;
-  --semantic-success: #64af4c;
+  --on-accent: var(--color-on-accent, #ffffff);
+  --media-dark-surface: #0d1016;
+  --media-icon-plate: #11141b;
   --signal-track: #1e2534;
   --error-soft: #fca5a5;
   --error-soft-bg: rgba(239, 68, 68, 0.14);
@@ -88,7 +90,8 @@ html[data-theme='light'] {
   --cobalt-300: #1e40af;
   --cobalt-400: #1d4ed8;
   --cobalt-500: #1d4ed8;
-  --cobalt-600: #1d4ed8;
+  --cobalt-600: var(--color-accent, #1d4ed8);
+  --on-accent: var(--color-on-accent, #ffffff);
   --accent-soft-bg: rgba(29, 78, 216, 0.07);
   --accent-soft-border: rgba(29, 78, 216, 0.3);
   --accent-wash: rgba(37, 99, 235, 0.07);
@@ -110,7 +113,6 @@ html[data-theme='light'] {
   --hairline-strong: #64748b;
   --semantic-warning: #b45309;
   --semantic-error: #b91c1c;
-  --semantic-success: #166534;
   --signal-track: #d5cfc2;
   --error-soft: #991b1b;
   --error-soft-bg: rgba(185, 28, 28, 0.09);
@@ -131,6 +133,56 @@ html[data-theme='light'] {
   --contrib-4: #1e3a8a;
 }
 
+/* ── Universal Astryx Theme Bridge ────────────────────────────────────────── */
+/* Derives layout, accent wash, conduit, and heatmap roles directly from the
+   active <Theme> wrapper so any Astryx theme (Light, Dark, custom) propagates
+   across every custom surface without hardcoded hex leakage. */
+html[data-astryx-theme],
+[data-astryx-theme] {
+  --obsidian: var(--color-background-body);
+  --surface: var(--color-background-surface);
+  --surface-elevated: var(--color-background-card);
+  --surface-muted: var(--color-background-muted);
+  --inset: color-mix(in srgb, var(--color-background-body) 58%, var(--color-background-surface));
+  --hairline: var(--color-border);
+  --hairline-strong: var(--color-border-emphasized);
+  --ink-primary: var(--color-text-primary);
+  --ink-secondary: var(--color-text-secondary);
+  --ink-body: color-mix(in srgb, var(--color-text-primary) 76%, var(--color-text-secondary));
+  --ink-subtle: color-mix(in srgb, var(--color-text-secondary) 92%, var(--color-text-primary));
+  --ink-strong: color-mix(in srgb, var(--color-text-primary) 86%, var(--color-text-secondary));
+  --ink-muted: var(--color-text-secondary);
+  --cobalt-300: color-mix(in srgb, var(--color-text-accent) 72%, var(--color-text-primary));
+  --cobalt-400: var(--color-text-accent);
+  --cobalt-500: var(--color-accent);
+  --cobalt-600: var(--color-accent);
+  --on-accent: var(--color-on-accent);
+  --semantic-warning: var(--color-warning);
+  --semantic-error: var(--color-error);
+  --error-soft: color-mix(in srgb, var(--color-error) 70%, var(--color-text-primary));
+  --accent-soft-bg: color-mix(in srgb, var(--color-accent) 7%, transparent);
+  --accent-soft-border: color-mix(in srgb, var(--color-text-accent) 36%, transparent);
+  --accent-wash: color-mix(in srgb, var(--color-accent) 10%, transparent);
+  --accent-wash-top: color-mix(in srgb, var(--color-accent) 7%, transparent);
+  --accent-card-glow-1: color-mix(in srgb, var(--color-text-accent) 12%, transparent);
+  --accent-card-glow-2: color-mix(in srgb, var(--color-accent) 5%, transparent);
+  --stage-active-bg: color-mix(in srgb, var(--color-accent) 9%, transparent);
+  --stage-warn-bg: color-mix(in srgb, var(--color-warning) 9%, transparent);
+  --stage-danger-bg: color-mix(in srgb, var(--color-error) 9%, transparent);
+  --error-soft-bg: color-mix(in srgb, var(--color-error) 12%, transparent);
+  --error-soft-border: color-mix(in srgb, var(--color-error) 30%, transparent);
+  --header-bg: color-mix(in srgb, var(--color-background-body) 87%, transparent);
+  --header-border-scrolled: color-mix(in srgb, var(--color-border-emphasized) 45%, transparent);
+  --signal-track: color-mix(in srgb, var(--color-border) 65%, var(--color-border-emphasized));
+  --scrollbar-thumb: color-mix(in srgb, var(--color-border-emphasized) 55%, var(--color-background-body));
+  --hero-grid-line: color-mix(in srgb, var(--color-text-primary) 4.5%, transparent);
+  --contrib-0: color-mix(in srgb, var(--color-background-muted) 80%, var(--color-border));
+  --contrib-1: color-mix(in srgb, var(--color-accent) 30%, var(--color-background-surface));
+  --contrib-2: color-mix(in srgb, var(--color-accent) 58%, var(--color-background-surface));
+  --contrib-3: var(--color-accent);
+  --contrib-4: color-mix(in srgb, var(--color-text-accent) 76%, var(--color-text-primary));
+}
+
 /* ── Native Browser Surfaces ──────────────────────────────────────────────── */
 html {
   scroll-behavior: smooth;
@@ -145,7 +197,7 @@ html {
 
 ::selection {
   background: var(--cobalt-500);
-  color: #ffffff;
+  color: var(--on-accent);
 }
 
 body {
@@ -185,7 +237,7 @@ a {
   padding: 10px 16px;
   border-radius: 6px;
   background: var(--cobalt-600);
-  color: #ffffff;
+  color: var(--on-accent);
   font-weight: 600;
   font-size: 14px;
   text-decoration: none;
