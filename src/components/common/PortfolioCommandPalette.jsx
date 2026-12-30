@@ -171,7 +171,7 @@ export default function PortfolioCommandPalette({
       onValueChange={handleSelect}
       emptySearchText="No matching sections, repos, or actions."
       renderItem={(item) => (
-        <HStack justify="between" align="center" gap={3}>
+        <HStack justify="between" align="center" gap={3} className="cmd-palette-row">
           <HStack gap={2} align="center">
             {renderGlyph(item.auxiliaryData?.kind)}
             <Text size="sm" color="primary" weight="medium">

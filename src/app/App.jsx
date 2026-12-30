@@ -5,7 +5,6 @@ import { monographTheme } from '../theme/monographTheme'
 import { useThemeMode } from '../utils/useThemeMode'
 import ErrorBoundary from '../components/common/ErrorBoundary'
 import SectionSkeleton from '../components/common/SectionSkeleton'
-import PortfolioCommandPalette from '../components/common/PortfolioCommandPalette'
 import Navbar from '../components/layout/Navbar'
 import HeroSection from '../features/hero/HeroSection'
 import {
@@ -13,8 +12,10 @@ import {
   AutomationsAndTeam,
   BackgroundAndContact,
   FeaturedSystems,
+  PortfolioCommandPalette,
   StackMatrix,
   prefetchBelowFold,
+  prefetchCommandPalette,
   prefetchSection,
 } from '../utils/sectionLoaders'
 import { initPointerEffects } from '../utils/pointerEffects'
@@ -22,13 +23,22 @@ import { initPointerEffects } from '../utils/pointerEffects'
 export default function App() {
   const { mode, toggleMode } = useThemeMode()
   const [paletteOpen, setPaletteOpen] = useState(false)
+  const [paletteMounted, setPaletteMounted] = useState(false)
+
+  const openPalette = () => {
+    setPaletteMounted(true)
+    setPaletteOpen(true)
+  }
 
   useEffect(() => initPointerEffects(), [])
 
   useHotkeys([
     {
       keys: 'mod+k',
-      onPress: () => setPaletteOpen((prev) => !prev),
+      onPress: () => {
+        setPaletteMounted(true)
+        setPaletteOpen((prev) => !prev)
+      },
     },
   ])
 
@@ -69,7 +79,8 @@ export default function App() {
       <Navbar
         themeMode={mode}
         onToggleTheme={toggleMode}
-        onOpenPalette={() => setPaletteOpen(true)}
+        onOpenPalette={openPalette}
+        onPrefetchPalette={prefetchCommandPalette}
       />
       <main id="main" tabIndex={-1}>
         <ErrorBoundary>
@@ -101,12 +112,16 @@ export default function App() {
           </Suspense>
         </ErrorBoundary>
       </main>
-      <PortfolioCommandPalette
-        isOpen={paletteOpen}
-        onOpenChange={setPaletteOpen}
-        themeMode={mode}
-        onToggleTheme={toggleMode}
-      />
+      {paletteMounted && (
+        <Suspense fallback={null}>
+          <PortfolioCommandPalette
+            isOpen={paletteOpen}
+            onOpenChange={setPaletteOpen}
+            themeMode={mode}
+            onToggleTheme={toggleMode}
+          />
+        </Suspense>
+      )}
     </Theme>
   )
 }

@@ -388,6 +388,11 @@ export default function BackgroundAndContact() {
                     onKeyDown={handleHeatmapKeyDown}
                     onBlur={() => setHoveredDay(null)}
                   >
+                    <title>
+                      {hoveredDay
+                        ? `${formatContributionDate(hoveredDay.date)}: ${hoveredDay.count} ${hoveredDay.count === 1 ? 'contribution' : 'contributions'}`
+                        : `${windowTotal} GitHub contributions (${grid.firstDate} to ${grid.lastDate})`}
+                    </title>
                     {grid.monthLabels.map((m) => (
                       <text
                         key={`${m.col}-${m.label}`}
@@ -433,9 +438,7 @@ export default function BackgroundAndContact() {
                           onClick={() =>
                             setHoveredDay((prev) => (prev?.date === day.date ? null : day))
                           }
-                        >
-                          <title>{`${day.date}: ${day.count} contributions`}</title>
-                        </rect>
+                        />
                       )
                     })}
                   </svg>

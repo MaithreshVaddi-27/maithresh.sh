@@ -6,6 +6,11 @@ All notable changes to `maithresh.sh` are documented here. Format follows
 
 ## [Unreleased]
 
+### Changed
+
+- **Critical bundle & DOM optimization:** Lazy-loaded `PortfolioCommandPalette` via `src/utils/sectionLoaders.js` (with `Save-Data`/2G-guarded idle and hover/focus prefetch), removing `CommandPalette` + `PROJECTS` data + extra Lucide icons from the initial `index-*.js` chunk; replaced ~368 nested SVG `<title>` nodes in the contribution heatmap with a single dynamic SVG `<title>` (~17% fewer total DOM nodes).
+- **Runtime, UI & metadata polish:** Scoped `Navbar.jsx`'s `MutationObserver` to direct `#main` children (removing `subtree: true` thrashing on micro-interactions), aligned `PortfolioCommandPalette` row descriptions to the right edge (`.cmd-palette-row`), added `twitter:image:alt` to `index.html`, and updated `docs/SYSTEMS_AUDIT_AND_UPGRADES.md` status pointer.
+
 ## [4.1.1] — 2026-12-30
 
 ### Fixed

@@ -22,7 +22,12 @@ const LINKS = [
   ['#contact', 'Contact', 'background'],
 ]
 
-export default function Navbar({ themeMode = 'dark', onToggleTheme, onOpenPalette }) {
+export default function Navbar({
+  themeMode = 'dark',
+  onToggleTheme,
+  onOpenPalette,
+  onPrefetchPalette,
+}) {
   const [menuOpen, setMenuOpen] = useState(false)
   const [isScrolled, setIsScrolled] = useState(false)
   const [activeHash, setActiveHash] = useState('#top')
@@ -79,7 +84,7 @@ export default function Navbar({ themeMode = 'dark', onToggleTheme, onOpenPalett
     const mainEl = document.getElementById('main')
     const observer = mainEl ? new MutationObserver(onScroll) : null
     if (observer && mainEl) {
-      observer.observe(mainEl, { childList: true, subtree: true })
+      observer.observe(mainEl, { childList: true })
     }
 
     return () => {
@@ -151,6 +156,8 @@ export default function Navbar({ themeMode = 'dark', onToggleTheme, onOpenPalett
                 variant="ghost"
                 size="sm"
                 icon={<Icon icon="search" size="sm" />}
+                onMouseEnter={onPrefetchPalette}
+                onFocus={onPrefetchPalette}
                 onClick={onOpenPalette}
               />
             </span>
