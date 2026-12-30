@@ -29,12 +29,13 @@ function matchesFilter(item, filter) {
 export default function FeaturedSystems() {
   const [showArchive, setShowArchive] = useState(false)
   const [archiveFilter, setArchiveFilter] = useState('all')
-  const [activeIndex, setActiveIndex] = useState(null)
+  const [drawerOpen, setDrawerOpen] = useState(false)
+  const [activeIndex, setActiveIndex] = useState(0)
   const [archiveParentRef] = useAutoAnimateReducedMotion({ duration: 220 })
   const [gridParentRef] = useAutoAnimateReducedMotion({ duration: 220 })
 
   const filteredArchive = MORE_PROJECTS.filter((item) => matchesFilter(item, archiveFilter))
-  const selectedProject = activeIndex !== null ? PROJECTS[activeIndex] : null
+  const selectedProject = PROJECTS[activeIndex] ?? PROJECTS[0]
 
   return (
     <section id="systems" className="mono-section" aria-labelledby="systems-title">
@@ -81,7 +82,10 @@ export default function FeaturedSystems() {
                       variant="primary"
                       size="sm"
                       icon={<Icon icon={BookOpen} size="sm" />}
-                      onClick={() => setActiveIndex(index)}
+                      onClick={() => {
+                        setActiveIndex(index)
+                        setDrawerOpen(true)
+                      }}
                     />
                     <Button
                       label="Source Repo"
@@ -202,9 +206,10 @@ export default function FeaturedSystems() {
       </div>
 
       <SystemDetailDrawer
+        isOpen={drawerOpen}
         project={selectedProject}
-        index={activeIndex ?? 0}
-        onClose={() => setActiveIndex(null)}
+        index={activeIndex}
+        onClose={() => setDrawerOpen(false)}
       />
     </section>
   )

@@ -8,6 +8,7 @@ const mark = (name) => projectIcons[`../../assets/project-icons/${name}.svg`]
 
 export const MORE_PROJECTS = [
   {
+    id: 'mcp-suite',
     tag: 'solo · MCP · CLI agents',
     title: 'MCP Agents Suite — SkillMap, SalaryInsights & more',
     icon: mark('mcp-suite'),
@@ -16,6 +17,7 @@ export const MORE_PROJECTS = [
     stack: ['LangChain · LangGraph', 'Composio MCP', 'Gemini', 'Tavily · JSearch · Firecrawl'],
   },
   {
+    id: 'home-credit-lap',
     tag: 'solo · Retell AI · voice agent',
     title: 'Home Credit LAP Voice Agent',
     icon: mark('home-credit-lap-voice-agent'),
@@ -24,6 +26,7 @@ export const MORE_PROJECTS = [
     stack: ['Retell AI', 'Prompt engineering', 'RAG context'],
   },
   {
+    id: 'ai-game-dev-crew',
     tag: 'solo · CrewAI · Pygame WASM',
     title: 'AI Game Development Crew',
     icon: mark('ai-game-dev-crew'),
@@ -32,6 +35,7 @@ export const MORE_PROJECTS = [
     stack: ['CrewAI', 'Gemini', 'Pygame', 'pygbag', 'Serper'],
   },
   {
+    id: 'f5-tts-podcast',
     tag: 'solo · Kaggle GPU · speech',
     title: 'F5-TTS Podcast Generator',
     icon: mark('f5-tts-podcast-generator'),
@@ -129,6 +133,40 @@ export const PROJECTS = [
     ],
   },
   {
+    id: 'open-skillbook',
+    tag: 'solo · agent skills · Python stdlib',
+    title: 'Open Skillbook — Agent Skills with Auditors',
+    icon: mark('open-skillbook'),
+    href: 'https://github.com/MaithreshVaddi-27/open-skillbook',
+    summary:
+      'Portable v1.9.0 catalog of 68 engineering Agent Skills backed by 62 zero-dependency Python 3.10+ stdlib verification helpers, 219 playbooks, and 21 verifier-backed fixtures.',
+    desc: (
+      <>
+        Coding agents guess instead of checking. Open Skillbook (<code>v1.9.0</code>) ships{' '}
+        <b>68 portable skills</b> (<code>agentskills.io</code>) across six domains — backend, RAG,
+        security, UI/UX, web, and core engineering — backed by <b>62 standalone Python 3.10+
+        stdlib verification helpers</b> and <b>219 focused reference playbooks</b>. The skill
+        tells the agent what to do; the auditor checks concrete invariants.
+      </>
+    ),
+    highlight: (
+      <>
+        Evaluation harness includes <b>85 golden rubrics</b>, <b>177 trigger queries</b> (68/68
+        positive &amp; negative coverage), <b>21 deterministic verifier-backed task fixtures</b>,
+        and <b>177 unit tests</b> across 3-OS × 3-Python CI. Zero runtime dependencies so any
+        harness runs auditors without installing packages.
+      </>
+    ),
+    caveat:
+      'Live activation is PASS on OpenCode & Antigravity CLI, BLOCKED on Claude Code/Codex/Droid in the audit env, and UNVERIFIED on absent CLIs; the OpenCode n=1 pilot is directional/inconclusive. The external skills.sh registry still indexes stale v1.7 (52 skills) until refreshed.',
+    metrics: [
+      ['68 skills', '62 stdlib Python helpers'],
+      ['177 tests', '85 rubrics · 21 task fixtures'],
+      ['0 runtime deps', 'v1.9.0 · 3-OS × 3-Python CI'],
+    ],
+    stack: ['Python 3.10+ (stdlib)', 'Agent Skills', 'GitHub Actions', 'OpenCode · Claude Code · Codex'],
+  },
+  {
     id: 'docuchat',
     tag: 'solo · grounding · local inference',
     title: 'Agentic DocuChat — Local LLM RAG + MCP Tools',
@@ -149,7 +187,8 @@ export const PROJECTS = [
         An earlier planner/retriever/synthesizer graph was collapsed into one agent with dynamic
         tool routing: coordination was costing more than it added. One retrieval pass feeds both
         the answer and the Sources panel, so you check the same evidence the model used. An
-        answer shipping without citations gets re-run. <b>102 unit tests</b>, DeepEval checks.
+        answer shipping without citations gets re-run. <b>102 unit tests</b> across 5 modules,
+        DeepEval checks.
       </>
     ),
     caveat:
@@ -157,7 +196,7 @@ export const PROJECTS = [
     metrics: [
       ['1 retrieval pass', 'answer + page citations'],
       ['repair pass', 'uncited answers re-run before shipping'],
-      ['102 tests', 'Ollama · llama.cpp · MLX · Gemini'],
+      ['102 tests', '5 suites · Ollama · llama.cpp · MLX'],
     ],
     stack: [
       'LangChain · LangGraph',
@@ -205,39 +244,5 @@ export const PROJECTS = [
       'pypdf · python-docx · fpdf2',
       'Docker · pytest',
     ],
-  },
-  {
-    id: 'open-skillbook',
-    tag: 'solo · agent skills · Python stdlib',
-    title: 'Open Skillbook — Agent Skills with Auditors',
-    icon: mark('open-skillbook'),
-    href: 'https://github.com/MaithreshVaddi-27/open-skillbook',
-    summary:
-      'Portable v1.9.0 catalog of 68 engineering Agent Skills backed by 62 zero-dependency Python 3.10+ stdlib verification helpers, 219 playbooks, and 21 verifier-backed fixtures.',
-    desc: (
-      <>
-        Coding agents guess instead of checking. Open Skillbook (<code>v1.9.0</code>) ships{' '}
-        <b>68 portable skills</b> (<code>agentskills.io</code>) across six domains — backend, RAG,
-        security, UI/UX, web, and core engineering — backed by <b>62 standalone Python 3.10+
-        stdlib verification helpers</b> and <b>219 focused reference playbooks</b>. The skill
-        tells the agent what to do; the auditor checks concrete invariants.
-      </>
-    ),
-    highlight: (
-      <>
-        Evaluation harness includes <b>85 golden rubrics</b>, <b>177 trigger queries</b> (68/68
-        positive &amp; negative coverage), <b>21 deterministic verifier-backed task fixtures</b>,
-        and <b>177 unit tests</b> across 3-OS × 3-Python CI. Zero runtime dependencies so any
-        harness runs auditors without installing packages.
-      </>
-    ),
-    caveat:
-      'Live activation is PASS on OpenCode & Antigravity CLI, BLOCKED on Claude Code/Codex/Droid in the audit env, and UNVERIFIED on absent CLIs; the OpenCode n=1 pilot is directional/inconclusive. The external skills.sh registry still indexes stale v1.7 (52 skills) until refreshed.',
-    metrics: [
-      ['68 skills', '62 stdlib Python helpers'],
-      ['177 tests', '85 rubrics · 21 task fixtures'],
-      ['0 runtime deps', 'v1.9.0 · 3-OS × 3-Python CI'],
-    ],
-    stack: ['Python 3.10+ (stdlib)', 'Agent Skills', 'GitHub Actions', 'OpenCode · Claude Code · Codex'],
   },
 ]

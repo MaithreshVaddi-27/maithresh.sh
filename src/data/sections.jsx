@@ -60,31 +60,31 @@ export const GROUP_PROJECTS = [
 export const CERTS = [
   {
     title: 'NxtWave — GenAI, LLM Apps, Automations & Full-Stack Foundations',
-    body: 'Completed GenAI & LLM app development (RAG, LangChain agents, MCP across Cursor IDE, n8n, and AI agents, prompt engineering), workflow automations, Python, Advanced JavaScript, DSA, Bootstrap, and MySQL/SQLite (schema design, joins, BCNF normalization).',
-    stack: ['GenAI / LLM Apps', 'MCP (Cursor · n8n · Agents)', 'Automations', 'Python', 'Advanced JS', 'DSA', 'MySQL / SQLite', 'Bootstrap'],
+    body: 'Structured track covering Transformer & attention foundations, RAG (chunking, embeddings, hybrid search across Chroma, Pinecone & Weaviate), LangChain/LCEL/LangGraph agents, context engineering & memory, MCP (Cursor IDE, n8n & custom tool servers), CrewAI multi-agent workflows, local Ollama/LM Studio execution, LoRA/RLHF fundamentals, Gradio/Streamlit demos, Python, Advanced JS, DSA, Bootstrap, and MySQL/SQLite (schema design, joins, BCNF).',
+    stack: ['RAG & Context Eng.', 'LangGraph · CrewAI · MCP', 'n8n Automations', 'LoRA / RLHF Basics', 'Python · Adv. JS · DSA', 'MySQL / SQLite'],
   },
   {
-    title: 'Outskill AI Mastermind — Applied AI Builds',
-    body: 'Custom GPTs, Claude Artifacts, and rapid AI prototypes across early workflows.',
-    stack: ['Custom GPTs', 'Claude Artifacts', 'Rapid prototyping'],
+    title: 'Outskill — Generative AI Mastermind (Cohort C144)',
+    body: 'Four-module applied program covering AI foundations, Custom GPTs & AI assistants, Claude Artifacts, Vibe Coding website prototypes, and AI image & video generation workflows.',
+    stack: ['Custom GPTs', 'Claude Artifacts', 'Vibe Coding', 'AI Image & Video'],
   },
 ]
 
 export const WORKSHOPS = [
   {
     title: 'AI 2.0 Mega Workshop (NxtWave) — Product & Prompting',
-    body: 'RACEF and chain-of-thought prompting applied to MVP scoping, TAM/SAM/SOM sizing, personas, and landing-page prototypes.',
-    stack: ['RACEF / CoT', 'MVP Scoping', 'TAM / SAM / SOM', 'Personas'],
+    body: 'RACEF and Chain-of-Thought prompting applied to HMW problem framing, TAM/SAM/SOM market sizing, competitive analysis, personas, branding, customer-driven MVP scoping, and storytelling — produced the PocketVerse pitch deck concept and Budget-Quest prototype deck.',
+    stack: ['RACEF / CoT', 'MVP Scoping', 'TAM / SAM / SOM', 'PocketVerse Pitch Deck'],
   },
   {
     title: 'StudyComrade Workshop — Data Analytics',
-    body: 'Exploratory data analysis (EDA) and visualization on an Amazon e-commerce dataset.',
-    stack: ['Python', 'Pandas', 'Matplotlib'],
+    body: '23-cell Colab exploratory data analysis on an Amazon e-commerce dataset (amazon.csv): discount-string cleaning, missing-value handling, category aggregations, top-rated product queries, and discount-vs-rating visualizations.',
+    stack: ['Python', 'NumPy · Pandas', 'Matplotlib', 'Colab EDA'],
   },
   {
     title: 'Figma UX Design Workshop (NxtWave) — Ola Case Study',
-    body: 'Discover → Define → Design across Uber, Rapido, and Ola: problem framing, journeys, information architecture, and low- to high-fidelity wireframes.',
-    stack: ['Figma', 'Competitor Audit', 'User Journeys', 'Wireframing'],
+    body: 'Discover → Define → Design process across Uber, Ola, and Rapido: problem framing, user journey mapping, information architecture, personas (Rahul & Suhani), and low- to high-fidelity ride-booking wireframes.',
+    stack: ['Figma', 'Competitor Audit', 'User Journeys', 'Lo/Hi-Fi Wireframes'],
   },
 ]
 

@@ -150,6 +150,10 @@ export default function BackgroundAndContact() {
       setHoveredDay(null)
       setHoveredMonth(null)
       setSelectedMonth(null)
+      if (nextMode === 'monthly') {
+        setHoverLevel(null)
+        setLockedLevel(null)
+      }
     })
   }
 
@@ -204,9 +208,13 @@ export default function BackgroundAndContact() {
 
   const shownMonth = hoveredMonth || selectedMonth
 
+  const inspectHint =
+    viewMode === 'monthly'
+      ? 'Hover or tap bars to inspect'
+      : 'Hover cells or swatches to inspect'
   let readoutText = `Peak: ${stats.peakDay.count} commits on ${formatContributionDate(
     stats.peakDay.date
-  )} · Last 30d: ${stats.recent30Total} · Hover cells or swatches to inspect`
+  )} · Last 30d: ${stats.recent30Total} · ${inspectHint}`
   let readoutLevel = 4
 
   if (hoveredDay) {
@@ -287,7 +295,11 @@ export default function BackgroundAndContact() {
                 <dt className="contrib-metric-label">{is90d ? '90D TOTAL' : '12M TOTAL'}</dt>
                 <dd className="contrib-metric-value tabular-metric">{windowTotal}</dd>
                 <dd className="contrib-metric-sub">
-                  {is90d ? 'Last 13 weeks' : `${grid.firstDate.slice(0, 7)} → ${grid.lastDate.slice(0, 7)}`}
+                  {is90d
+                    ? 'Last 13 weeks'
+                    : viewMode === 'monthly'
+                      ? `${windowDaysCount}d rolling window`
+                      : `${grid.firstDate.slice(0, 7)} → ${grid.lastDate.slice(0, 7)}`}
                 </dd>
               </div>
               <div className="contrib-metric-tile">
@@ -433,8 +445,11 @@ export default function BackgroundAndContact() {
 
             <div className="contrib-footer">
               <span>
-                {grid.firstDate} → {grid.lastDate} · Last active:{' '}
-                {formatContributionDate(stats.lastActiveDay.date)} ({stats.lastActiveDay.count})
+                {viewMode === 'monthly'
+                  ? `${stats.monthlyTotals[0]?.key || ''} → ${stats.monthlyTotals.at(-1)?.key || ''}`
+                  : `${grid.firstDate} → ${grid.lastDate}`}{' '}
+                · Last active: {formatContributionDate(stats.lastActiveDay.date)} (
+                {stats.lastActiveDay.count})
               </span>
               {viewMode !== 'monthly' && (
                 <span className="contrib-legend" role="group" aria-label="Filter by contribution intensity">

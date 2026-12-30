@@ -51,7 +51,6 @@ html[data-theme='dark'] {
   --semantic-warning: #fbbf24;
   --semantic-error: #ef4444;
   --on-accent: var(--color-on-accent, #ffffff);
-  --media-dark-surface: #0d1016;
   --media-icon-plate: #11141b;
   --signal-track: #1e2534;
   --error-soft: #fca5a5;

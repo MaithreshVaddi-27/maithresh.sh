@@ -9,6 +9,8 @@ import { VStack } from '@astryxdesign/core/VStack'
 import { Moon, Sun } from 'lucide-react'
 import { GITHUB } from '../../data/content'
 import { prefetchSection } from '../../utils/sectionLoaders'
+import { scrollToSection } from '../../utils/scrollToSection'
+import { getShortcutLabel } from '../../utils/platform'
 import { GitHubMark } from '../icons/BrandIcons'
 
 const LINKS = [
@@ -19,27 +21,6 @@ const LINKS = [
   ['#background', 'Background', 'background'],
   ['#contact', 'Contact', 'background'],
 ]
-
-function scrollAndFocusSection(href, loaderKey) {
-  if (loaderKey) prefetchSection(loaderKey)
-  const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches
-  const go = () => {
-    const target = document.querySelector(href)
-    if (!target) return false
-    target.scrollIntoView({ behavior: reduceMotion ? 'auto' : 'smooth' })
-    if (!target.hasAttribute('tabindex')) target.setAttribute('tabindex', '-1')
-    target.focus({ preventScroll: true })
-    return true
-  }
-  if (go()) return
-  let attempts = 0
-  const retry = () => {
-    attempts += 1
-    if (go() || attempts > 25) return
-    window.setTimeout(retry, 80)
-  }
-  window.setTimeout(retry, 80)
-}
 
 export default function Navbar({ themeMode = 'dark', onToggleTheme, onOpenPalette }) {
   const [menuOpen, setMenuOpen] = useState(false)
@@ -111,6 +92,7 @@ export default function Navbar({ themeMode = 'dark', onToggleTheme, onOpenPalett
 
   const isLight = themeMode === 'light'
   const themeToggleLabel = isLight ? 'Switch to dark theme' : 'Switch to light theme'
+  const shortcutLabel = getShortcutLabel('K')
 
   return (
     <header ref={headerRef} className={`site-header${isScrolled ? ' is-scrolled' : ''}`}>
@@ -146,7 +128,7 @@ export default function Navbar({ themeMode = 'dark', onToggleTheme, onOpenPalett
                   onFocus={() => prefetchSection(loaderKey)}
                   onClick={(e) => {
                     e.preventDefault()
-                    scrollAndFocusSection(href, loaderKey)
+                    scrollToSection(href, loaderKey)
                   }}
                 >
                   {label}
@@ -164,8 +146,8 @@ export default function Navbar({ themeMode = 'dark', onToggleTheme, onOpenPalett
             </span>
             <span className="cmd-trigger-desktop">
               <Button
-                label="⌘K"
-                aria-label="Open quick jump command palette"
+                label={shortcutLabel}
+                aria-label={`Open quick jump command palette (${shortcutLabel})`}
                 variant="ghost"
                 size="sm"
                 icon={<Icon icon="search" size="sm" />}
@@ -230,7 +212,7 @@ export default function Navbar({ themeMode = 'dark', onToggleTheme, onOpenPalett
               onClick={(e) => {
                 e.preventDefault()
                 setMenuOpen(false)
-                scrollAndFocusSection(href, loaderKey)
+                scrollToSection(href, loaderKey)
               }}
             >
               <span>{label}</span>
@@ -245,7 +227,7 @@ export default function Navbar({ themeMode = 'dark', onToggleTheme, onOpenPalett
               onClick={onToggleTheme}
             />
             <Button
-              label="Quick Jump (⌘K)"
+              label={`Quick Jump (${shortcutLabel})`}
               variant="ghost"
               size="sm"
               icon={<Icon icon="search" size="sm" />}

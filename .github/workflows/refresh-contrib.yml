@@ -37,7 +37,7 @@ jobs:
         run: |
           # checkout@v4 leaves a detached HEAD, on which `git pull --rebase`
           # refuses to run — commit where we are, rebase onto the fetched tip,
-          # push HEAD:main explicitly. See deploy-pages.yml for the full note.
+          # push HEAD:<branch> explicitly.
           if git diff --quiet -- src/data/contributions.json; then
             echo "snapshot unchanged — nothing to commit"
             exit 0

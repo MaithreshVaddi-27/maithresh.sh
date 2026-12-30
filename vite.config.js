@@ -111,18 +111,26 @@ export default defineConfig({
   build: {
     outDir: 'dist',
     assetsInlineLimit: 0,
-    rollupOptions: {
+    rolldownOptions: {
       output: {
-        manualChunks(id) {
-          if (/node_modules\/(react|react-dom|scheduler)\//.test(id)) {
-            return 'react-vendor'
-          }
-          if (id.includes('node_modules/lucide-react/')) {
-            return 'icons'
-          }
-          if (id.includes('node_modules/@stylexjs/')) {
-            return 'stylex-runtime'
-          }
+        codeSplitting: {
+          groups: [
+            {
+              name: 'react-vendor',
+              test: /node_modules[\\/](react|react-dom|scheduler)[\\/]/,
+              priority: 30,
+            },
+            {
+              name: 'stylex-runtime',
+              test: /node_modules[\\/]@stylexjs[\\/]/,
+              priority: 20,
+            },
+            {
+              name: 'icons',
+              test: /node_modules[\\/]lucide-react[\\/]/,
+              priority: 10,
+            },
+          ],
         },
       },
     },

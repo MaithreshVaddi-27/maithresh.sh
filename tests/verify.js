@@ -1,4 +1,4 @@
-import { readFileSync, existsSync, readdirSync } from 'node:fs'
+import { readFileSync, existsSync, readdirSync, statSync } from 'node:fs'
 import { join, dirname } from 'node:path'
 import { fileURLToPath } from 'node:url'
 
@@ -27,14 +27,21 @@ const required = [
   'assets/illustrations/terminal-portrait.svg',
   'src/components/layout/Navbar.jsx',
   'src/components/common/ErrorBoundary.jsx',
+  'src/components/common/PortfolioCommandPalette.jsx',
   'src/components/common/SectionSkeleton.jsx',
+  'src/components/icons/BrandIcons.jsx',
   'src/utils/sectionLoaders.js',
+  'src/utils/scrollToSection.js',
+  'src/utils/platform.js',
+  'src/utils/useThemeMode.js',
   'src/utils/viewTransition.js',
   'src/utils/contribStats.js',
   'src/utils/pointerEffects.js',
+  'public/theme-init.js',
   'src/features/hero/HeroSection.jsx',
   'src/features/architecture/ArchitectureWorkbench.jsx',
   'src/features/systems/FeaturedSystems.jsx',
+  'src/features/systems/SystemDetailDrawer.jsx',
   'src/features/stack/StackMatrix.jsx',
   'src/features/workflows/AutomationsAndTeam.jsx',
   'src/features/background/BackgroundAndContact.jsx',
@@ -122,6 +129,10 @@ need(existsSync(join(root, 'dist/assets/brand/icon-192.png')), 'Missing dist/ass
 need(existsSync(join(root, 'dist/assets/brand/icon-512.png')), 'Missing dist/assets/brand/icon-512.png')
 need(existsSync(join(root, 'dist/assets/brand/maskable-512.png')), 'Missing dist/assets/brand/maskable-512.png')
 need(existsSync(join(root, 'dist/resume/Resume.pdf')), 'Missing dist/resume/Resume.pdf')
+if (existsSync(join(root, 'dist/resume/Resume.pdf'))) {
+  const mode = statSync(join(root, 'dist/resume/Resume.pdf')).mode
+  need((mode & 0o004) !== 0, 'dist/resume/Resume.pdf is not world-readable (expected 0644)')
+}
 need(!existsSync(join(root, 'dist/resume/.gitkeep')), 'Unnecessary dist/resume/.gitkeep emitted')
 need(!existsSync(join(root, 'dist/resume/README.md')), 'Unnecessary dist/resume/README.md emitted')
 
@@ -135,7 +146,29 @@ if (iconHrefMatch) {
 const distAssets = existsSync(join(root, 'dist/assets')) ? readdirSync(join(root, 'dist/assets')) : []
 need(!distAssets.some((f) => /figtree/i.test(f)), 'Unused Figtree font leaked into dist/assets/')
 need(!distAssets.includes('site.webmanifest'), 'Duplicate unhashed dist/assets/site.webmanifest emitted')
+const manifestFile = distAssets.find((f) => /^site-.*\.webmanifest$/.test(f))
+need(Boolean(manifestFile), 'Missing emitted site-*.webmanifest in dist/assets/')
+if (manifestFile) {
+  const manifest = JSON.parse(read(join('dist/assets', manifestFile)))
+  for (const icon of manifest.icons || []) {
+    const target = join('dist/assets', icon.src.replace(/^\.\//, ''))
+    need(existsSync(join(root, target)), `Webmanifest icon target missing: ${target}`)
+  }
+}
 need(distAssets.some((f) => /^paper-grain-.*\.svg$/.test(f)), 'Missing externalized paper-grain SVG asset in dist/assets/')
+need(
+  /rel="preload" href="[^"]*newsreader-latin-opsz-normal-.*\.woff2"/.test(distHtml) &&
+    /rel="preload" href="[^"]*newsreader-latin-opsz-italic-.*\.woff2"/.test(distHtml),
+  'Missing Newsreader Variable preload links in dist/index.html'
+)
+const iconsChunk = distAssets.find((f) => /^icons-.*\.js$/.test(f))
+if (iconsChunk) {
+  const iconsBody = read(join('dist/assets', iconsChunk))
+  need(
+    !iconsBody.includes('react.transitional.element'),
+    `React runtime leaked into dist/assets/${iconsChunk} — check rolldownOptions.output.codeSplitting.groups`
+  )
+}
 for (const cssFile of distAssets.filter((f) => f.endsWith('.css'))) {
   const builtCss = read(join('dist/assets', cssFile))
   need(!/data:(image|application|text|font)\//.test(builtCss), `Unexpected inlined data URI in dist/assets/${cssFile}`)

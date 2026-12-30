@@ -1,6 +1,6 @@
 # ~/maithresh Design System — Systems Monograph
 
-**Version:** `4.0.0`
+**Version:** `4.1.1`
 **Foundation:** React 19 + Astryx (`@astryxdesign/core@0.7.17`, `@astryxdesign/theme-neutral@0.7.17`) + Vite 8 + `@formkit/auto-animate` + `lucide-react`
 **Typography:** Newsreader Variable (optical editorial serif) · Inter · JetBrains Mono (`tabular-nums slashed-zero`, `text-wrap: balance/pretty`)
 **Dual-Mode Palette:** Adaptive OS Light / Dark with top-bar toggle — **Dark:** Warm Obsidian (`#0b0d11`), Bone Ink (`#f4f2ed`), Cobalt (`#2563eb` / `#60a5fa`); **Light:** Archival Paper (`#f8f6f1`), Ink (`#111318`), Cobalt (`#1d4ed8`).
@@ -33,7 +33,7 @@ All accent surfaces use Cobalt Blue rather than green, pink, purple, or violet. 
 | `--cobalt-400` (`--color-text-accent`) | `#1d4ed8` | `#60a5fa` | Active pipeline stages, metrics, links, focus ring |
 | `--hairline` (`--color-border`) | `#d8d2c7` | `#202634` | Structural dividers and grid borders |
 | `--hairline-strong` (`--color-border-emphasized`) | `#64748b` | `#64748b` | Hover/active borders (≥3:1 non-text) |
-| `--media-dark-surface` | `#0d1016` | `#0d1016` | Intentional dark viewport behind `terminal-portrait.svg` |
+| `--inset` | `#f3f0e8` | `#0d1016` | Dual-mode metric cells, stage nodes & `terminal-portrait.svg` viewport (light mode inverts + multiplies SVG) |
 | `--media-icon-plate` | `#11141b` | `#11141b` | Matches baked `#11141b` tile inside `assets/project-icons/*.svg` |
 
 **Universal `[data-astryx-theme]` bridge:** `src/styles/tokens.css` keeps `html[data-theme='dark'|'light']` fallbacks for zero-FOUC pre-mount paint, and derives every layout, wash, conduit, glow, scrollbar, and contribution heatmap token on `[data-astryx-theme]` directly from Astryx's active `--color-*` tokens via `color-mix(in srgb, ...)`. Swapping `<Theme theme={...} mode={...}>` automatically re-skins custom CSS surfaces without hardcoded hex overrides.

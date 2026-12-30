@@ -60,108 +60,8 @@ export const PANES = [
     },
   },
   {
-    id: 'docuchat',
-    index: '02',
-    tab: 'DocuChat',
-    name: 'MCP tool routing telemetry',
-    sub: '// PROVIDER_AGNOSTIC_DISPATCH',
-    ariaLabel: 'Interactive DocuChat MCP Router Diagram',
-    nodes: [
-      node('STEP 01 · INGEST + MEMORY', 'Content-Hash Ingestion', 'PyPDFLoader recursive split', 'ChromaDB: cached embeddings'),
-      node('STEP 02 · PROVIDER', 'Swappable Inference', 'Gemini · Ollama · llama.cpp', 'Readiness check per provider'),
-      node('STEP 03 · DISPATCH', 'Tool Routing (MCP)', 'Composio toolkits or direct', 'One retrieval pass, reused'),
-    ],
-    sims: [
-      ['tool', 'Simulate MCP web dispatch (Tavily)'],
-      ['local', 'Simulate local ChromaDB cache hit'],
-    ],
-    step2Tone: (mode) => (mode === 'tool' || mode === 'mcp' ? 'warn' : 'cobalt'),
-    outcomes: {
-      tool: { tone: 'warn', label: 'OUTCOME', title: 'Live Web Grounding', sub: 'Tavily via Composio MCP · cited' },
-      local: { tone: 'cobalt', label: 'OUTCOME', title: 'Local Vector Answer', sub: 'Cached content-hash hit · local inference' },
-    },
-    sampleTrace: `{
-  "retrieval": { "embedding": "BAAI/bge-large-en-v1.5", "strategy": "MMR" },
-  "cache_hit": true,
-  "mcp_toolkits": ["TAVILY"],
-  "citation_repair_triggered": false
-}`,
-    defense: {
-      title: 'Why one agent replaced a multi-agent graph',
-      paras: [
-        <>
-          <strong>Why I cut the multi-agent version:</strong> an early build split the work across a
-          planner, a retriever, and a synthesizer. The coordination cost grew faster than the answer
-          quality did, so I collapsed it into a single agent with dynamic tool routing. I kept the CLI
-          entry point with <code>retrieve_multi</code> and <code>calculate</code> tools because those
-          genuinely earn their place.
-        </>,
-        <>
-          <strong>Provider routing is a cost decision:</strong> Gemini always takes the tool-calling
-          agent path. Local models only do when <code>COMPOSIO_TOOLKITS</code> is configured —
-          otherwise they take a direct-grounded streaming path, which is faster and cheaper.
-        </>,
-        <>
-          <strong>Grounding check with a repair pass:</strong> any answer that ships without
-          citations gets re-run before it is shown. One retrieval pass feeds both the generation
-          context and the sources panel, so the user can verify the same evidence the model used.
-        </>,
-      ],
-    },
-  },
-  {
-    id: 'resumecrew',
-    index: '03',
-    tab: 'Resume Crew',
-    name: 'Evidence matcher telemetry',
-    sub: '// DETERMINISTIC_SCORE + LLM_ANALYSIS',
-    ariaLabel: 'Interactive Resume Crew Matcher Diagram',
-    nodes: [
-      node('STEP 01 · PARSER', 'Multi-Format Ingest', 'PDF / DOCX / TXT / MD', '8-module pytest coverage'),
-      node('STEP 02 · SCORING', 'Deterministic → Keyword Pass', 'JD requirements as checklist', 'Grounds the LLM analysis'),
-      node('STEP 03 · REPORT', '9-Artifact Evidence Bundle', 'PDF · DOCX · MD · run_meta', 'Interview prep, no invention'),
-    ],
-    sims: [
-      ['match', 'Simulate high-alignment match'],
-      ['gap', 'Simulate skill-gap rejection'],
-    ],
-    step2Tone: () => null,
-    outcomes: {
-      match: { tone: 'cobalt', label: 'OUTCOME', title: 'Grounded Match', sub: '0 invented skills · 9 artifacts' },
-      gap: { tone: 'danger', label: 'OUTCOME', title: 'Skill-Gap Flag', sub: 'Missing JD terms listed explicitly' },
-    },
-    sampleTrace: `{
-  "score_kind": "whole_term_overlap_signal",
-  "telemetry": "disabled",
-  "public_share": "GRADIO_SHARE=false (auth required if enabled)",
-  "artifacts_written": 9
-}`,
-    defense: {
-      title: 'Why scoring stays deterministic',
-      paras: [
-        <>
-          <strong>Preventing fabricated skills:</strong> prompting a model to "improve your bullets"
-          often causes it to invent tools you never used. Resume Crew extracts JD requirements as
-          an explicit checklist and scores against verified spans of the actual CV, then lets the
-          LLM explain gaps without fabricating experience.
-        </>,
-        <>
-          <strong>Deterministic first, LLM second:</strong> keyword scoring is code, so it is
-          reproducible and testable. The LLM handles interpretation — how to close a gap or frame
-          an interview answer — grounded in that score.
-        </>,
-        <>
-          <strong>Privacy by default:</strong> resumes are PII, so CrewAI tracing and telemetry ship{' '}
-          <b>disabled</b>, embeddings and inference run locally via MLX-LM or Ollama, and optional
-          public sharing uses Gradio’s built-in tunnel (<code>GRADIO_SHARE=true</code>, ngrok
-          removed) requiring both <code>GRADIO_AUTH_USER</code> and <code>GRADIO_AUTH_PASS</code>.
-        </>,
-      ],
-    },
-  },
-  {
     id: 'careeros',
-    index: '04',
+    index: '02',
     tab: 'CareerOS-Pro',
     name: 'Agent mesh & resilience telemetry',
     sub: '// NO_LLM_IN_THE_PARSING_PATH',
@@ -213,6 +113,106 @@ export const PANES = [
           and in-memory today (Redis is the documented next step). The LangGraph state machine
           includes a <code>human_review</code> interrupt, though the HTTP API does not yet expose
           an approval/resume workflow — match results act as recommendations.
+        </>,
+      ],
+    },
+  },
+  {
+    id: 'docuchat',
+    index: '03',
+    tab: 'DocuChat',
+    name: 'MCP tool routing telemetry',
+    sub: '// PROVIDER_AGNOSTIC_DISPATCH',
+    ariaLabel: 'Interactive DocuChat MCP Router Diagram',
+    nodes: [
+      node('STEP 01 · INGEST + MEMORY', 'Content-Hash Ingestion', 'PyPDFLoader recursive split', 'ChromaDB: cached embeddings'),
+      node('STEP 02 · PROVIDER', 'Swappable Inference', 'Gemini · Ollama · llama.cpp', 'Readiness check per provider'),
+      node('STEP 03 · DISPATCH', 'Tool Routing (MCP)', 'Composio toolkits or direct', 'One retrieval pass, reused'),
+    ],
+    sims: [
+      ['tool', 'Simulate MCP web dispatch (Tavily)'],
+      ['local', 'Simulate local ChromaDB cache hit'],
+    ],
+    step2Tone: (mode) => (mode === 'tool' || mode === 'mcp' ? 'warn' : 'cobalt'),
+    outcomes: {
+      tool: { tone: 'warn', label: 'OUTCOME', title: 'Live Web Grounding', sub: 'Tavily via Composio MCP · cited' },
+      local: { tone: 'cobalt', label: 'OUTCOME', title: 'Local Vector Answer', sub: 'Cached content-hash hit · local inference' },
+    },
+    sampleTrace: `{
+  "retrieval": { "embedding": "BAAI/bge-large-en-v1.5", "strategy": "MMR" },
+  "cache_hit": true,
+  "mcp_toolkits": ["TAVILY"],
+  "citation_repair_triggered": false
+}`,
+    defense: {
+      title: 'Why one agent replaced a multi-agent graph',
+      paras: [
+        <>
+          <strong>Why I cut the multi-agent version:</strong> an early build split the work across a
+          planner, a retriever, and a synthesizer. The coordination cost grew faster than the answer
+          quality did, so I collapsed it into a single agent with dynamic tool routing. I kept the CLI
+          entry point with <code>retrieve_multi</code> and <code>calculate</code> tools because those
+          genuinely earn their place.
+        </>,
+        <>
+          <strong>Provider routing is a cost decision:</strong> Gemini always takes the tool-calling
+          agent path. Local models only do when <code>COMPOSIO_TOOLKITS</code> is configured —
+          otherwise they take a direct-grounded streaming path, which is faster and cheaper.
+        </>,
+        <>
+          <strong>Grounding check with a repair pass:</strong> any answer that ships without
+          citations gets re-run before it is shown. One retrieval pass feeds both the generation
+          context and the sources panel, so the user can verify the same evidence the model used.
+        </>,
+      ],
+    },
+  },
+  {
+    id: 'resumecrew',
+    index: '04',
+    tab: 'Resume Crew',
+    name: 'Evidence matcher telemetry',
+    sub: '// DETERMINISTIC_SCORE + LLM_ANALYSIS',
+    ariaLabel: 'Interactive Resume Crew Matcher Diagram',
+    nodes: [
+      node('STEP 01 · PARSER', 'Multi-Format Ingest', 'PDF / DOCX / TXT / MD', '8-module pytest coverage'),
+      node('STEP 02 · SCORING', 'Deterministic → Keyword Pass', 'JD requirements as checklist', 'Grounds the LLM analysis'),
+      node('STEP 03 · REPORT', '9-Artifact Evidence Bundle', 'PDF · DOCX · MD · run_meta', 'Interview prep, no invention'),
+    ],
+    sims: [
+      ['match', 'Simulate high-alignment match'],
+      ['gap', 'Simulate skill-gap rejection'],
+    ],
+    step2Tone: () => null,
+    outcomes: {
+      match: { tone: 'cobalt', label: 'OUTCOME', title: 'Grounded Match', sub: '0 invented skills · 9 artifacts' },
+      gap: { tone: 'danger', label: 'OUTCOME', title: 'Skill-Gap Flag', sub: 'Missing JD terms listed explicitly' },
+    },
+    sampleTrace: `{
+  "score_kind": "whole_term_overlap_signal",
+  "telemetry": "disabled",
+  "public_share": "GRADIO_SHARE=false (auth required if enabled)",
+  "artifacts_written": 9
+}`,
+    defense: {
+      title: 'Why scoring stays deterministic',
+      paras: [
+        <>
+          <strong>Preventing fabricated skills:</strong> prompting a model to "improve your bullets"
+          often causes it to invent tools you never used. Resume Crew extracts JD requirements as
+          an explicit checklist and scores against verified spans of the actual CV, then lets the
+          LLM explain gaps without fabricating experience.
+        </>,
+        <>
+          <strong>Deterministic first, LLM second:</strong> keyword scoring is code, so it is
+          reproducible and testable. The LLM handles interpretation — how to close a gap or frame
+          an interview answer — grounded in that score.
+        </>,
+        <>
+          <strong>Privacy by default:</strong> resumes are PII, so CrewAI tracing and telemetry ship{' '}
+          <b>disabled</b>, embeddings and inference run locally via MLX-LM or Ollama, and optional
+          public sharing uses Gradio’s built-in tunnel (<code>GRADIO_SHARE=true</code>, ngrok
+          removed) requiring both <code>GRADIO_AUTH_USER</code> and <code>GRADIO_AUTH_PASS</code>.
         </>,
       ],
     },

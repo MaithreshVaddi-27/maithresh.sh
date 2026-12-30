@@ -33,7 +33,7 @@
 - **Improved:** Now features **CiteLatch** (`27`-query fixture, `22/27`, `Recall@8 0.96`, ASQA/WikiContradict `-27–28 pp`, `1,100+` backend / `130+` frontend tests) and **Open Skillbook** (`68` skills, `62` stdlib helpers, `85` golden rubrics, `177` trigger queries).
 - **Remaining discrepancies (owner-manual — no `.tex` source in repo):**
   - Summary still says *"Seeking AI/ML, GenAI and data internships"* (portfolio covers **full-time + internships** and **Backend Engineer**).
-  - Exposes personal phone number **`+91 70752 98432`** on a publicly indexed URL.
+  - Exposes a personal phone number (`[REDACTED]`) on a publicly indexed URL.
   - Text extraction artifact: `localfirst` (check PDF hyphenation/soft-hyphen encoding).
   - `CiteLatch` text says `1,100+ backend and 130+ frontend` (accurate lower bound, though `1,206`/`134` is exact latest).
 

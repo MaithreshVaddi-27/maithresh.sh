@@ -7,11 +7,11 @@
       "displayName": "Maithresh Vaddi — AI · Generative AI · Agentic AI · Backend Engineer Portfolio",
       "type": "text/markdown; profile=\"urn:air:agent-skills\"",
       "url": "https://maithresh.pages.dev/llms.txt",
-      "description": "Engineering portfolio covering CiteLatch, CareerOS-Pro, Agentic DocuChat, Resume Crew, MCP CLI agents, and n8n/Make.com automation suites.",
+      "description": "Engineering portfolio covering CiteLatch, CareerOS-Pro, Agentic DocuChat, Resume Crew, Open Skillbook (v1.9.0), MCP CLI agents, and n8n/Make.com automation suites.",
       "representativeQueries": [
         "Who is Maithresh Vaddi and what AI systems has he built?",
         "How does CiteLatch verify LLM claims and prevent hallucinations?",
-        "What backend and MCP projects are in Maithresh Vaddi's portfolio?"
+        "What backend, MCP, and Agent Skills projects are in Maithresh Vaddi's portfolio?"
       ]
     }
   ]

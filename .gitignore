@@ -25,8 +25,10 @@ output/
 /Projects/
 /my-Projects/
 My-Work/
-# Private portfolio reference — lives on disk only, never in git.
+# Private portfolio reference & local portrait drafts — kept on disk only, never tracked.
 docs/Project_Portfolio.md
+docs/portrait-concepts/
+docs/proffesional-passport-size-pic.png
 # Local agent/tool session state. This was only in .git/info/exclude, which is
 # local to one clone — a fresh clone or a collaborator would see it as untracked
 # noise. Anything that should be ignored for everyone belongs here.

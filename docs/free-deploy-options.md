@@ -103,14 +103,19 @@ Do **not** just hand-add a CNAME at your registrar without going through
 The repo-root `_headers` is copied into `dist/` by the Vite build and picked up
 by Pages automatically:
 
-```
-/assets/*  →  Cache-Control: public, max-age=31536000, immutable
+```text
+/assets/*             →  Cache-Control: public, max-age=31536000, immutable
+/assets/og-image.jpg  →  Cache-Control: public, max-age=3600, stale-while-revalidate=86400
+/assets/brand/*       →  Cache-Control: public, max-age=86400, stale-while-revalidate=604800
+/theme-init.js        →  Cache-Control: public, max-age=3600, stale-while-revalidate=86400
 ```
 
-Everything Vite emits lands in `/assets/` under a content hash, so a source
-edit produces a new filename and the edge cache invalidates on its own — no
-manual `?v=` query strings. `index.html` gets Cloudflare's default short cache
-so content edits show up immediately.
+Everything Vite emits into `/assets/` uses a content hash, so a source edit
+produces a new filename and the edge cache invalidates on its own — no manual
+`?v=` query strings. Unhashed fixed-URL files (`og-image.jpg`, `/assets/brand/*`,
+`/theme-init.js`) explicitly override `immutable` with `! Cache-Control` so
+updates propagate without trapping stale copies for a year. `index.html` gets
+Cloudflare's default short cache so content edits show up immediately.
 
 ### Verify after deploy
 
@@ -131,7 +136,7 @@ so content edits show up immediately.
   domain re-activates — prefer a temporary Redirect Rule instead.
 - Free plan: 500 builds/month, 1 concurrent build, 20-min build timeout —
   comfortably enough for a Vite build that finishes in well under a second.
-- `_headers` caps at 100 rules (this repo uses 2 route rule blocks: global security/CSP/COOP/CORP and `/assets/*` immutable caching); `_redirects` caps at 2,100 redirects.
+- `_headers` caps at 100 rules (this repo uses 5 route rule blocks: global security/CSP/COOP/CORP, `/assets/*` immutable caching, and unhashed revalidation overrides for `/assets/og-image.jpg`, `/assets/brand/*`, and `/theme-init.js`); `_redirects` caps at 2,100 redirects.
 - Related docs: [Deploy anything](https://developers.cloudflare.com/pages/framework-guides/deploy-anything/),
   [Git integration](https://developers.cloudflare.com/pages/get-started/git-integration/),
   [Direct Upload](https://developers.cloudflare.com/pages/get-started/direct-upload/),

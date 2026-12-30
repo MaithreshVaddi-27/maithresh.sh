@@ -1803,6 +1803,12 @@ button:active:not(.contrib-legend-swatch):not(.contrib-bar-col) {
     min-height: 44px;
   }
 
+  .contrib-toolbar [role='radio'] {
+    min-height: 44px;
+    display: inline-flex;
+    align-items: center;
+  }
+
   .contrib-legend-swatch {
     width: 36px;
     height: 36px;

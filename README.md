@@ -6,14 +6,14 @@ Built with **React 19**, **Vite 8**, and the **Astryx Design System** (`@astryxd
 
 ## Highlights
 
-- **Adaptive Theme & Quick Jump (`useThemeMode.js`, `PortfolioCommandPalette.jsx`):** Defaults to OS `prefers-color-scheme` with a zero-FOUC CSP-safe external `public/theme-init.js`, top-navbar `Sun`/`Moon` toggle, adaptive `favicon.svg`, Astryx `MobileNav` drawer, and **`⌘K` / `Ctrl+K` `CommandPalette`** across sections, repos, and actions.
+- **Adaptive Theme & Quick Jump (`useThemeMode.js`, `PortfolioCommandPalette.jsx`, `platform.js`):** Defaults to OS `prefers-color-scheme` with a zero-FOUC CSP-safe external `public/theme-init.js`, top-navbar `Sun`/`Moon` toggle, adaptive `favicon.svg`, Astryx `MobileNav` drawer, and OS-aware **`⌘K` (macOS) / `Ctrl+K` (Windows/Linux) `CommandPalette`** with icons across sections, repos, and actions.
 - **Hero & Specimen (`HeroSection.jsx`):** Asymmetric editorial hero (`5` core systems, `13` workflows, `8.0` CGPA) with `Resume PDF` access, `SPEC // MV-2027` hardware-spec card, reduced-motion-safe CSS ASCII portrait, and the animated Verified Monolith mark.
 - **Pointer Reveal Glow (`pointerEffects.js`):** Subtle `rAF`-throttled Cobalt reveal glow across system/ledger cards while preserving the native OS cursor everywhere.
-- **Featured AI & Agentic Systems (`FeaturedSystems.jsx`, `SystemDetailDrawer.jsx`):** Scannable ledger of 5 systems (`CiteLatch` — lead author, 1,206 backend tests / 84.51% coverage + 134 Vitest, frozen 27-query `v1.39` baseline with `max_recovery_attempts: 1`, `CareerOS-Pro`, `Agentic DocuChat`, `Resume Crew`, `Open Skillbook` v1.9.0 — 68 skills, 62 stdlib Python helpers, 177 unit tests) backed by an Astryx **`Drawer`** deep-dive inspector and a 4-item Extended Systems Archive with `@formkit/auto-animate` filtering.
-- **Interactive Architecture Workbench (`ArchitectureWorkbench.jsx`):** 4-tab execution simulator (`CiteLatch`, `DocuChat`, `Resume Crew`, `CareerOS-Pro`) with WAI-ARIA `tablist` semantics, progressive `document.startViewTransition`, circular stage-conduit indicators, toggleable Astryx **`CodeBlock`** sample payload JSON, and stage-by-stage nominal/recovery trace.
+- **Featured AI & Agentic Systems (`FeaturedSystems.jsx`, `SystemDetailDrawer.jsx`):** Scannable ledger of 5 systems ordered by engineering depth and recency (`CiteLatch` — lead author, 1,206 backend tests / 84.51% coverage + 134 Vitest, frozen 27-query `v1.39` baseline with `max_recovery_attempts: 1`; `CareerOS-Pro`; `Open Skillbook` v1.9.0 — 68 skills, 62 stdlib Python helpers, 177 unit tests; `Agentic DocuChat`; `Resume Crew`) backed by an Astryx **`Drawer`** deep-dive inspector and a 4-item Extended Systems Archive with `@formkit/auto-animate` filtering.
+- **Interactive Architecture Workbench (`ArchitectureWorkbench.jsx`):** 4-tab execution simulator (`CiteLatch`, `CareerOS-Pro`, `DocuChat`, `Resume Crew`) with WAI-ARIA `tablist` semantics, progressive `document.startViewTransition`, circular stage-conduit indicators, toggleable Astryx **`CodeBlock`** sample payload JSON, and stage-by-stage nominal/recovery trace.
 - **Workflow Automations & Scoped Team ML (`AutomationsAndTeam.jsx`):** Direct-linked automations across n8n (`10` workflows), Make.com (`2` workflows), PodEase Pro (`live`), and Automation Anywhere (`rpa`) alongside team systems (`CrimeSleuth`, plus understated frontend contribution `SignatureSense`).
 - **Engineering Stack (`StackMatrix.jsx`):** Four-domain tooling breakdown with Lucide domain icons and balanced Cobalt highlights.
-- **Education, Certifications & Training, Workshops, Telemetry & Footer (`EducationLedger.jsx`, `BackgroundAndContact.jsx`, `SiteFooter.jsx`):** Track-grouped KMIT B.Tech CSE coursework (`CGPA 8.0/10`), `NxtWave` + `Outskill` training, 3 Workshops, keyboard-accessible GitHub telemetry (`12M Matrix`, `90D Zoom`, `Monthly`), CC0 monochrome social brand marks (`GitHub`, `LinkedIn`, `LeetCode`, `HackerRank`), and a dual-mode WCAG-compliant Astryx footer.
+- **Education, Certifications & Training, Workshops, Telemetry & Footer (`EducationLedger.jsx`, `BackgroundAndContact.jsx`, `SiteFooter.jsx`):** Track-grouped KMIT B.Tech CSE coursework (`CGPA 8.0/10`), `NxtWave` + `Outskill (Cohort C144)` training, 3 Workshops verified against `My-Work/`, keyboard-accessible GitHub telemetry (`12M Matrix`, `90D Zoom`, `Monthly`), CC0 monochrome social brand marks (`GitHub`, `LinkedIn`, `LeetCode`, `HackerRank`), and a dual-mode WCAG-compliant Astryx footer.
 - **Discovery & Security:** Machine-readable `/llms.txt` and `/.well-known/ard.json` (ARD manifest), JSON-LD `Person` schema, `robots.txt` + `sitemap.xml`, and Cloudflare `_headers` (`script-src 'self'`, `object-src 'none'`, COOP/CORP, immutable `/assets/*` caching).
 
 ## Branches
@@ -87,7 +87,7 @@ npm run refresh:contributions # Refresh bundled GitHub contribution snapshot
 │   │   └── monograph.css             # External component, telemetry, high-contrast & print rules
 │   ├── theme/
 │   │   └── monographTheme.js         # Astryx defineTheme overrides (dual-mode Cobalt, Lucide icon map)
-│   └── utils/                        # sectionLoaders, viewTransition, contribStats, pointerEffects, useThemeMode
+│   └── utils/                        # sectionLoaders, scrollToSection, platform, viewTransition, contribStats, pointerEffects, useThemeMode
 ├── public/
 │   ├── fonts/                        # Self-hosted Inter & JetBrains Mono WOFF2
 │   └── theme-init.js                 # CSP-safe external theme initializer (zero FOUC)

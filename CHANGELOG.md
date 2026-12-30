@@ -6,7 +6,38 @@ All notable changes to `maithresh.sh` are documented here. Format follows
 
 ## [Unreleased]
 
+## [4.1.1] — 2026-12-30
+
+### Fixed
+
+- **Vite 8 / Rolldown chunk isolation (`vite.config.js`):** Replaced deprecated `rollupOptions.output.manualChunks` with `rolldownOptions.output.codeSplitting.groups` using explicit priorities (`react-vendor` 30, `stylex-runtime` 20, `icons` 10). Stops React runtime (`react/cjs/react.production.js`) from leaking into `icons-*.js` (shrinking `icons` from 21 KB to 13 KB with 0 non-Lucide modules and eliminating the inverted `react-vendor → icons` import).
+- **Contribution Monthly view copy (`BackgroundAndContact.jsx`):** Shows `"Hover or tap bars to inspect"` and the 12 displayed months (`YYYY-MM → YYYY-MM`) in `Monthly` mode instead of `"Hover cells or swatches"` and the 366-day matrix span.
+- **Drawer top-right close button (`SystemDetailDrawer.jsx`):** Added an accessible `IconButton` close trigger to the drawer header row for mobile and short-viewport users.
+- **DRY navigation helper (`src/utils/scrollToSection.js`):** Extracted duplicated scroll-and-focus polling logic shared by `Navbar.jsx` and `PortfolioCommandPalette.jsx`.
+- **Dead token & discovery sync:** Removed unused `--media-dark-surface` from `src/styles/tokens.css`, added `Open Skillbook` (plus `Agent Skills` and `MLX`) to `index.html` JSON-LD and `.well-known/ard.json`, and synced `design-system/README.md`, `design-system/tokens.json` (adding Light palette), `docs/free-deploy-options.md`, and `docs/README.md`.
+- **Verification gate (`tests/verify.js`):** Added regression assertions preventing React runtime leakage into `icons-*.js`, verifying `Newsreader Variable` preload links, webmanifest icon targets, `dist/resume/Resume.pdf` world-readable permissions (`0644`), and newly added modules.
+- **OS-aware command palette & Drawer polish:** Added `src/utils/platform.js` so Navbar and `PortfolioCommandPalette` display `⌘K` on Apple devices and `Ctrl+K` on Windows/Linux (matching Astryx `useHotkeys('mod+k')`); added distinct Lucide/GitHub icons per command row and synchronous external `window.open` invocation (avoiding popup blockers); kept `SystemDetailDrawer` content mounted during exit animation.
+- **`My-Work` project ordering & workshop enrichment:** Promoted `Open Skillbook` (`v1.9.0`) to `SYS-03` (`CiteLatch → CareerOS-Pro → Open Skillbook → Agentic DocuChat → Resume Crew`), aligned `ArchitectureWorkbench` tab order (`CiteLatch → CareerOS-Pro → DocuChat → Resume Crew`), synced `index.html`/`llms.txt`/`README.md`, and enriched `NxtWave`, `Outskill Cohort C144`, `AI 2.0 Mega Workshop` (`PocketVerse`/`Budget-Quest`), `StudyComrade` (23-cell Colab EDA), and `Figma UX` (`OLA`) entries directly from `My-Work/`.
+- **Touch targets, Monthly reset, privacy & version alignment:** Added `@media (pointer: coarse)` 44 px floor on `SegmentedControl` radio items, reset heatmap `lockedLevel` in `Monthly` mode with rolling-window sublabel clarity, fixed `og:image:alt`, synced `package.json` / `design-system/*` to `4.1.1`, fixed `docs/free-deploy-options.md` `_headers` block count (`2` → `5`), cleaned `refresh-contrib.yml` stale comment, fixed `resume/Resume.pdf` permissions (`0600` → `0644`), redacted literal phone digits in working-tree audit reports, and untracked `docs/portrait-concepts/` + ignored `docs/proffesional-passport-size-pic.png` (kept locally on disk).
+
+## [4.1.0] — 2026-12-30
+
+### Changed
+
+- **Theme bridge, contrast & hygiene (`8723346`):** Derived custom CSS roles from `[data-astryx-theme]` via `color-mix()`, verified WCAG AA badge contrast across both modes, tuned the responsive nav breakpoint (`860px`), externalized `assets/illustrations/paper-grain.svg` (zero `data:` URIs), cleaned obsolete evidence screenshots, and added initial dual-mode SVG portrait concepts in `docs/portrait-concepts/`.
+
+## [4.0.0] — 2026-12-30
+
 ### Added
+
+- **Adaptive Light / Dark Mode & Astryx Upgrades (`7569d00`):** Dual-mode `[light, dark]` theme pairs (`Archival Paper` `#f8f6f1` / `Obsidian` `#0b0d11`), CSP-safe external `public/theme-init.js`, `useThemeMode` OS-tracking hook, adaptive `assets/brand/favicon.svg`, `⌘K` `PortfolioCommandPalette`, `SystemDetailDrawer` (`Drawer`), `MobileNav`, `CodeBlock` trace JSON viewer, CC0 monochrome `BrandIcons.jsx`, and blueprint hairline + paper-grain hero backdrop.
+
+### Changed
+
+- **Repository Fact-Sync (`My-Work/`):** Updated `CiteLatch` (`main`, `lead author`, `max_recovery_attempts: 1`, `1,206` backend / `134` Vitest, `v1.39` `22/27` Ollama & MLX, regenerated `assets/og-image.jpg`), `Open Skillbook` `v1.9.0` (`68` skills, `62` stdlib helpers, `177` unit tests), `Resume Crew` (`GRADIO_SHARE=true` authenticated tunnel, ngrok removed), `CareerOS-Pro` (`human_review` HTTP API caveat), and `SignatureSense` (scoped frontend contribution).
+- **Build, Fonts & UX:** Intercepted unused `@astryxdesign/theme-neutral/fonts.css` (`Figtree`), replaced wholesale asset copy with selective `STATIC_FILES`/`STATIC_DIRS`, added unhashed `Cache-Control` overrides in `_headers`, rebased subpath `/fonts/` URLs, converted `terminal-portrait.svg` from SMIL to reduced-motion-safe CSS keyframes (`820×735`), preserved the native OS cursor, fixed invalid `<Text color="muted">` in `SiteFooter.jsx`, and rendered perfectly circular HTML pipeline conduit dots.
+
+### Earlier Unreleased (v3.x)
 
 - **Contribution Telemetry (`BackgroundAndContact.jsx` & `contribStats.js`):** Redesigned the GitHub contribution cadence section with an Astryx `SegmentedControl` view switcher (`12M Matrix`, `90D Zoom`, `Monthly` bar chart), live computed KPI tiles (total, active days, longest streak, peak day), month/weekday axes, interactive day/month inspector bar, legend intensity spotlighting, and scroll-triggered SVG column cascades with reduced-motion bypass.
 - **Deploy Gates:** Added `.node-version` (`22.13.0`), `engines.node` check in `package.json` + `tests/verify.js`, and `npm run deploy:check`.
@@ -50,6 +81,9 @@ All notable changes to `maithresh.sh` are documented here. Format follows
 
 - Webmanifest icon paths no longer 404 on the GitHub Pages subpath.
 
-[Unreleased]: https://github.com/MaithreshVaddi-27/maithresh.sh/compare/v3.0.0...HEAD
+[Unreleased]: https://github.com/MaithreshVaddi-27/maithresh.sh/compare/v4.1.1...HEAD
+[4.1.1]: https://github.com/MaithreshVaddi-27/maithresh.sh/compare/v4.1.0...v4.1.1
+[4.1.0]: https://github.com/MaithreshVaddi-27/maithresh.sh/compare/v4.0.0...v4.1.0
+[4.0.0]: https://github.com/MaithreshVaddi-27/maithresh.sh/compare/v3.0.0...v4.0.0
 [3.0.0]: https://github.com/MaithreshVaddi-27/maithresh.sh/compare/v2.0.0...v3.0.0
 [2.0.0]: https://github.com/MaithreshVaddi-27/maithresh.sh/releases/tag/v2.0.0
