@@ -3,19 +3,21 @@ import { Heading } from '@astryxdesign/core/Heading'
 import { TabList, Tab } from '@astryxdesign/core/TabList'
 import { Button } from '@astryxdesign/core/Button'
 import { Badge } from '@astryxdesign/core/Badge'
+import { CodeBlock } from '@astryxdesign/core/CodeBlock'
 import { HStack } from '@astryxdesign/core/HStack'
 import { Divider } from '@astryxdesign/core/Divider'
 import { Icon } from '@astryxdesign/core/Icon'
 import { StatusDot } from '@astryxdesign/core/StatusDot'
-import { Play, RotateCcw } from 'lucide-react'
+import { Braces, Play, RotateCcw } from 'lucide-react'
 import { PANES } from '../../data/workbench'
 import { runViewTransition } from '../../utils/viewTransition'
 
-const STOP_XS = [125, 375, 625, 875]
+const STOP_INDEXES = [0, 1, 2, 3]
 
 export default function ArchitectureWorkbench() {
   const [activeId, setActiveId] = useState(PANES[0].id)
   const [simMode, setSimMode] = useState(null)
+  const [showTrace, setShowTrace] = useState(false)
 
   const pane = PANES.find((p) => p.id === activeId) || PANES[0]
   const activeOutcome = simMode ? pane.outcomes[simMode] : null
@@ -47,11 +49,18 @@ export default function ArchitectureWorkbench() {
         </div>
         <p className="section-subtitle">
           Pick a system to trace its pipeline stages, compare nominal vs. recovery paths, and
-          inspect the architectural trade-offs.
+          inspect the architectural trade-offs and sample response payloads.
         </p>
 
         <div className="workbench-frame">
-          <TabList value={activeId} onChange={handleTabChange} role="tablist" aria-label="Architecture pipeline traces" hasDivider overflow="auto">
+          <TabList
+            value={activeId}
+            onChange={handleTabChange}
+            role="tablist"
+            aria-label="Architecture pipeline traces"
+            hasDivider
+            overflow="auto"
+          >
             {PANES.map((p) => (
               <Tab
                 key={p.id}
@@ -91,6 +100,16 @@ export default function ArchitectureWorkbench() {
                     onClick={() => setSimMode((prev) => (prev === modeKey ? null : modeKey))}
                   />
                 ))}
+                {pane.sampleTrace && (
+                  <Button
+                    label={showTrace ? 'Hide Trace JSON' : 'Sample Trace JSON'}
+                    variant="ghost"
+                    size="sm"
+                    icon={<Icon icon={Braces} size="sm" />}
+                    aria-pressed={showTrace}
+                    onClick={() => setShowTrace((prev) => !prev)}
+                  />
+                )}
                 {simMode && (
                   <Button
                     label="Reset"
@@ -117,7 +136,9 @@ export default function ArchitectureWorkbench() {
                   }`}
                   d="M 12 9 L 988 9"
                 />
-                {STOP_XS.map((cx, idx) => {
+              </svg>
+              <div className="signal-stops">
+                {STOP_INDEXES.map((idx) => {
                   const toneClass = !simMode
                     ? ''
                     : idx === 3 && isDanger
@@ -126,17 +147,14 @@ export default function ArchitectureWorkbench() {
                         ? ' is-warn'
                         : ' is-active'
                   return (
-                    <circle
-                      key={cx}
-                      cx={cx}
-                      cy="9"
-                      r="4"
+                    <span
+                      key={idx}
                       style={{ '--stage-delay': simMode ? `${idx * 110}ms` : '0ms' }}
                       className={`signal-stop${toneClass}`}
                     />
                   )
                 })}
-              </svg>
+              </div>
             </div>
 
             <div className="pipeline-rail" role="region" aria-label={pane.ariaLabel}>
@@ -171,7 +189,7 @@ export default function ArchitectureWorkbench() {
                 }`}
               >
                 <div className="stage-code">
-                  {activeOutcome ? activeOutcome.label : 'STAGE 04 // VERDICT'}
+                  {activeOutcome ? activeOutcome.label : 'OUTCOME // VERDICT'}
                 </div>
                 <div
                   className={`stage-title${
@@ -214,6 +232,19 @@ export default function ArchitectureWorkbench() {
                 </div>
               </div>
             </div>
+
+            {showTrace && pane.sampleTrace && (
+              <div className="workbench-trace-panel">
+                <CodeBlock
+                  code={pane.sampleTrace}
+                  language="json"
+                  title={`${pane.id}.response.json (illustrative contract)`}
+                  size="sm"
+                  width="100%"
+                  hasCopyButton
+                />
+              </div>
+            )}
 
             <Divider variant="subtle" />
 

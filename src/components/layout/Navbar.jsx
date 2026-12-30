@@ -1,12 +1,15 @@
 import { useEffect, useRef, useState } from 'react'
-import { useAutoAnimateReducedMotion } from '../../utils/useAutoAnimateReducedMotion'
 import { Button } from '@astryxdesign/core/Button'
 import { HStack } from '@astryxdesign/core/HStack'
 import { Icon } from '@astryxdesign/core/Icon'
+import { IconButton } from '@astryxdesign/core/IconButton'
+import { MobileNav } from '@astryxdesign/core/MobileNav'
 import { StatusDot } from '@astryxdesign/core/StatusDot'
 import { VStack } from '@astryxdesign/core/VStack'
+import { Moon, Sun } from 'lucide-react'
 import { GITHUB } from '../../data/content'
 import { prefetchSection } from '../../utils/sectionLoaders'
+import { GitHubMark } from '../icons/BrandIcons'
 
 const LINKS = [
   ['#systems', 'Systems', 'systems'],
@@ -17,22 +20,32 @@ const LINKS = [
   ['#contact', 'Contact', 'background'],
 ]
 
-function scrollAndFocusSection(href) {
-  const target = document.querySelector(href)
-  if (!target) return false
+function scrollAndFocusSection(href, loaderKey) {
+  if (loaderKey) prefetchSection(loaderKey)
   const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches
-  target.scrollIntoView({ behavior: reduceMotion ? 'auto' : 'smooth' })
-  if (!target.hasAttribute('tabindex')) target.setAttribute('tabindex', '-1')
-  target.focus({ preventScroll: true })
-  return true
+  const go = () => {
+    const target = document.querySelector(href)
+    if (!target) return false
+    target.scrollIntoView({ behavior: reduceMotion ? 'auto' : 'smooth' })
+    if (!target.hasAttribute('tabindex')) target.setAttribute('tabindex', '-1')
+    target.focus({ preventScroll: true })
+    return true
+  }
+  if (go()) return
+  let attempts = 0
+  const retry = () => {
+    attempts += 1
+    if (go() || attempts > 25) return
+    window.setTimeout(retry, 80)
+  }
+  window.setTimeout(retry, 80)
 }
 
-export default function Navbar() {
+export default function Navbar({ themeMode = 'dark', onToggleTheme, onOpenPalette }) {
   const [menuOpen, setMenuOpen] = useState(false)
   const [isScrolled, setIsScrolled] = useState(false)
   const [activeHash, setActiveHash] = useState('#top')
   const headerRef = useRef(null)
-  const [drawerSlotRef] = useAutoAnimateReducedMotion({ duration: 200 })
 
   useEffect(() => {
     let rafId = 0
@@ -96,30 +109,12 @@ export default function Navbar() {
     }
   }, [])
 
-  useEffect(() => {
-    if (!menuOpen) return undefined
-    const onKeyDown = (e) => {
-      if (e.key === 'Escape') {
-        setMenuOpen(false)
-        headerRef.current?.querySelector('.mobile-toggle button')?.focus()
-      }
-    }
-    const onPointerDown = (e) => {
-      if (headerRef.current && !headerRef.current.contains(e.target)) {
-        setMenuOpen(false)
-      }
-    }
-    window.addEventListener('keydown', onKeyDown)
-    document.addEventListener('pointerdown', onPointerDown)
-    return () => {
-      window.removeEventListener('keydown', onKeyDown)
-      document.removeEventListener('pointerdown', onPointerDown)
-    }
-  }, [menuOpen])
+  const isLight = themeMode === 'light'
+  const themeToggleLabel = isLight ? 'Switch to dark theme' : 'Switch to light theme'
 
   return (
     <header ref={headerRef} className={`site-header${isScrolled ? ' is-scrolled' : ''}`}>
-      <div className="monograph-container" ref={drawerSlotRef}>
+      <div className="monograph-container">
         <nav className="nav-row" aria-label="Primary navigation">
           <a href="#top" className="brand-mark">
             <svg
@@ -131,14 +126,9 @@ export default function Navbar() {
             >
               <path
                 className="brand-m"
-                fill="#f4f2ed"
                 d="M28 40 H68 L128 109.3 L168 40 V102 L128 171.3 L68 102 V216 H28 Z"
               />
-              <path
-                className="brand-bar"
-                fill="#60a5fa"
-                d="M188 40 H228 V216 H188 Z"
-              />
+              <path className="brand-bar" d="M188 40 H228 V216 H188 Z" />
             </svg>
             <span>
               <span className="brand-tld">~/</span>maithresh
@@ -154,22 +144,9 @@ export default function Navbar() {
                   aria-current={activeHash === href ? 'location' : undefined}
                   onMouseEnter={() => prefetchSection(loaderKey)}
                   onFocus={() => prefetchSection(loaderKey)}
-                  onClick={() => {
-                    prefetchSection(loaderKey)
-                    if (!document.querySelector(href)) {
-                      window.setTimeout(
-                        () =>
-                          document
-                            .querySelector(href)
-                            ?.scrollIntoView({
-                              behavior: window.matchMedia('(prefers-reduced-motion: reduce)')
-                                .matches
-                                ? 'auto'
-                                : 'smooth',
-                            }),
-                        400
-                      )
-                    }
+                  onClick={(e) => {
+                    e.preventDefault()
+                    scrollAndFocusSection(href, loaderKey)
                   }}
                 >
                   {label}
@@ -185,12 +162,32 @@ export default function Navbar() {
                 <span className="nav-status-label">Open to Full-time &amp; Internships</span>
               </HStack>
             </span>
+            <span className="cmd-trigger-desktop">
+              <Button
+                label="⌘K"
+                aria-label="Open quick jump command palette"
+                variant="ghost"
+                size="sm"
+                icon={<Icon icon="search" size="sm" />}
+                onClick={onOpenPalette}
+              />
+            </span>
+            <span className="theme-toggle">
+              <IconButton
+                label={themeToggleLabel}
+                variant="ghost"
+                size="sm"
+                icon={<Icon icon={isLight ? Moon : Sun} size="sm" />}
+                onClick={onToggleTheme}
+              />
+            </span>
             <span className="nav-github-desktop">
               <Button
                 label="GitHub"
                 aria-label="GitHub profile (opens in new tab)"
                 variant="secondary"
                 size="sm"
+                icon={<GitHubMark size={14} />}
                 endContent={<Icon icon="externalLink" size="sm" />}
                 href={GITHUB}
                 target="_blank"
@@ -199,54 +196,80 @@ export default function Navbar() {
             </span>
             <span className="mobile-toggle">
               <Button
-                label={menuOpen ? 'Close' : 'Menu'}
+                label="Menu"
                 variant="ghost"
                 size="sm"
-                icon={<Icon icon={menuOpen ? 'close' : 'menu'} size="sm" />}
-                onClick={() => setMenuOpen((prev) => !prev)}
+                icon={<Icon icon="menu" size="sm" />}
+                onClick={() => setMenuOpen(true)}
                 aria-expanded={menuOpen}
-                aria-controls={menuOpen ? 'mobile-nav-drawer' : undefined}
               />
             </span>
           </div>
         </nav>
-
-        {menuOpen && (
-          <div className="mobile-drawer" id="mobile-nav-drawer">
-            <VStack gap={2} paddingBlock={3}>
-              {LINKS.map(([href, label, loaderKey]) => (
-                <a
-                  key={href}
-                  href={href}
-                  className={`mobile-nav-link${activeHash === href ? ' is-current' : ''}`}
-                  aria-current={activeHash === href ? 'location' : undefined}
-                  onMouseEnter={() => prefetchSection(loaderKey)}
-                  onFocus={() => prefetchSection(loaderKey)}
-                  onClick={(e) => {
-                    e.preventDefault()
-                    setMenuOpen(false)
-                    prefetchSection(loaderKey)
-                    if (!scrollAndFocusSection(href)) {
-                      window.setTimeout(() => scrollAndFocusSection(href), 400)
-                    }
-                  }}
-                >
-                  {label}
-                </a>
-              ))}
-              <a
-                href={GITHUB}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="mobile-nav-link mobile-nav-github"
-                onClick={() => setMenuOpen(false)}
-              >
-                GitHub ↗
-              </a>
-            </VStack>
-          </div>
-        )}
       </div>
+
+      <MobileNav
+        isOpen={menuOpen}
+        onOpenChange={setMenuOpen}
+        side="end"
+        width={300}
+        label="Mobile navigation"
+        header={
+          <span className="brand-mark">
+            <span className="brand-tld">~/</span>maithresh
+          </span>
+        }
+      >
+        <VStack gap={2} padding={4}>
+          {LINKS.map(([href, label, loaderKey]) => (
+            <a
+              key={href}
+              href={href}
+              className={`mobile-nav-link mobile-nav-item${activeHash === href ? ' is-current' : ''}`}
+              aria-current={activeHash === href ? 'location' : undefined}
+              onClick={(e) => {
+                e.preventDefault()
+                setMenuOpen(false)
+                scrollAndFocusSection(href, loaderKey)
+              }}
+            >
+              <span>{label}</span>
+            </a>
+          ))}
+          <div className="mobile-nav-actions">
+            <Button
+              label={themeToggleLabel}
+              variant="secondary"
+              size="sm"
+              icon={<Icon icon={isLight ? Moon : Sun} size="sm" />}
+              onClick={onToggleTheme}
+            />
+            <Button
+              label="Quick Jump (⌘K)"
+              variant="ghost"
+              size="sm"
+              icon={<Icon icon="search" size="sm" />}
+              onClick={() => {
+                setMenuOpen(false)
+                onOpenPalette()
+              }}
+            />
+            <Button
+              label="GitHub"
+              aria-label="GitHub profile (opens in new tab)"
+              variant="secondary"
+              size="sm"
+              icon={<GitHubMark size={14} />}
+              endContent={<Icon icon="externalLink" size="sm" />}
+              href={GITHUB}
+              target="_blank"
+              rel="noopener noreferrer"
+              onClick={() => setMenuOpen(false)}
+            />
+          </div>
+        </VStack>
+      </MobileNav>
+
       <div className="header-progress" aria-hidden="true" />
     </header>
   )

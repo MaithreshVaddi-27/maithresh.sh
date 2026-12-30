@@ -72,10 +72,13 @@ export default function AutomationsAndTeam() {
         </Heading>
         <div className="editorial-ledger-grid editorial-ledger-grid--tight">
           {GROUP_PROJECTS.map((proj) => (
-            <article className="ledger-entry" key={proj.title}>
+            <article
+              className={`ledger-entry${proj.secondary ? ' ledger-entry--secondary' : ''}`}
+              key={proj.title}
+            >
               <div>
                 <HStack justify="between" align="center" className="ledger-head">
-                  <Badge variant="info" label={proj.tag} />
+                  <Badge variant={proj.secondary ? 'neutral' : 'info'} label={proj.tag} />
                   <Button
                     label="Repo"
                     aria-label={`${proj.title} repository on GitHub (opens in new tab)`}

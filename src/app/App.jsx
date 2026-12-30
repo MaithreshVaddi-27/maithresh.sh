@@ -1,8 +1,11 @@
-import { Suspense, useEffect } from 'react'
+import { Suspense, useEffect, useState } from 'react'
 import { Theme } from '@astryxdesign/core/theme'
+import { useHotkeys } from '@astryxdesign/core/hooks'
 import { monographTheme } from '../theme/monographTheme'
+import { useThemeMode } from '../utils/useThemeMode'
 import ErrorBoundary from '../components/common/ErrorBoundary'
 import SectionSkeleton from '../components/common/SectionSkeleton'
+import PortfolioCommandPalette from '../components/common/PortfolioCommandPalette'
 import Navbar from '../components/layout/Navbar'
 import HeroSection from '../features/hero/HeroSection'
 import {
@@ -17,7 +20,17 @@ import {
 import { initPointerEffects } from '../utils/pointerEffects'
 
 export default function App() {
+  const { mode, toggleMode } = useThemeMode()
+  const [paletteOpen, setPaletteOpen] = useState(false)
+
   useEffect(() => initPointerEffects(), [])
+
+  useHotkeys([
+    {
+      keys: 'mod+k',
+      onPress: () => setPaletteOpen((prev) => !prev),
+    },
+  ])
 
   useEffect(() => {
     if (typeof window === 'undefined') return undefined
@@ -49,17 +62,21 @@ export default function App() {
   }, [])
 
   return (
-    <Theme theme={monographTheme} mode="dark">
+    <Theme theme={monographTheme} mode={mode}>
       <a href="#main" className="skip-link">
         Skip to main content
       </a>
-      <Navbar />
+      <Navbar
+        themeMode={mode}
+        onToggleTheme={toggleMode}
+        onOpenPalette={() => setPaletteOpen(true)}
+      />
       <main id="main" tabIndex={-1}>
         <ErrorBoundary>
           <HeroSection />
         </ErrorBoundary>
         <ErrorBoundary>
-          <Suspense fallback={<SectionSkeleton cards={5} height={320} prefetchKey="systems" />}>
+          <Suspense fallback={<SectionSkeleton cards={5} height={220} prefetchKey="systems" />}>
             <FeaturedSystems />
           </Suspense>
         </ErrorBoundary>
@@ -84,6 +101,12 @@ export default function App() {
           </Suspense>
         </ErrorBoundary>
       </main>
+      <PortfolioCommandPalette
+        isOpen={paletteOpen}
+        onOpenChange={setPaletteOpen}
+        themeMode={mode}
+        onToggleTheme={toggleMode}
+      />
     </Theme>
   )
 }

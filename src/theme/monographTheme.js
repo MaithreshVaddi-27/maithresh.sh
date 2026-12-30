@@ -1,12 +1,26 @@
+import { createElement } from 'react'
 import { defineTheme } from '@astryxdesign/core/theme'
+import {
+  ArrowUp,
+  CheckCheck,
+  ChevronDown,
+  ChevronUp,
+  Copy,
+  ExternalLink,
+  Menu,
+  Search,
+  X,
+} from 'lucide-react'
 import { themes, defaultThemeSlug } from '../astryx-themes'
 
 const baseTheme = themes[defaultThemeSlug]
+const lucideIcon = (Comp) => ({ size }) =>
+  createElement(Comp, { strokeWidth: size === 'sm' || size === 'xsm' ? 2.15 : 1.85 })
 
 /**
- * Systems Monograph (Cobalt Blue + Newsreader Editorial Serif) theme.
- * Uses #2563eb primary Cobalt fill (>= 5.17:1 WCAG AA contrast with #ffffff)
- * and #60a5fa Cobalt highlight text on #0b0d11 obsidian.
+ * Systems Monograph (Dual-Mode Archival Paper Light / Obsidian Dark + Cobalt) theme.
+ * True [light, dark] token pairs drive Astryx's native light-dark() CSS engine,
+ * with >= 5.17:1 WCAG AA contrast on primary CTA fills (#ffffff on #1d4ed8 / #2563eb).
  */
 export const monographTheme = defineTheme({
   name: 'systems-monograph-cobalt',
@@ -15,25 +29,36 @@ export const monographTheme = defineTheme({
     tempo: 0.85,
     character: 'crisp',
   },
+  icons: {
+    externalLink: lucideIcon(ExternalLink),
+    menu: lucideIcon(Menu),
+    close: lucideIcon(X),
+    copy: lucideIcon(Copy),
+    checkDouble: lucideIcon(CheckCheck),
+    chevronDown: lucideIcon(ChevronDown),
+    chevronUp: lucideIcon(ChevronUp),
+    arrowUp: lucideIcon(ArrowUp),
+    search: lucideIcon(Search),
+  },
   tokens: {
-    '--color-background-body': ['#0b0d11', '#0b0d11'],
-    '--color-background-surface': ['#11141b', '#11141b'],
-    '--color-background-card': ['#141821', '#141821'],
-    '--color-background-muted': ['#181d28', '#181d28'],
-    '--color-text-primary': ['#f4f2ed', '#f4f2ed'],
-    '--color-text-secondary': ['#a1a8b5', '#a1a8b5'],
-    '--color-text-accent': ['#60a5fa', '#60a5fa'],
-    '--color-accent': ['#2563eb', '#2563eb'],
+    '--color-background-body': ['#f8f6f1', '#0b0d11'],
+    '--color-background-surface': ['#ffffff', '#11141b'],
+    '--color-background-card': ['#f1eee7', '#141821'],
+    '--color-background-muted': ['#e8e4da', '#181d28'],
+    '--color-text-primary': ['#111318', '#f4f2ed'],
+    '--color-text-secondary': ['#475569', '#a1a8b5'],
+    '--color-text-accent': ['#1d4ed8', '#60a5fa'],
+    '--color-accent': ['#1d4ed8', '#2563eb'],
     '--color-on-accent': ['#ffffff', '#ffffff'],
-    '--color-border': ['#202634', '#202634'],
+    '--color-border': ['#d8d2c7', '#202634'],
     '--color-border-emphasized': ['#64748b', '#64748b'],
-    '--color-success': ['#64af4c', '#64af4c'],
-    '--color-warning': ['#fbbf24', '#fbbf24'],
-    '--color-error': ['#ef4444', '#ef4444'],
-    '--color-info': ['#60a5fa', '#60a5fa'],
-    '--color-background-blue': ['#172554', '#172554'],
-    '--color-text-blue': ['#93c5fd', '#93c5fd'],
-    '--color-border-blue': ['#2563eb', '#2563eb'],
+    '--color-success': ['#166534', '#64af4c'],
+    '--color-warning': ['#b45309', '#fbbf24'],
+    '--color-error': ['#b91c1c', '#ef4444'],
+    '--color-info': ['#1d4ed8', '#60a5fa'],
+    '--color-background-blue': ['#dbeafe', '#172554'],
+    '--color-text-blue': ['#1e40af', '#93c5fd'],
+    '--color-border-blue': ['#1d4ed8', '#2563eb'],
     '--text-heading-1-size': 'clamp(2rem, 4.8vw, 4.1rem)',
     '--text-heading-1-weight': '400',
     '--text-heading-1-leading': '1.05',
@@ -60,14 +85,19 @@ export const monographTheme = defineTheme({
         fontSize: '11px',
         borderRadius: 'var(--radius-inner)',
         padding: '4px 10px',
-        backgroundColor: '#141821',
-        color: '#cbd5e1',
-        borderColor: '#202634',
+        backgroundColor: 'var(--surface-elevated)',
+        color: 'var(--ink-strong)',
+        borderColor: 'var(--hairline)',
       },
       'color:blue': {
-        backgroundColor: 'transparent',
-        color: '#93c5fd',
-        borderColor: 'rgba(96, 165, 250, 0.42)',
+        backgroundColor: 'var(--accent-soft-bg)',
+        color: 'var(--cobalt-300)',
+        borderColor: 'var(--accent-soft-border)',
+      },
+    },
+    button: {
+      'variant:primary': {
+        color: '#ffffff',
       },
     },
   },

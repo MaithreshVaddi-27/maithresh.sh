@@ -42,14 +42,16 @@ export const GROUP_PROJECTS = [
   {
     title: 'SignatureSense',
     href: 'https://github.com/MaithreshVaddi-27/SignatureSense',
-    tag: 'team of 4 · signature verification',
-    body: 'React + Vite, Node.js/Express, MongoDB, and a Flask ML inference service: upload a signature sample and get a verification verdict backed by a TensorFlow model.',
+    tag: 'team of 4 · frontend contribution',
+    secondary: true,
+    body: 'React + Vite, Node.js/Express, MongoDB, and a Flask ML inference service for signature verification.',
     scope: (
       <>
-        <b>My scope:</b> owned the inference integration — loaded the pre-trained Keras/TensorFlow model (<code>.h5</code>) via <code>load_model()</code> in <code>model_predict.py</code>, handled image preprocessing, wrote integration tests, and fixed React/Vite frontend issues.
+        <b>My scope:</b> frontend UI work in React + Vite (components, API wiring, and interface
+        fixes). ML model training and backend service ownership sat with teammates.
       </>
     ),
-    stack: ['React · Vite', 'Node.js · Express', 'MongoDB', 'Flask · TensorFlow/Keras'],
+    stack: ['React · Vite', 'Axios', 'REST Integration'],
   },
 ]
 

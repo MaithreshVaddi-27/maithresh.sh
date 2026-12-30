@@ -1,9 +1,9 @@
 # ~/maithresh Design System — Systems Monograph
 
-**Version:** `3.5.0`
+**Version:** `4.0.0`
 **Foundation:** React 19 + Astryx (`@astryxdesign/core@0.7.17`, `@astryxdesign/theme-neutral@0.7.17`) + Vite 8 + `@formkit/auto-animate` + `lucide-react`
-**Typography:** Newsreader Variable (optical editorial serif) · Inter · JetBrains Mono
-**Primary Palette:** Warm Obsidian (`#0b0d11`), Bone Ink (`#f4f2ed`), Cobalt Blue (`#2563eb` / `#60a5fa`)
+**Typography:** Newsreader Variable (optical editorial serif) · Inter · JetBrains Mono (`tabular-nums slashed-zero`, `text-wrap: balance/pretty`)
+**Dual-Mode Palette:** Adaptive OS Light / Dark with top-bar toggle — **Dark:** Warm Obsidian (`#0b0d11`), Bone Ink (`#f4f2ed`), Cobalt (`#2563eb` / `#60a5fa`); **Light:** Archival Paper (`#f8f6f1`), Ink (`#111318`), Cobalt (`#1d4ed8`).
 
 > **Live Sources:** Live site at `https://maithresh.pages.dev/`. Astryx theme overrides live in `src/theme/monographTheme.js`, layout and motion rules live in `src/styles/monograph.css`, and machine-readable tokens are stored in `design-system/tokens.json`.
 
@@ -87,5 +87,10 @@ UI primitives (`Theme`, `Heading`, `Text`, `Link`, `Button`, `Badge`, `Icon`, `S
 - **Theme token values:** colors use `[light, dark]` pairs (emitted as `light-dark()`); sizes/weights/leading/radii **must be plain strings** — `light-dark()` is color-only and invalid pairs silently collapse headings to the inherited size.
 - **Success is distinct**: `--color-success` is `#64af4c` (7.2:1 on canvas). Cobalt remains accent/info/active. Do not route OK states through `accent`/`blue` aliases.
 - **Semantic aliases for custom CSS:** `--semantic-warning`, `--semantic-error`, `--semantic-success` (in `tokens.css`), plus `--signal-track`, `--error-soft`, `--radius-panel` (10px), `--duration-signal` (620ms). Prefer these over hex literals in `monograph.css`.
-- **Dark-only is a deliberate decision**: `Theme mode="dark"`, `color-scheme: dark`, and identical light/dark token pairs. There is no light mode; adding one is a new design decision, not a token flip.
+- **Adaptive Light / Dark (`v4.0.0`):** `public/theme-init.js` (external, CSP `script-src 'self'` compliant) reads `localStorage` or OS `prefers-color-scheme` before first paint with zero FOUC; `useThemeMode` keeps `<Theme mode={mode}>` synced to OS changes until overridden via the navbar toggle.
+- **Blueprint Hairlines + Grain:** `.hero-section` applies a restrained 48px hairline grid + `<500 B` inline SVG `feTurbulence` grain calibrated per theme.
+- **Icons:** `monographTheme.js` maps Astryx semantic icon names onto `lucide-react` via `defineTheme({ icons })`; `src/components/icons/BrandIcons.jsx` supplies CC0 inline monochrome SVGs (GitHub, LinkedIn, LeetCode, HackerRank); **9** custom marks live in `assets/project-icons/*.svg`; `brand/maithresh-mark-kit/` holds logo masters.
+- **Astryx Surfaces:** `CommandPalette` (`⌘K` / `Ctrl+K`), `Drawer` (deep-dive system architecture notes), `MobileNav` (slide-out mobile menu), and `CodeBlock` (sample trace payloads) — zero new npm dependencies.
+- **Primary CTA Contrast:** `--color-on-accent` / primary button ink is `#ffffff` (`5.17:1` dark on `#2563eb`, `6.70:1` light on `#1d4ed8`).
+- **Native Cursor Preserved:** Card Cobalt radial reveal glow runs via `rAF`-throttled `pointerEffects.js` without overriding OS cursors.
 

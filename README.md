@@ -2,17 +2,18 @@
 
 Engineering portfolio for **Maithresh Vaddi** (AI Engineer, Generative AI Engineer, Agentic AI Engineer, Backend Engineer) — live at **[`https://maithresh.pages.dev/`](https://maithresh.pages.dev/)**. Open to full-time and internship opportunities in AI, Generative AI, Agentic AI and Backend — Hyderabad first, then Visakhapatnam, Vijayawada, Bengaluru and the rest of South India, on-site, hybrid, or remote.
 
-Built with **React**, **Vite**, and the **Astryx Design System** (`@astryxdesign/core`, `@astryxdesign/theme-neutral`, `@formkit/auto-animate`, `lucide-react`) in the **Systems Monograph** visual system: Newsreader Variable optical serif headings, self-hosted Inter & JetBrains Mono, and Cobalt Blue accents (`#2563eb` / `#60a5fa`) on warm obsidian (`#0b0d11`).
+Built with **React 19**, **Vite 8**, and the **Astryx Design System** (`@astryxdesign/core`, `@astryxdesign/theme-neutral`, `@formkit/auto-animate`, `lucide-react`) in the **Systems Monograph** visual system: Newsreader Variable optical serif headings, self-hosted Inter & JetBrains Mono (`tabular-nums slashed-zero`), blueprint hairline + paper-grain hero backdrop, and **adaptive Light/Dark Cobalt themes** (Archival Paper `#f8f6f1` / Obsidian `#0b0d11` with `#1d4ed8` / `#2563eb`–`#60a5fa`).
 
 ## Highlights
 
-- **Hero & Specimen (`HeroSection.jsx`):** Asymmetric editorial hero (`5` core systems, `13` workflows, `8.0` CGPA) with `Resume PDF` access, `SPEC // MV-2027` hardware-spec card, and the animated Verified Monolith mark.
-- **Pointer Effects (`pointerEffects.js`):** Cobalt reveal glow following the cursor across system/ledger cards, plus a full-replacement dot & trailing ring cursor (`brand-barlife` pulse, press feedback) — fine pointers only; the native cursor is restored untouched on touch and under reduced-motion.
-- **Featured AI & Agentic Systems (`FeaturedSystems.jsx`):** Five systems (`CiteLatch` — formerly TrustRAG — with 1,176 passing backend tests and the frozen 27-query Dec 2026 baseline, `CareerOS-Pro`, `Agentic DocuChat`, `Resume Crew`, `Open Skillbook`) plus a 4-item Extended Systems Archive (`MCP Agents Suite`, `Home Credit LAP Voice Agent`, `AI Game Development Crew`, `F5-TTS Podcast Generator`) with `@formkit/auto-animate` category filtering (CrewAI / Voice & Speech / MCP Agents).
-- **Interactive Architecture Workbench (`ArchitectureWorkbench.jsx`):** 4-tab execution simulator (`CiteLatch`, `DocuChat`, `Resume Crew`, `CareerOS-Pro`) with WAI-ARIA `tablist` semantics, progressive `document.startViewTransition`, animated SVG signal conduit, and stage-by-stage nominal/recovery trace.
-- **Workflow Automations & Scoped Team ML (`AutomationsAndTeam.jsx`):** Direct-linked automations across n8n (`10` workflows), Make.com (`2` workflows), PodEase Pro (`live`), and Automation Anywhere (`rpa`) alongside team systems (`CrimeSleuth`, `SignatureSense`).
-- **Engineering Stack (`StackMatrix.jsx`):** Four-domain tooling breakdown (LLM / Agentic AI, Automation & Voice, Backend & Data, ML, Testing & Tooling) backed by implemented repositories.
-- **Education, Certifications & Training, Workshops, Telemetry & Footer (`EducationLedger.jsx`, `BackgroundAndContact.jsx`, `SiteFooter.jsx`):** Track-grouped KMIT B.Tech CSE coursework (`CGPA 8.0/10`), `NxtWave` training (GenAI/LLM Apps, MCP across Cursor/n8n/Agents, Automations, Python, Adv JS, DSA, MySQL/SQLite, Bootstrap) plus `Outskill AI Mastermind` certification training, 3 Workshops (`AI 2.0 [NxtWave]`, `StudyComrade`, `Figma UX [NxtWave]`), keyboard-accessible GitHub telemetry (`12M Matrix`, `90D Zoom`, `Monthly`), and a 3-column WCAG-compliant Astryx footer.
+- **Adaptive Theme & Quick Jump (`useThemeMode.js`, `PortfolioCommandPalette.jsx`):** Defaults to OS `prefers-color-scheme` with a zero-FOUC CSP-safe external `public/theme-init.js`, top-navbar `Sun`/`Moon` toggle, adaptive `favicon.svg`, Astryx `MobileNav` drawer, and **`⌘K` / `Ctrl+K` `CommandPalette`** across sections, repos, and actions.
+- **Hero & Specimen (`HeroSection.jsx`):** Asymmetric editorial hero (`5` core systems, `13` workflows, `8.0` CGPA) with `Resume PDF` access, `SPEC // MV-2027` hardware-spec card, reduced-motion-safe CSS ASCII portrait, and the animated Verified Monolith mark.
+- **Pointer Reveal Glow (`pointerEffects.js`):** Subtle `rAF`-throttled Cobalt reveal glow across system/ledger cards while preserving the native OS cursor everywhere.
+- **Featured AI & Agentic Systems (`FeaturedSystems.jsx`, `SystemDetailDrawer.jsx`):** Scannable ledger of 5 systems (`CiteLatch` — lead author, 1,206 backend tests / 84.51% coverage + 134 Vitest, frozen 27-query `v1.39` baseline with `max_recovery_attempts: 1`, `CareerOS-Pro`, `Agentic DocuChat`, `Resume Crew`, `Open Skillbook` v1.9.0 — 68 skills, 62 stdlib Python helpers, 177 unit tests) backed by an Astryx **`Drawer`** deep-dive inspector and a 4-item Extended Systems Archive with `@formkit/auto-animate` filtering.
+- **Interactive Architecture Workbench (`ArchitectureWorkbench.jsx`):** 4-tab execution simulator (`CiteLatch`, `DocuChat`, `Resume Crew`, `CareerOS-Pro`) with WAI-ARIA `tablist` semantics, progressive `document.startViewTransition`, circular stage-conduit indicators, toggleable Astryx **`CodeBlock`** sample payload JSON, and stage-by-stage nominal/recovery trace.
+- **Workflow Automations & Scoped Team ML (`AutomationsAndTeam.jsx`):** Direct-linked automations across n8n (`10` workflows), Make.com (`2` workflows), PodEase Pro (`live`), and Automation Anywhere (`rpa`) alongside team systems (`CrimeSleuth`, plus understated frontend contribution `SignatureSense`).
+- **Engineering Stack (`StackMatrix.jsx`):** Four-domain tooling breakdown with Lucide domain icons and balanced Cobalt highlights.
+- **Education, Certifications & Training, Workshops, Telemetry & Footer (`EducationLedger.jsx`, `BackgroundAndContact.jsx`, `SiteFooter.jsx`):** Track-grouped KMIT B.Tech CSE coursework (`CGPA 8.0/10`), `NxtWave` + `Outskill` training, 3 Workshops, keyboard-accessible GitHub telemetry (`12M Matrix`, `90D Zoom`, `Monthly`), CC0 monochrome social brand marks (`GitHub`, `LinkedIn`, `LeetCode`, `HackerRank`), and a dual-mode WCAG-compliant Astryx footer.
 - **Discovery & Security:** Machine-readable `/llms.txt` and `/.well-known/ard.json` (ARD manifest), JSON-LD `Person` schema, `robots.txt` + `sitemap.xml`, and Cloudflare `_headers` (`script-src 'self'`, `object-src 'none'`, COOP/CORP, immutable `/assets/*` caching).
 
 ## Branches
@@ -47,11 +48,12 @@ npm run refresh:contributions # Refresh bundled GitHub contribution snapshot
 ├── vite.config.js                    # Vite 8 chunking & static asset copy into dist/
 ├── .well-known/
 │   └── ard.json                      # Agentic Resource Discovery (ARD) manifest
+├── brand/maithresh-mark-kit/         # Logo masters, lockups & USAGE.md
 ├── assets/
-│   ├── brand/                        # Verified Monolith icons & favicons (masters in brand/)
-│   ├── illustrations/                # Hero terminal portrait SVG
-│   ├── project-icons/                # System and archive SVG badges
-│   ├── og-image.jpg                  # OpenGraph & Twitter share card (1200x630)
+│   ├── brand/                        # Adaptive light/dark favicon.svg, ICO & PWA PNGs
+│   ├── illustrations/                # Reduced-motion-safe ASCII terminal portrait SVG
+│   ├── project-icons/                # 9 palette-matched project SVG badges
+│   ├── og-image.jpg                  # OpenGraph & Twitter share card (1200x630, CiteLatch)
 │   └── site.webmanifest              # PWA manifest
 ├── design-system/
 │   ├── README.md                     # Systems Monograph v3.4 design specification

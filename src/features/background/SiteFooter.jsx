@@ -7,6 +7,7 @@ import { Text } from '@astryxdesign/core/Text'
 import { VStack } from '@astryxdesign/core/VStack'
 import { CONTACT_LINKS } from '../../data/sections'
 import { RESUME_URL } from '../../data/content.js'
+import { BrandIconForUrl } from '../../components/icons/BrandIcons'
 
 const FOOTER_NAV_LINKS = [
   ['#systems', 'Systems'],
@@ -23,14 +24,13 @@ export default function SiteFooter() {
       <div className="monograph-container">
         <div className="footer-grid">
           <VStack gap={2} className="footer-identity">
-            <Text size="sm" weight="medium" color="primary" className="editorial-heading">
+            <Text size="base" weight="medium" color="primary" className="editorial-heading">
               Maithresh Vaddi
             </Text>
             <Text size="sm" color="secondary">
-              Maithresh Vaddi — AI, Generative AI, Agentic AI &amp; Backend Engineer.
-              Local-first RAG, MCP tool servers, and deterministic backend systems. Hyderabad
-              first, then Visakhapatnam, Vijayawada, Bengaluru and the rest of South India —
-              on-site, hybrid, or remote.
+              AI, Generative AI, Agentic AI &amp; Backend Engineer. Local-first RAG, MCP tool
+              servers, and deterministic backend systems. Hyderabad first, then Visakhapatnam,
+              Vijayawada, Bengaluru and South India — on-site, hybrid, or remote.
             </Text>
             <HStack gap={1.5} align="center">
               <StatusDot variant="accent" label="Availability" />
@@ -41,7 +41,7 @@ export default function SiteFooter() {
           </VStack>
 
           <nav className="footer-col" aria-label="Footer section navigation">
-            <Text type="code" size="xsm" color="muted" className="footer-col-label">
+            <Text type="code" size="xsm" color="secondary" className="footer-col-label">
               SECTIONS
             </Text>
             <ul className="footer-link-list">
@@ -56,12 +56,13 @@ export default function SiteFooter() {
           </nav>
 
           <VStack gap={2} className="footer-col">
-            <Text type="code" size="xsm" color="muted" className="footer-col-label">
+            <Text type="code" size="xsm" color="secondary" className="footer-col-label">
               PROFILES &amp; CONTACT
             </Text>
             <ul className="footer-link-list">
               {CONTACT_LINKS.map(([href, label]) => {
                 const isMail = href.startsWith('mailto:')
+                const brandIcon = isMail ? null : BrandIconForUrl(href, 13)
                 return (
                   <li key={label}>
                     <Link
@@ -72,10 +73,11 @@ export default function SiteFooter() {
                       target={isMail ? undefined : '_blank'}
                       rel={isMail ? undefined : 'noopener noreferrer'}
                     >
-                      <HStack gap={1} align="center">
+                      <span className="contact-link-inner">
+                        {brandIcon}
                         <span>{label}</span>
                         {!isMail && <Icon icon="externalLink" size="xsm" />}
-                      </HStack>
+                      </span>
                     </Link>
                   </li>
                 )
@@ -83,16 +85,16 @@ export default function SiteFooter() {
               <li>
                 <Link
                   href={RESUME_URL}
-                      aria-label="Resume (PDF, opens in new tab)"
+                  aria-label="Resume (PDF, opens in new tab)"
                   color="secondary"
                   size="sm"
                   target="_blank"
                   rel="noopener noreferrer"
                 >
-                  <HStack gap={1} align="center">
+                  <span className="contact-link-inner">
                     <span>Resume (PDF)</span>
                     <Icon icon="externalLink" size="xsm" />
-                  </HStack>
+                  </span>
                 </Link>
               </li>
             </ul>
@@ -102,14 +104,14 @@ export default function SiteFooter() {
         <Divider variant="subtle" />
 
         <HStack justify="between" align="center" wrap="wrap" gap={2} className="footer-colophon">
-          <Text size="xsm" color="muted">
+          <Text size="xsm" color="secondary">
             © 2026 Maithresh Vaddi · Systems Monograph · Built with React &amp; Astryx
           </Text>
           <Link href="#top" color="accent" type="code" size="sm">
-            <HStack gap={1} align="center">
+            <span className="contact-link-inner">
               <span>Back to top</span>
               <Icon icon="arrowUp" size="sm" />
-            </HStack>
+            </span>
           </Link>
         </HStack>
       </div>

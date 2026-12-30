@@ -12,9 +12,9 @@ export const PANES = [
     sub: '// 8_STAGES · LOCAL_INFERENCE',
     ariaLabel: 'Interactive CiteLatch Pipeline Flow Diagram',
     nodes: [
-      node('STAGE 01-02 // ROUTE + RETRIEVE', 'Deterministic Route → Hybrid RRF', 'BGE-small ONNX dense + BM25', 'Cross-encoder rerank optional'),
-      node('STAGE 03-05 // GENERATE + VERIFY', 'Cited Generation → Claim Decomposition', 'Atomic claims + NLI verdicts', 'SHA-256 + temporal audit'),
-      node('STAGE 06-08 // RECOVER + ANSWER', 'Budget-Aware → LangGraph Loop', 'rewrite → retrieve → answer', '≤2 attempts, else ABSTAIN'),
+      node('STEP 01 · ROUTE + RETRIEVE', 'Deterministic Route → Hybrid RRF', 'BGE-small ONNX dense + BM25', 'Cross-encoder rerank optional'),
+      node('STEP 02 · GENERATE + VERIFY', 'Cited Generation → Claim Decomposition', 'Atomic claims + NLI verdicts', 'SHA-256 + temporal audit'),
+      node('STEP 03 · RECOVER + GATE', 'Budget-Aware → LangGraph Loop', 'rewrite → retrieve → answer', '≤1 retry default, else ABSTAIN'),
     ],
     sims: [
       ['valid', 'Simulate high-confidence query'],
@@ -23,8 +23,16 @@ export const PANES = [
     step2Tone: () => null,
     outcomes: {
       valid: { tone: 'cobalt', label: 'OUTCOME', title: 'Grounded Answer', sub: 'All claims SUPPORTED · SHA-256 logged' },
-      fail: { tone: 'warn', label: 'OUTCOME', title: 'Bounded Recovery', sub: '≤2 LangGraph retries, else ABSTAIN' },
+      fail: { tone: 'warn', label: 'OUTCOME', title: 'Bounded Recovery', sub: '≤1 retry default (v1.39), else ABSTAIN' },
     },
+    sampleTrace: `{
+  "status": "completed",
+  "llm_provider": "mlx",
+  "llm_model": "mlx-community/Llama-3.2-3B-Instruct-4bit",
+  "reliability": { "score": 1.0, "status": "TRUSTED" },
+  "diagnosis": { "type": null, "failures": [] },
+  "config_snapshot": { "config_version": "1.39", "max_recovery_attempts": 1 }
+}`,
     defense: {
       title: 'Why routing stays deterministic',
       paras: [
@@ -59,9 +67,9 @@ export const PANES = [
     sub: '// PROVIDER_AGNOSTIC_DISPATCH',
     ariaLabel: 'Interactive DocuChat MCP Router Diagram',
     nodes: [
-      node('STAGE 01 // INGEST + MEMORY', 'Content-Hash Ingestion', 'PyPDFLoader recursive split', 'ChromaDB: cached embeddings'),
-      node('STAGE 02 // PROVIDER', 'Swappable Inference', 'Gemini · Ollama · llama.cpp', 'Readiness check per provider'),
-      node('STAGE 03 // DISPATCH', 'Tool Routing (MCP)', 'Composio toolkits or direct', 'One retrieval pass, reused'),
+      node('STEP 01 · INGEST + MEMORY', 'Content-Hash Ingestion', 'PyPDFLoader recursive split', 'ChromaDB: cached embeddings'),
+      node('STEP 02 · PROVIDER', 'Swappable Inference', 'Gemini · Ollama · llama.cpp', 'Readiness check per provider'),
+      node('STEP 03 · DISPATCH', 'Tool Routing (MCP)', 'Composio toolkits or direct', 'One retrieval pass, reused'),
     ],
     sims: [
       ['tool', 'Simulate MCP web dispatch (Tavily)'],
@@ -72,6 +80,12 @@ export const PANES = [
       tool: { tone: 'warn', label: 'OUTCOME', title: 'Live Web Grounding', sub: 'Tavily via Composio MCP · cited' },
       local: { tone: 'cobalt', label: 'OUTCOME', title: 'Local Vector Answer', sub: 'Cached content-hash hit · local inference' },
     },
+    sampleTrace: `{
+  "retrieval": { "embedding": "BAAI/bge-large-en-v1.5", "strategy": "MMR" },
+  "cache_hit": true,
+  "mcp_toolkits": ["TAVILY"],
+  "citation_repair_triggered": false
+}`,
     defense: {
       title: 'Why one agent replaced a multi-agent graph',
       paras: [
@@ -103,9 +117,9 @@ export const PANES = [
     sub: '// DETERMINISTIC_SCORE + LLM_ANALYSIS',
     ariaLabel: 'Interactive Resume Crew Matcher Diagram',
     nodes: [
-      node('STAGE 01 // PARSER', 'Multi-Format Ingest', 'PDF / DOCX / TXT / MD', 'Six-module pytest coverage'),
-      node('STAGE 02 // SCORING', 'Deterministic → Keyword Pass', 'JD requirements as checklist', 'Grounds the LLM analysis'),
-      node('STAGE 03 // REPORT', 'Six-Part Evidence Report', 'Match · profile · gaps · bullets', 'Interview prep, no invention'),
+      node('STEP 01 · PARSER', 'Multi-Format Ingest', 'PDF / DOCX / TXT / MD', '8-module pytest coverage'),
+      node('STEP 02 · SCORING', 'Deterministic → Keyword Pass', 'JD requirements as checklist', 'Grounds the LLM analysis'),
+      node('STEP 03 · REPORT', '9-Artifact Evidence Bundle', 'PDF · DOCX · MD · run_meta', 'Interview prep, no invention'),
     ],
     sims: [
       ['match', 'Simulate high-alignment match'],
@@ -116,6 +130,12 @@ export const PANES = [
       match: { tone: 'cobalt', label: 'OUTCOME', title: 'Grounded Match', sub: '0 invented skills · 9 artifacts' },
       gap: { tone: 'danger', label: 'OUTCOME', title: 'Skill-Gap Flag', sub: 'Missing JD terms listed explicitly' },
     },
+    sampleTrace: `{
+  "score_kind": "whole_term_overlap_signal",
+  "telemetry": "disabled",
+  "public_share": "GRADIO_SHARE=false (auth required if enabled)",
+  "artifacts_written": 9
+}`,
     defense: {
       title: 'Why scoring stays deterministic',
       paras: [
@@ -132,8 +152,9 @@ export const PANES = [
         </>,
         <>
           <strong>Privacy by default:</strong> resumes are PII, so CrewAI tracing and telemetry ship{' '}
-          <b>disabled</b>, embeddings and inference run locally via Ollama with Metal / CUDA / CPU
-          auto-detection, and the public ngrok share is optional and password-protected.
+          <b>disabled</b>, embeddings and inference run locally via MLX-LM or Ollama, and optional
+          public sharing uses Gradio’s built-in tunnel (<code>GRADIO_SHARE=true</code>, ngrok
+          removed) requiring both <code>GRADIO_AUTH_USER</code> and <code>GRADIO_AUTH_PASS</code>.
         </>,
       ],
     },
@@ -146,9 +167,9 @@ export const PANES = [
     sub: '// NO_LLM_IN_THE_PARSING_PATH',
     ariaLabel: 'Interactive CareerOS agent mesh diagram',
     nodes: [
-      node('STAGE 01 // INGEST', '5 Job APIs + Scraper', 'JSearch · Adzuna · RemoteOK', 'Async scraper w/ semaphores'),
-      node('STAGE 02 // NORMALIZE + DEDUP', 'Pure Logic, No Model', 'Location, remote, salary + FX', 'url_hash exact → content_hash'),
-      node('STAGE 03 // VERIFY + EXPLAIN', 'Two-Stage Verification', 'HTTP HEAD → Firecrawl scrape', 'LangGraph explain + Qdrant'),
+      node('STEP 01 · INGEST', '5 Job APIs + Scraper', 'JSearch · Adzuna · RemoteOK', 'Async scraper w/ semaphores'),
+      node('STEP 02 · NORMALIZE + DEDUP', 'Pure Logic, No Model', 'Location, remote, salary + FX', 'url_hash exact → content_hash'),
+      node('STEP 03 · VERIFY + EXPLAIN', 'Two-Stage Verification', 'HTTP HEAD → Firecrawl scrape', 'LangGraph explain + Qdrant'),
     ],
     sims: [
       ['dedup', 'Simulate 2-stage deduplication'],
@@ -159,6 +180,12 @@ export const PANES = [
       dedup: { tone: 'cobalt', label: 'OUTCOME', title: 'Deduped Corpus', sub: 'O(1) url_hash → content_hash' },
       resilient: { tone: 'warn', label: 'OUTCOME', title: 'Source Degraded', sub: 'Isolated via /agents/health' },
     },
+    sampleTrace: `{
+  "dedup": ["url_hash", "content_hash"],
+  "eligibility_owner": "pure_python_rules",
+  "human_review_http_api": "not_yet_exposed",
+  "health_endpoint": "GET /agents/health"
+}`,
     defense: {
       title: 'Keeping the model out of the parse path',
       paras: [
@@ -183,8 +210,9 @@ export const PANES = [
         </>,
         <>
           <strong>Known limitation:</strong> the health registry and rate limiter are per-process
-          and in-memory today — they reset on restart and do not span workers. Redis is the
-          documented next step for multi-worker production, and it is not built yet.
+          and in-memory today (Redis is the documented next step). The LangGraph state machine
+          includes a <code>human_review</code> interrupt, though the HTTP API does not yet expose
+          an approval/resume workflow — match results act as recommendations.
         </>,
       ],
     },

@@ -21,11 +21,11 @@
 ## 2. File Inventory
 
 ### Production Icons (`assets/brand/`)
-- `maithresh-mark.svg` — Primary two-tone symbol (`Navbar.jsx`)
-- `favicon.svg`, `favicon.ico`, `favicon-16.png`, `favicon-32.png`, `favicon-48.png` — Browser tabs (built from the small-size cut)
+- `favicon.svg` — Adaptive light/dark browser tab SVG (`@media (prefers-color-scheme: light)` flips Bone → `#0b0d11` and `#60a5fa` → `#1d4ed8`)
+- `favicon.ico` — Multi-size ICO fallback
 - `apple-touch-icon.png` (180×180), `icon-192.png`, `icon-512.png`, `maskable-512.png` — iOS and PWA manifest icons (`assets/site.webmanifest`)
 
-### Masters & Lockups (`assets/brand/maithresh-mark-kit/`)
+### Masters & Lockups (`brand/maithresh-mark-kit/`)
 - `maithresh-mark-color.svg` — Full-color master symbol
 - `favicon-master.svg` — Small-size cut (`24`-unit channel for 16–48px clarity)
 - `maithresh-mark-black.svg`, `maithresh-mark-white.svg` — Single-color masters
@@ -40,4 +40,4 @@
 - **Clear space:** Maintain at least `28` units (~11% of the 256px canvas) on all sides.
 - **Minimum sizes:** Standard mark ≥ 24px; below 24px (favicons), use `favicon-master.svg` / `favicon.svg`.
 - **No effects:** Keep flat fills; never add drop shadows, outer glows, or gradients.
-- **Manifest paths:** Keep `assets/site.webmanifest` paths relative (`./brand/icon-192.png`, `start_url: "../"`) so both `/` and `/maithresh.sh/` deployments resolve.
+- **Manifest paths:** Keep `assets/site.webmanifest` paths relative (`./brand/icon-192.png`, `start_url: "../"`) so both `/` and `/maithresh.sh/` deployments resolve. (The navbar mark is inlined in `Navbar.jsx` and follows active theme tokens.)

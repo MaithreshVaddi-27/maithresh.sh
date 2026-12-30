@@ -1,5 +1,4 @@
 import { Heading } from '@astryxdesign/core/Heading'
-import { Badge } from '@astryxdesign/core/Badge'
 import { Divider } from '@astryxdesign/core/Divider'
 import { Text } from '@astryxdesign/core/Text'
 import { Token } from '@astryxdesign/core/Token'
@@ -44,7 +43,7 @@ export default function EducationLedger() {
                 </Text>
               </VStack>
             </div>
-            <Badge variant="blue" label="Hyderabad, India · 2023–2027" />
+            <span className="edu-term-meta tabular-metric">Hyderabad, India · 2023–2027</span>
           </div>
         </article>
 

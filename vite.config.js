@@ -1,19 +1,63 @@
 import react from '@vitejs/plugin-react'
 import { defineConfig } from 'vite'
-import { cpSync, mkdirSync } from 'node:fs'
+import { cpSync, mkdirSync, existsSync } from 'node:fs'
 
-const STATIC_ENTRIES = ['assets', 'resume', '_headers', 'robots.txt', 'sitemap.xml', 'llms.txt', '.well-known']
 const BASE = process.env.VITE_BASE || '/'
 const skipOsFiles = (src) => !src.endsWith('/.DS_Store') && !src.endsWith('.DS_Store')
+
+// Fixed-path static assets required outside Vite's hashed import graph:
+// - og-image.jpg (referenced by absolute OG/Twitter meta tags)
+// - brand PWA PNGs (referenced relatively by site.webmanifest)
+const STATIC_FILES = [
+  '_headers',
+  'robots.txt',
+  'sitemap.xml',
+  'llms.txt',
+  'assets/og-image.jpg',
+  'assets/brand/icon-192.png',
+  'assets/brand/icon-512.png',
+  'assets/brand/maskable-512.png',
+]
+const STATIC_DIRS = ['resume', '.well-known']
 
 export default defineConfig({
   base: BASE,
   plugins: [
     react(),
     {
-      // CSP meta fallback for hosts without _headers support (GitHub Pages
-      // mirror). Build-only so Vite dev/HMR is unaffected; on Cloudflare the
-      // _headers CSP intersects with this identical policy.
+      // Neutral theme ships an unused Figtree webfont (~69 KB WOFF2 + CSS).
+      // Intercept only fonts.css so src/astryx-themes.js remains intact for astryx doctor.
+      name: 'drop-unused-neutral-fonts',
+      enforce: 'pre',
+      resolveId(id) {
+        if (id === '@astryxdesign/theme-neutral/fonts.css') {
+          return '\0virtual:empty-neutral-fonts.css'
+        }
+        return null
+      },
+      load(id) {
+        if (id === '\0virtual:empty-neutral-fonts.css') {
+          return ''
+        }
+        return null
+      },
+    },
+    {
+      // Rebase root-absolute /fonts/ references inside emitted CSS when building
+      // under a subpath (GitHub Pages: VITE_BASE=/maithresh.sh/).
+      name: 'rebase-css-public-fonts',
+      apply: 'build',
+      generateBundle(_, bundle) {
+        if (BASE === '/') return
+        for (const chunk of Object.values(bundle)) {
+          if (chunk.type === 'asset' && chunk.fileName.endsWith('.css') && typeof chunk.source === 'string') {
+            chunk.source = chunk.source.replaceAll('url(/fonts/', `url(${BASE}fonts/`)
+          }
+        }
+      },
+    },
+    {
+      // CSP meta fallback for hosts without _headers support (GitHub Pages mirror).
       name: 'build-csp-meta',
       apply: 'build',
       transformIndexHtml(html) {
@@ -22,26 +66,43 @@ export default defineConfig({
       },
     },
     {
-      name: 'copy-static-and-external-links',
+      name: 'copy-static-and-head-links',
       transformIndexHtml: {
         order: 'post',
-        handler(html) {
+        handler(html, ctx) {
+          const newsreaderPreloads = []
+          if (ctx?.bundle) {
+            for (const fileName of Object.keys(ctx.bundle)) {
+              if (/newsreader-latin-opsz-(normal|italic)-.*\.woff2$/.test(fileName)) {
+                newsreaderPreloads.push(
+                  `<link rel="preload" href="${BASE}${fileName}" as="font" type="font/woff2" crossorigin>`
+                )
+              }
+            }
+          }
           const links = [
+            `<link rel="preload" href="${BASE}fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>`,
+            `<link rel="preload" href="${BASE}fonts/jetbrains-mono-latin.woff2" as="font" type="font/woff2" crossorigin>`,
+            ...newsreaderPreloads,
             `<link rel="ard" href="${BASE}.well-known/ard.json" type="application/json">`,
             `<link rel="author" href="${BASE}llms.txt" type="text/markdown">`,
             `<link rel="sitemap" type="application/xml" title="Sitemap" href="${BASE}sitemap.xml">`,
           ].join('\n')
-          return html.replace('</head>', `${links}\n</head>`)
+          return html
+            .replace('<!-- THEME_INIT_SLOT -->', `<script src="${BASE}theme-init.js"></script>`)
+            .replace('</head>', `${links}\n</head>`)
         },
       },
       closeBundle() {
-        for (const entry of STATIC_ENTRIES) {
-          if (entry === 'assets' || entry === '.well-known' || entry === 'resume') {
-            mkdirSync(`dist/${entry}`, { recursive: true })
-            cpSync(entry, `dist/${entry}`, { recursive: true, filter: skipOsFiles })
-          } else {
-            cpSync(entry, `dist/${entry}`, { filter: skipOsFiles })
-          }
+        for (const dir of STATIC_DIRS) {
+          mkdirSync(`dist/${dir}`, { recursive: true })
+          cpSync(dir, `dist/${dir}`, { recursive: true, filter: skipOsFiles })
+        }
+        for (const file of STATIC_FILES) {
+          if (!existsSync(file)) continue
+          const dest = `dist/${file}`
+          mkdirSync(dest.slice(0, dest.lastIndexOf('/')), { recursive: true })
+          cpSync(file, dest, { filter: skipOsFiles })
         }
       },
     },
@@ -52,13 +113,13 @@ export default defineConfig({
     rollupOptions: {
       output: {
         manualChunks(id) {
-          if (id.includes('node_modules/react-dom') || id.includes('node_modules/react/')) {
+          if (/node_modules\/(react|react-dom|scheduler)\//.test(id)) {
             return 'react-vendor'
           }
-          if (id.includes('node_modules/lucide-react')) {
+          if (id.includes('node_modules/lucide-react/')) {
             return 'icons'
           }
-          if (id.includes('node_modules/@stylexjs')) {
+          if (id.includes('node_modules/@stylexjs/')) {
             return 'stylex-runtime'
           }
         },

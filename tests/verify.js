@@ -114,8 +114,25 @@ need(existsSync(join(root, 'dist/robots.txt')), 'Missing dist/robots.txt')
 need(existsSync(join(root, 'dist/sitemap.xml')), 'Missing dist/sitemap.xml')
 need(existsSync(join(root, 'dist/llms.txt')), 'Missing dist/llms.txt')
 need(existsSync(join(root, 'dist/.well-known/ard.json')), 'Missing dist/.well-known/ard.json')
-need(existsSync(join(root, 'dist/assets/brand/favicon.svg')), 'Missing dist/assets/brand/favicon.svg')
+need(existsSync(join(root, 'dist/theme-init.js')), 'Missing dist/theme-init.js')
+need(existsSync(join(root, 'dist/fonts/inter-latin.woff2')), 'Missing dist/fonts/inter-latin.woff2')
+need(existsSync(join(root, 'dist/fonts/jetbrains-mono-latin.woff2')), 'Missing dist/fonts/jetbrains-mono-latin.woff2')
+need(existsSync(join(root, 'dist/assets/og-image.jpg')), 'Missing dist/assets/og-image.jpg')
+need(existsSync(join(root, 'dist/assets/brand/icon-192.png')), 'Missing dist/assets/brand/icon-192.png')
+need(existsSync(join(root, 'dist/assets/brand/icon-512.png')), 'Missing dist/assets/brand/icon-512.png')
+need(existsSync(join(root, 'dist/assets/brand/maskable-512.png')), 'Missing dist/assets/brand/maskable-512.png')
 need(existsSync(join(root, 'dist/resume/Resume.pdf')), 'Missing dist/resume/Resume.pdf')
+
+const iconHrefMatch = distHtml.match(/<link rel="icon" href="([^"]+)"/)
+need(Boolean(iconHrefMatch), 'Missing <link rel="icon"> in dist/index.html')
+if (iconHrefMatch) {
+  const relIcon = iconHrefMatch[1].replace(/^\/(?:maithresh\.sh\/)?/, '')
+  need(existsSync(join(root, 'dist', relIcon)), `Missing emitted favicon target dist/${relIcon}`)
+}
+
+const distAssets = existsSync(join(root, 'dist/assets')) ? readdirSync(join(root, 'dist/assets')) : []
+need(!distAssets.some((f) => /figtree/i.test(f)), 'Unused Figtree font leaked into dist/assets/')
+need(!distAssets.includes('site.webmanifest'), 'Duplicate unhashed dist/assets/site.webmanifest emitted')
 
 if (errors.length) {
   console.error('❌ Verification failed:')

@@ -1,10 +1,8 @@
-# Weekly contribution-snapshot refresh — the backstop for quiet periods.
+# Weekly contribution-snapshot refresh.
 #
-# Every push to main already refreshes the snapshot inside the deploy pipeline
-# (deploy-pages.yml regenerates before building and commits back after
-# uploading), so active development never ships stale graph data. This workflow
-# covers stretches with no pushes: it re-runs the refresh script and commits
-# only when the data actually changed.
+# deploy-pages.yml refreshes the snapshot during GitHub Pages builds without
+# committing back to main. This workflow keeps the committed baseline fresh on
+# main and commits only when src/data/contributions.json actually changed.
 
 name: refresh contribution snapshot
 

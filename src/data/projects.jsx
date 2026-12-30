@@ -43,49 +43,59 @@ export const MORE_PROJECTS = [
 
 export const PROJECTS = [
   {
-    tag: 'solo · verification · local-first',
+    id: 'citelatch',
+    tag: 'lead author · verification · local-first',
     title: 'CiteLatch — Claim-Level Verification & Selective Abstention',
     icon: mark('citelatch'),
-    href: 'https://github.com/MaithreshVaddi-27/Citelatch/tree/feature/citelatch-rebrand',
+    href: 'https://github.com/MaithreshVaddi-27/Citelatch',
+    summary:
+      'Local-first 8-stage RAG that decomposes answers into atomic claims, verifies each via NLI + SHA-256/temporal audits, retries once by default, and abstains instead of guessing.',
     desc: (
       <>
         A fluent answer can still misrepresent its sources. CiteLatch routes the query, retrieves
         with <code>BGE-small</code> ONNX + BM25 (fused with reciprocal rank), breaks the answer
         into atomic claims, and checks each one against the evidence —{' '}
         <code>SUPPORTED</code> / <code>CONTRADICTED</code> / <code>NEUTRAL</code> — with SHA-256
-        and temporal audits on top. If the support isn’t there, it gets two chances to fix it,
+        and temporal audits on top. If support is missing, it retries{' '}
+        <b>once by default</b> (<code>max_recovery_attempts: 1</code>, config <code>1.39</code>),
         then abstains instead of guessing.
       </>
     ),
     highlight: (
       <>
-        It runs locally by default — MLX, llama.cpp, or Ollama, with embedded Qdrant — so
-        there’s no API key to manage and your documents don’t leave the machine. Gemini and web
-        search are there if you want them. On the frozen 27-query baseline from December 23,
-        2026, retrieval reached Recall@8 0.9583, and Ollama’s <code>granite4.2:3b</code> matched{' '}
-        <b>22/27</b> of the expected answer-or-abstain outcomes (0.7632 citation correctness),
-        ahead of MLX’s Llama-3.2-3B at 17/27. Behind it: <b>1,176 passing backend tests</b>{' '}
-        (84.06% coverage) and 134 frontend tests.
+        Runs locally by default — MLX, llama.cpp, or Ollama, with embedded Qdrant and MongoDB —
+        with optional Gemini and web search. On the frozen 27-query <code>v1.39</code> baseline
+        (Recall@8 <code>0.9583</code>), both Ollama <code>granite4.2:3b</code> (0.7632 citation
+        correctness on 19/19; 15.1 s p50) and MLX <code>Llama-3.2-3B-Instruct-4bit</code>{' '}
+        (1.0000 on 16/19; 10.1 s p50) matched <b>22/27</b> expected answer-or-abstain outcomes;
+        Llama App <code>SmolLM3-3B</code> matched 20/27 (1.0000 on only 2/19 — 7 literal{' '}
+        <code>[Segment N]</code> echoes). Verified Dec 26 (<code>62b6e9e</code>):{' '}
+        <b>1,206 backend tests</b> (84.51% coverage) and <b>134 Vitest tests</b>.
       </>
     ),
+    caveat:
+      'Lead author (~95% of commits; 6 authors listed in CITATION.cff). Paired studies show verification costs 27–28 pp fewer delivered answers vs. plain RAG; blinded human evaluation (Q7) is still pending (0 labels collected, research validation not ready for journal claim).',
     metrics: [
-      ['8 stages', 'answer or abstain'],
-      ['1,176 tests', 'backend · 134 frontend · 84.06% coverage'],
-      ['22/27 outcomes', 'frozen 27-query · granite4.2:3b'],
+      ['8 stages', '≤1 retry default · abstain'],
+      ['1,206 tests', 'backend (84.51%) · 134 Vitest'],
+      ['22/27 v1.39', 'Ollama & MLX · 3/3 abstentions'],
     ],
     stack: [
       'FastAPI · Python 3.11–3.12',
       'LangGraph · LangChain',
-      'React 18 · Vite · TanStack Query',
+      'React 18 · Vite 6 · TanStack Query',
       'Qdrant · MongoDB · ONNX BGE-small',
       'MCP · pytest · Vitest · k6',
     ],
   },
   {
+    id: 'careeros-pro',
     tag: 'solo · job intelligence · deterministic',
     title: 'CareerOS-Pro — Deterministic Job Intelligence',
     icon: mark('careeros-pro'),
     href: 'https://github.com/MaithreshVaddi-27/CareerOS-Pro',
+    summary:
+      'Self-hosted aggregator across five job APIs plus live career-page scraping. Pure Python handles normalization, deduplication, and eligibility gates; LLMs only explain approved matches.',
     desc: (
       <>
         The same role appears on six boards under different titles and dates. CareerOS-Pro
@@ -97,36 +107,41 @@ export const PROJECTS = [
     ),
     highlight: (
       <>
-        Eligibility stays hard rules in code; the LLM never overrides them. Only rule-approved
-        matches reach a LangGraph workflow with a <code>human_review</code> interrupt, where
-        Gemini explains the match quoting the posting on <code>/jobs/match</code>. FastAPI,
-        SQLAlchemy, MySQL, Qdrant — <b>261 collected pytest cases</b> across 17 suites.
+        Eligibility stays hard rules in code; the LLM never overrides them. Rule-approved matches
+        enter a LangGraph workflow where Gemini explains fit quoting the posting on{' '}
+        <code>/jobs/match</code>. FastAPI, SQLAlchemy, MySQL, Qdrant, React 19 —{' '}
+        <b>261 collected pytest cases</b> across 17 suites (218 <code>def test_</code> functions).
       </>
     ),
+    caveat:
+      'The LangGraph state machine defines a human_review interrupt, but the HTTP API does not yet expose an approval/resume workflow; treat match results as recommendations. Rate limiter and health registry are per-process in-memory.',
     metrics: [
       ['6 sources', '5 job APIs + live URL scraper'],
       ['261 cases', '17 pytest suites · ruff CI'],
       ['0 LLM parse', 'hard rules stay pure Python'],
     ],
     stack: [
-      'FastAPI · Python · SQLAlchemy',
-      'React · Vite · Framer Motion',
+      'FastAPI · Python 3.12 · SQLAlchemy',
+      'React 19 · Vite 8 · Framer Motion',
       'MySQL · Qdrant',
       'LangGraph · Gemini',
       'pytest · Ruff · oxlint',
     ],
   },
   {
+    id: 'docuchat',
     tag: 'solo · grounding · local inference',
     title: 'Agentic DocuChat — Local LLM RAG + MCP Tools',
     icon: mark('docuchat'),
     href: 'https://github.com/MaithreshVaddi-27/MCP_Agentic_DocuChat',
+    summary:
+      'Offline PDF Q&A over Ollama, llama.cpp, MLX, or optional Gemini. One MMR retrieval pass feeds both the answer and page-level Sources panel, with a citation repair pass.',
     desc: (
       <>
         Answers questions from PDFs offline — Ollama, llama.cpp, MLX, or optional Gemini — and
-        names the exact pages behind every reply. Local bge-large embeddings with MMR retrieval
-        over ChromaDB; content-hash IDs skip re-embedding across restarts, and PDF text is
-        treated as untrusted evidence, never as instructions.
+        names the exact pages behind every reply. Local <code>bge-large</code> embeddings with MMR
+        retrieval over ChromaDB; content-hash IDs skip re-embedding across restarts, and PDF text
+        is treated as untrusted evidence, never as instructions.
       </>
     ),
     highlight: (
@@ -137,6 +152,8 @@ export const PROJECTS = [
         answer shipping without citations gets re-run. <b>102 unit tests</b>, DeepEval checks.
       </>
     ),
+    caveat:
+      'Optional web search requires Composio API configuration; when unconfigured or failing, web tools degrade cleanly to an empty list and pure-document RAG keeps running.',
     metrics: [
       ['1 retrieval pass', 'answer + page citations'],
       ['repair pass', 'uncited answers re-run before shipping'],
@@ -151,10 +168,13 @@ export const PROJECTS = [
     ],
   },
   {
+    id: 'resume-crew',
     tag: 'solo · evidence · match reports',
     title: 'Resume Crew — Evidence-Backed Match Reports',
     icon: mark('resume-crew'),
     href: 'https://github.com/MaithreshVaddi-27/Resume_Crew',
+    summary:
+      'Deterministic whole-term keyword scoring plus CrewAI gap analysis that refuses to fabricate skills. Exports 9 local artifacts per run with telemetry disabled for PII safety.',
     desc: (
       <>
         Most resume tools will invent experience to please you. Resume Crew scores a resume
@@ -167,17 +187,19 @@ export const PROJECTS = [
       <>
         Runs locally on MLX-LM (Apple Silicon) or Ollama with CrewAI telemetry disabled, because
         resumes are PII. Overlap scores are labelled whole-term signals, not ATS simulation.{' '}
-        <b>52 pytest functions</b> across 8 modules, Docker Compose, and a{' '}
-        <code>--check-hardware</code> preflight.
+        <b>52 pytest functions</b> across 8 modules, Docker Compose, optional authenticated Gradio
+        tunnel (<code>GRADIO_SHARE=true</code>, ngrok removed), and hardware preflight.
       </>
     ),
+    caveat:
+      'Deterministic overlap scores are whole-term signals, not ATS simulation or hiring recommendations. Authenticated public sharing requires both GRADIO_AUTH_USER and GRADIO_AUTH_PASS.',
     metrics: [
       ['9 artifacts', 'PDF · DOCX · MD per run'],
       ['52 tests', '8 pytest suites + coverage'],
       ['evidence-only', 'telemetry disabled by default'],
     ],
     stack: [
-      'CrewAI · Python',
+      'CrewAI · Python 3.12+',
       'MLX-LM · Ollama · Gemini',
       'Gradio · CLI',
       'pypdf · python-docx · fpdf2',
@@ -185,31 +207,37 @@ export const PROJECTS = [
     ],
   },
   {
-    tag: 'solo · agent skills · Python',
+    id: 'open-skillbook',
+    tag: 'solo · agent skills · Python stdlib',
     title: 'Open Skillbook — Agent Skills with Auditors',
     icon: mark('open-skillbook'),
     href: 'https://github.com/MaithreshVaddi-27/open-skillbook',
+    summary:
+      'Portable v1.9.0 catalog of 68 engineering Agent Skills backed by 62 zero-dependency Python 3.10+ stdlib verification helpers, 219 playbooks, and 21 verifier-backed fixtures.',
     desc: (
       <>
-        Coding agents guess instead of checking. Open Skillbook is 52 portable skills
-        (<code>agentskills.io</code>) where every rule ships with a zero-dependency Python
-        auditor — WCAG contrast, SQL migration locks, auth boundaries, E2E flakes. The skill
-        tells the agent what to do; the auditor proves it did.
+        Coding agents guess instead of checking. Open Skillbook (<code>v1.9.0</code>) ships{' '}
+        <b>68 portable skills</b> (<code>agentskills.io</code>) across six domains — backend, RAG,
+        security, UI/UX, web, and core engineering — backed by <b>62 standalone Python 3.10+
+        stdlib verification helpers</b> and <b>219 focused reference playbooks</b>. The skill
+        tells the agent what to do; the auditor checks concrete invariants.
       </>
     ),
     highlight: (
       <>
-        Listed on <code>skills.sh</code> and validated in CI across Ubuntu, macOS, and Windows:
-        every skill spec, 52 golden cases, a full repo self-audit, and <b>86 unit checks</b> on
-        each change. Python standard library only, so any agent harness can run the auditors
-        without installing anything.
+        Evaluation harness includes <b>85 golden rubrics</b>, <b>177 trigger queries</b> (68/68
+        positive &amp; negative coverage), <b>21 deterministic verifier-backed task fixtures</b>,
+        and <b>177 unit tests</b> across 3-OS × 3-Python CI. Zero runtime dependencies so any
+        harness runs auditors without installing packages.
       </>
     ),
+    caveat:
+      'Live activation is PASS on OpenCode & Antigravity CLI, BLOCKED on Claude Code/Codex/Droid in the audit env, and UNVERIFIED on absent CLIs; the OpenCode n=1 pilot is directional/inconclusive. The external skills.sh registry still indexes stale v1.7 (52 skills) until refreshed.',
     metrics: [
-      ['52 skills', 'spec + Python auditor each'],
-      ['86 checks', 'CI · Ubuntu / macOS / Windows'],
-      ['0 dependencies', 'stdlib only · skills.sh listed'],
+      ['68 skills', '62 stdlib Python helpers'],
+      ['177 tests', '85 rubrics · 21 task fixtures'],
+      ['0 runtime deps', 'v1.9.0 · 3-OS × 3-Python CI'],
     ],
-    stack: ['Python', 'Agent Skills', 'GitHub Actions', 'Claude Code · Codex · Cursor'],
+    stack: ['Python 3.10+ (stdlib)', 'Agent Skills', 'GitHub Actions', 'OpenCode · Claude Code · Codex'],
   },
 ]

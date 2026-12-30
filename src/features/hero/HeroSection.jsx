@@ -10,9 +10,9 @@ import portraitUrl from '../../../assets/illustrations/terminal-portrait.svg?url
 import { RESUME_URL } from '../../data/content.js'
 
 const LEDGER = [
-  ['5', 'Core AI & agentic systems'],
-  ['13', 'n8n, Make & RPA workflows'],
-  ['8.0', 'B.Tech CSE CGPA · KMIT 2027'],
+  ['5', 'Core AI systems'],
+  ['13', 'Automation workflows'],
+  ['8.0', 'B.Tech CSE · KMIT 2027'],
 ]
 
 export default function HeroSection() {
@@ -102,8 +102,8 @@ export default function HeroSection() {
               <img
                 src={portraitUrl}
                 alt="ASCII terminal portrait of Maithresh Vaddi"
-                width="840"
-                height="875"
+                width="820"
+                height="735"
                 fetchPriority="high"
                 decoding="async"
               />

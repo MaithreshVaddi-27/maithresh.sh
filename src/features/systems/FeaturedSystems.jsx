@@ -7,7 +7,9 @@ import { HStack } from '@astryxdesign/core/HStack'
 import { Icon } from '@astryxdesign/core/Icon'
 import { MetadataList, MetadataListItem } from '@astryxdesign/core/MetadataList'
 import { Token } from '@astryxdesign/core/Token'
+import { BookOpen } from 'lucide-react'
 import { PROJECTS, MORE_PROJECTS } from '../../data/projects'
+import SystemDetailDrawer from './SystemDetailDrawer'
 
 const ARCHIVE_FILTERS = [
   ['all', 'All'],
@@ -27,10 +29,12 @@ function matchesFilter(item, filter) {
 export default function FeaturedSystems() {
   const [showArchive, setShowArchive] = useState(false)
   const [archiveFilter, setArchiveFilter] = useState('all')
+  const [activeIndex, setActiveIndex] = useState(null)
   const [archiveParentRef] = useAutoAnimateReducedMotion({ duration: 220 })
   const [gridParentRef] = useAutoAnimateReducedMotion({ duration: 220 })
 
   const filteredArchive = MORE_PROJECTS.filter((item) => matchesFilter(item, archiveFilter))
+  const selectedProject = activeIndex !== null ? PROJECTS[activeIndex] : null
 
   return (
     <section id="systems" className="mono-section" aria-labelledby="systems-title">
@@ -44,7 +48,8 @@ export default function FeaturedSystems() {
           </span>
         </div>
         <p className="section-subtitle">
-          Solo-built repositories with test suites, documented failure modes, and known caveats.
+          Lead-authored and solo repositories with test suites, documented failure modes, and
+          explicit known limits. Open any system for full architecture notes.
         </p>
 
         <div className="systems-ledger">
@@ -53,13 +58,13 @@ export default function FeaturedSystems() {
               <div className="system-row-inner">
                 <div className="system-top">
                   <div className="system-id-row">
-                      <img
-                        src={project.icon}
-                        alt=""
-                        className="system-icon"
-                        width="38"
-                        height="38"
-                      />
+                    <img
+                      src={project.icon}
+                      alt=""
+                      className="system-icon"
+                      width="38"
+                      height="38"
+                    />
                     <div>
                       <div className="stage-code">
                         SYS-0{index + 1} · {project.tag}
@@ -70,17 +75,28 @@ export default function FeaturedSystems() {
                     </div>
                   </div>
 
-                  <Button
-                    label="Source Repo"
-                    aria-label={`${project.title} source code on GitHub (opens in new tab)`}
-                    variant="secondary"
-                    size="sm"
-                    endContent={<Icon icon="externalLink" size="sm" />}
-                    href={project.href}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                  />
+                  <HStack gap={2} wrap="wrap">
+                    <Button
+                      label="Architecture Notes"
+                      variant="primary"
+                      size="sm"
+                      icon={<Icon icon={BookOpen} size="sm" />}
+                      onClick={() => setActiveIndex(index)}
+                    />
+                    <Button
+                      label="Source Repo"
+                      aria-label={`${project.title} source code on GitHub (opens in new tab)`}
+                      variant="secondary"
+                      size="sm"
+                      endContent={<Icon icon="externalLink" size="sm" />}
+                      href={project.href}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                    />
+                  </HStack>
                 </div>
+
+                <p className="system-summary">{project.summary}</p>
 
                 <MetadataList
                   columns={3}
@@ -93,11 +109,6 @@ export default function FeaturedSystems() {
                     </MetadataListItem>
                   ))}
                 </MetadataList>
-
-                <div className="system-prose">
-                  <p>{project.desc}</p>
-                  <p>{project.highlight}</p>
-                </div>
 
                 <div className="chip-row">
                   {project.stack.map((item, i) => (
@@ -123,7 +134,7 @@ export default function FeaturedSystems() {
               label={showArchive ? 'Collapse Archive' : 'Expand Archive'}
               variant="secondary"
               size="sm"
-              endContent={<Icon icon={showArchive ? 'arrowUp' : 'chevronDown'} size="sm" />}
+              endContent={<Icon icon={showArchive ? 'chevronUp' : 'chevronDown'} size="sm" />}
               onClick={() => setShowArchive((prev) => !prev)}
               aria-expanded={showArchive}
               aria-controls="systems-archive-reveal"
@@ -189,6 +200,12 @@ export default function FeaturedSystems() {
           )}
         </div>
       </div>
+
+      <SystemDetailDrawer
+        project={selectedProject}
+        index={activeIndex ?? 0}
+        onClose={() => setActiveIndex(null)}
+      />
     </section>
   )
 }

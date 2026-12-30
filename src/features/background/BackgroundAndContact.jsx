@@ -10,6 +10,7 @@ import { StatusDot } from '@astryxdesign/core/StatusDot'
 import { Mail, FileText } from 'lucide-react'
 import { CONTACT_LINKS } from '../../data/sections'
 import { RESUME_URL } from '../../data/content.js'
+import { BrandIconForUrl } from '../../components/icons/BrandIcons'
 import EducationLedger from './EducationLedger'
 import SiteFooter from './SiteFooter'
 import contribSnapshot from '../../data/contributions.json'
@@ -302,12 +303,12 @@ export default function BackgroundAndContact() {
                 <dd className="contrib-metric-value tabular-metric">{stats.longestStreak}d</dd>
                 <dd className="contrib-metric-sub">{stats.recent30Total} commits in last 30d</dd>
               </div>
-              <div className="contrib-metric-tile contrib-metric-tile--interactive">
-                <dt className="contrib-metric-label">PEAK DAY</dt>
-                <dd className="contrib-metric-value tabular-metric">
+              <div className="contrib-metric-tile contrib-metric-tile--flush">
+                <dt className="sr-only">Peak day</dt>
+                <dd className="contrib-metric-dd-fill">
                   <button
                     type="button"
-                    className="contrib-peak-button"
+                    className="contrib-metric-tile contrib-metric-tile--button"
                     aria-label={`Peak day: ${stats.peakDay.count} commits on ${formatContributionDate(stats.peakDay.date)}`}
                     onMouseEnter={() => setHoveredDay(stats.peakDay)}
                     onMouseLeave={() => setHoveredDay(null)}
@@ -315,11 +316,12 @@ export default function BackgroundAndContact() {
                     onBlur={() => setHoveredDay(null)}
                     onClick={() => setHoveredDay(stats.peakDay)}
                   >
-                    {stats.peakDay.count}
+                    <span className="contrib-metric-label" aria-hidden="true">PEAK DAY</span>
+                    <span className="contrib-metric-value tabular-metric" aria-hidden="true">{stats.peakDay.count}</span>
+                    <span className="contrib-metric-sub" aria-hidden="true">
+                      {formatContributionDate(stats.peakDay.date)}
+                    </span>
                   </button>
-                </dd>
-                <dd className="contrib-metric-sub">
-                  {formatContributionDate(stats.peakDay.date)}
                 </dd>
               </div>
             </dl>
@@ -437,33 +439,36 @@ export default function BackgroundAndContact() {
                 {grid.firstDate} → {grid.lastDate} · Last active:{' '}
                 {formatContributionDate(stats.lastActiveDay.date)} ({stats.lastActiveDay.count})
               </span>
-              <span className="contrib-legend" role="group" aria-label="Filter by contribution intensity">
-                <span>Less</span>
-                {[0, 1, 2, 3, 4].map((lvl) => (
-                  <button
-                    key={lvl}
-                    type="button"
-                    className={`contrib-legend-swatch${
-                      lockedLevel === lvl ? ' is-locked' : ''
-                    }`}
-                    data-level={lvl}
-                    aria-label={`Highlight intensity ${lvl} (${LEVEL_LABELS[lvl]})`}
-                    aria-pressed={lockedLevel === lvl}
-                    onMouseEnter={() => setHoverLevel(lvl)}
-                    onMouseLeave={() => setHoverLevel(null)}
-                    onFocus={() => setHoverLevel(lvl)}
-                    onBlur={() => setHoverLevel(null)}
-                    onClick={() => setLockedLevel((prev) => (prev === lvl ? null : lvl))}
-                  />
-                ))}
-                <span>More</span>
-              </span>
+              {viewMode !== 'monthly' && (
+                <span className="contrib-legend" role="group" aria-label="Filter by contribution intensity">
+                  <span>Less</span>
+                  {[0, 1, 2, 3, 4].map((lvl) => (
+                    <button
+                      key={lvl}
+                      type="button"
+                      className={`contrib-legend-swatch${
+                        lockedLevel === lvl ? ' is-locked' : ''
+                      }`}
+                      data-level={lvl}
+                      aria-label={`Highlight intensity ${lvl} (${LEVEL_LABELS[lvl]})`}
+                      aria-pressed={lockedLevel === lvl}
+                      onMouseEnter={() => setHoverLevel(lvl)}
+                      onMouseLeave={() => setHoverLevel(null)}
+                      onFocus={() => setHoverLevel(lvl)}
+                      onBlur={() => setHoverLevel(null)}
+                      onClick={() => setLockedLevel((prev) => (prev === lvl ? null : lvl))}
+                    />
+                  ))}
+                  <span>More</span>
+                </span>
+              )}
             </div>
           </div>
 
           <HStack gap={2} wrap="wrap" className="contact-actions">
             {CONTACT_LINKS.map(([href, label], idx) => {
               const isMail = href.startsWith('mailto:')
+              const brandIcon = isMail ? <Icon icon={Mail} size="sm" /> : BrandIconForUrl(href, 15)
               return (
                 <Button
                   key={label}
@@ -471,7 +476,7 @@ export default function BackgroundAndContact() {
                   aria-label={isMail ? undefined : `${label} (opens in new tab)`}
                   variant={idx === 0 ? 'primary' : 'secondary'}
                   size="md"
-                  icon={isMail ? <Icon icon={Mail} size="sm" /> : undefined}
+                  icon={brandIcon}
                   endContent={isMail ? undefined : <Icon icon="externalLink" size="sm" />}
                   href={href}
                   target={isMail ? undefined : '_blank'}

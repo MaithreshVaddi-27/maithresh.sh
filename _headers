@@ -9,9 +9,18 @@
   Cross-Origin-Resource-Policy: same-origin
   Content-Security-Policy: default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; font-src 'self' data:; img-src 'self' data: blob:; connect-src 'self' https://github-contributions-api.jogruber.de; object-src 'none'; frame-ancestors 'none'; base-uri 'self'; form-action 'self' mailto:; upgrade-insecure-requests;
 
-# Vite emits content-hashed files into /assets/* (CSS, JS, images), so they
-# are safe to cache immutably for a year and a deploy only busts the cache for
-# files whose hash actually changed. index.html is left at the Pages default
-# (no-cache) so content edits propagate immediately.
+# Vite emits content-hashed files into /assets/* (CSS, JS, images, fonts).
 /assets/*
   Cache-Control: public, max-age=31536000, immutable
+
+# Unhashed fixed-URL assets under /assets/ must revalidate instead of caching immutably for a year.
+/assets/og-image.jpg
+  ! Cache-Control
+  Cache-Control: public, max-age=3600, stale-while-revalidate=86400
+
+/assets/brand/*
+  ! Cache-Control
+  Cache-Control: public, max-age=86400, stale-while-revalidate=604800
+
+/theme-init.js
+  Cache-Control: public, max-age=3600, stale-while-revalidate=86400
