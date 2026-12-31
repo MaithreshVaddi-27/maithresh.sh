@@ -1,58 +1,56 @@
-# Final Implementation Report — `maithresh.sh`
+# Final Implementation Report — `maithresh.sh` (`v4.2.0`)
 
-**Date:** 2026-12-30  
-**Version:** `4.1.1` (base commit `8723346`, with prior uncommitted `v4.1.1` edits retained and verified)  
-**Primary URL:** `https://maithresh.pages.dev/` · **Mirror:** GitHub Pages `/maithresh.sh/`  
-**Git Status:** Left **unstaged/uncommitted** for owner review (no commits or pushes made).
-
----
-
-## 1. Completed vs. Deferred Recommendations
-
-### Completed (Prior `v4.0.0`/`v4.1.0` + This Pass `v4.1.1`)
-- **All `My-Work/` repo fact-sync items:** `CiteLatch` (`main`, `lead author`, `config_version: "1.39"`, `max_recovery_attempts: 1`, `1,206` backend / `84.51%`, `134` Vitest, `22/27` Ollama & MLX, `6` authors in `CITATION.cff`), `Open Skillbook` `v1.9.0` (`68` skills, `62` stdlib Python helpers, `219` playbooks, `85` rubrics, `177` triggers, `21` fixtures, `177` unit tests, `skills.sh` stale caveat), `CareerOS-Pro` (`261` collected pytest cases / `218` `def test_`, `human_review` HTTP caveat, `FIRECRAWL_API_KEY` verified), `Agentic DocuChat` (`102` tests / `5` modules), `Resume Crew` (`52` pytest / `8` modules, `GRADIO_SHARE=true` authenticated tunnel, `ngrok` removed), `SignatureSense` (scoped React/Vite frontend contribution), and `Ai-Workflow-Automations` (`10` n8n + `2` Make.com + `1` Automation Anywhere = `13`).
-- **Project & Workbench reordering:** Reordered Featured Systems by engineering depth, test coverage, and recency (`CiteLatch` → `CareerOS-Pro` → `Open Skillbook` → `Agentic DocuChat` → `Resume Crew`), and aligned `ArchitectureWorkbench` tab order (`CiteLatch` → `CareerOS-Pro` → `DocuChat` → `Resume Crew`). Synced `index.html` JSON-LD, `llms.txt`, and `README.md`.
-- **Certifications & Workshops enriched directly from `My-Work/`:**
-  - `NxtWave` (`Building LLM Applications.pdf`, `Generative AI Roadmap.pdf`): Transformers/attention, hybrid RAG (`Chroma`, `Pinecone`, `Weaviate`), `LCEL`/`LangGraph`/`CrewAI`, context engineering & memory, `MCP`, local Ollama/LM Studio, LoRA/RLHF basics, Gradio/Streamlit, Python/Adv. JS/DSA/MySQL/SQLite.
-  - `Outskill` (`Generative AI Mastermind — Cohort C144`): AI foundations, Custom GPTs, Claude Artifacts, Vibe Coding web prototypes, AI image & video generation.
-  - `AI 2.0 Mega Workshop` (`Ai-2.0_Workshop.pdf`, `POCKETVERSE-Pitch-Deck.pdf`, `Budget-Quest.pdf`), `StudyComrade Data Analytics` (`Amazon_DA_StudyComrade-Workshop.ipynb`, 23-cell Colab EDA), and `Figma UX Design Workshop` (`OLA_try.pdf`).
-- **OS-aware Command Palette (`⌘K` / `Ctrl+K`) & Icons:** Added `src/utils/platform.js` (Apple → `⌘K`, Windows/Linux/other → `Ctrl+K`, matching Astryx `useHotkeys('mod+k')`); kept crisp Lucide/GitHub icons on every row in `PortfolioCommandPalette.jsx` plus external-link indicators; fixed `window.open` to run synchronously to preserve user-gesture tokens (preventing popup blockers).
-- **Drawer & Telemetry Polish:** Separated `isOpen` from `activeIndex` in `FeaturedSystems.jsx` / `SystemDetailDrawer.jsx` so exit animation retains content instead of nulling it; added top-right close `IconButton`; added `@media (pointer: coarse)` `44 px` height floor for `SegmentedControl` `[role="radio"]` items; reset heatmap `lockedLevel`/`hoverLevel` when switching to `Monthly`; clarified rolling-window sublabel (`368d rolling window` + `YYYY-MM → YYYY-MM`).
-- **Build, Subpath, Assets & Security:** Verified Vite 8 / Rolldown `codeSplitting.groups` isolates `icons-*.js` (`14.6 KB` / `5.5 KB gz`, **zero** React runtime leak), virtual-emptied unused `Figtree` (`theme-neutral/fonts.css`), verified external `paper-grain.svg` (zero `data:` URIs), fixed `resume/Resume.pdf` permissions (`0600` → `0644`), strengthened `tests/verify.js` (manifest icons, `Resume.pdf` mode, `icons` chunk leak, `Newsreader` preloads, `platform.js`/`scrollToSection.js`).
-- **Privacy & Repository Hygiene:** Untracked `docs/portrait-concepts/` via `git rm --cached -r` (files preserved on disk), ignored both `docs/portrait-concepts/` and `docs/proffesional-passport-size-pic.png` in `.gitignore`, redacted literal phone digits from working-tree audit reports (`01-`, `03-`), deleted 5 local `.DS_Store` files, fixed `og:image:alt`, synced `package.json` / `design-system/*` to `4.1.1`, fixed `docs/free-deploy-options.md` `_headers` rule count (`2` → `5`), cleaned `.github/workflows/refresh-contrib.yml` stale comment, and updated `docs/README.md`.
-
-### Deferred / Excluded (Intentional)
-- **`Kubai Icons`:** Skipped as core UI library (source-available license nuance + playful hover animations clash with monograph tone).
-- **`GSAP`, `Anime.js`, `Motion`, `Iconify`, splash loaders:** Skipped (CSS + View Transitions + Scroll-Driven + `@formkit/auto-animate` + Astryx `Skeleton`/`Spinner`/`StatusDot` cover all needs).
-- **`resume/Resume.pdf` content edits:** Owner-manual (no `.tex` source in repo).
-- **Hero portrait swap:** Existing reduced-motion-safe `terminal-portrait.svg` retained pending owner selection / AI generation from `docs/portrait-concepts/AI_IMAGE_PROMPTS.md`.
-- **Git history rewrite:** Not performed; phone digits were redacted only in the working tree.
+**Date:** 2026-12-31
+**Version:** `4.2.0` (built on `main` commit `01c90c6`; working tree intentionally **unstaged/uncommitted** pending owner review)
+**Primary URL:** `https://maithresh.pages.dev/` · **Mirror:** GitHub Pages `/maithresh.sh/`
 
 ---
 
-## 2. Files Added, Modified & Removed
+## 1. Completed in Final Comprehensive Pass (`v4.2.0`)
 
-### Added
-- `src/utils/platform.js` — OS-aware `⌘K` / `Ctrl+K` shortcut helper.
-- `src/utils/scrollToSection.js` — Shared lazy-section prefetch + scroll + focus helper *(prior uncommitted `v4.1.1` edit retained)*.
-- `docs/final-phase-audit-2026-12-30/FINAL-IMPLEMENTATION-REPORT.md`
-- `docs/final-phase-audit-2026-12-30/FINAL-VERIFICATION.md`
-- `docs/final-phase-audit-2026-12-30/REMAINING-ISSUES.md`
+### A. Project Reorder & `My-Work` Source-of-Truth Sync
+- **Moved `CareerOS-Pro` immediately after `Resume Crew` everywhere** while preserving relative order of every other project:
+  - **Featured Systems (`src/data/projects.jsx`, `PortfolioCommandPalette.jsx`):** `SYS-01 CiteLatch` → `SYS-02 Open Skillbook` → `SYS-03 Agentic DocuChat` → `SYS-04 Resume Crew` → `SYS-05 CareerOS-Pro`
+  - **Architecture Workbench (`src/data/workbench.jsx`):** `01 CiteLatch` → `02 DocuChat` → `03 Resume Crew` → `04 CareerOS-Pro`
+  - **Discovery & docs synced:** `index.html` JSON-LD `description`, `llms.txt`, `.well-known/ard.json`, `README.md`, `CHANGELOG.md`.
+- **Re-verified every project against `My-Work/Github-repo's/`** (commits, READMEs, `requirements.txt`, `pyproject.toml`, `frontend/package.json`, test counts, workflow dirs):
+  - `CiteLatch` (`cb29013`): Verified `v1.39` `22/27` Ollama `granite4.2:3b` (`0.7632` on `19/19`, `15.1 s` p50) & MLX `Llama-3.2-3B-Instruct-4bit` (`1.0000` on `16/19`, `10.1 s` p50), `SmolLM3-3B` `20/27` (`1.0000` on `2/19`, 7 literal `[Segment N]`), `971` `def test_` (README cites `1,206` collected / `84.51%` + `134` Vitest).
+  - `Open Skillbook` (`c991cf5`, `v1.9.0`): Verified `68` skills, `62` stdlib helpers, `219` playbooks, `85` rubrics, `177` trigger queries, `21` fixtures, `177` `def test_` across 27 files, `skills.sh` stale caveat.
+  - `Agentic DocuChat` (`df21685`): Verified `v3.2.1`, `102` `def test_` across 5 files.
+  - `Resume Crew` (`b1998a8`): Verified `v1.4.0`, `9` exported artifacts, `52` `def test_` across 8 files, `GRADIO_SHARE=true` authenticated tunnel, `ngrok` removed.
+  - `CareerOS-Pro` (`ff65524`): Verified `218` `def test_` / `261`-test suite (`requirements.txt:6`), `React 19.2.8` + `Vite 8.2.0` + `Framer Motion 13.1.0`, `FIRECRAWL_API_KEY` verification endpoint (`/jobs/{job_id}/verify`), and `human_review` HTTP API caveat.
+  - `Ai-Workflow-Automations` (`f080ce9`): Verified `10` n8n + `2` Make.com + `1` Automation Anywhere = `13`.
+  - `MCP_*` archive agents: Verified Tavily/JSearch (`SkillMap`), Firecrawl (`SalaryInsights`), Tavily/YouTube (`CourseFinder`), draft-only Gmail (`Email Inbox Summarizer`), Composio + Gemini + LangGraph across all 4.
+  - `Home Credit LAP Voice Agent` (`a625b77`): Verified `₹75 lakh`, 7-item checklist, 4 hard stops, scenario transcripts.
+  - `AI-Game-Dev-Crew` (`edfdfa7`): Verified CrewAI + `pygbag` + `ngrok`.
+  - `F5-tts-podcast-generator` (`551ce67`): Verified notebook-first F5-TTS workflow.
+  - **`CrimeSleuth` (`4f402b8`) corrected:** `My-Work` contains `openai/clip-vit-base-patch16` (`analyze_image.py`) + `yolov8n.pt` + Gemini (no `.pth` classifier or Colab notebook committed). Updated `src/data/sections.jsx` to accurately describe committed code and disclose the resume's `.pth` discrepancy honestly.
+  - `SignatureSense` (`7b74fb0`): Confirmed scoped React + Vite + Axios frontend contribution, `0` committed tests.
 
-### Modified (This Pass + Retained Uncommitted `v4.1.1`)
-- App / Components: `src/components/layout/Navbar.jsx`, `src/components/common/PortfolioCommandPalette.jsx`, `src/features/systems/FeaturedSystems.jsx`, `src/features/systems/SystemDetailDrawer.jsx`, `src/features/background/BackgroundAndContact.jsx`
-- Data: `src/data/projects.jsx`, `src/data/workbench.jsx`, `src/data/sections.jsx`
-- Styles: `src/styles/monograph.css`, `src/styles/tokens.css`
-- Config / Meta / Tests: `.gitignore`, `package.json`, `index.html`, `llms.txt`, `.well-known/ard.json`, `vite.config.js`, `tests/verify.js`, `.github/workflows/refresh-contrib.yml`
-- Permissions only: `resume/Resume.pdf` (`0600` → `0644`, binary content unchanged)
-- Docs: `README.md`, `CHANGELOG.md`, `design-system/README.md`, `design-system/tokens.json`, `docs/README.md`, `docs/free-deploy-options.md`, `docs/final-phase-audit-2026-12-30/01-repository-and-ui-audit.md` (phone redacted), `docs/final-phase-audit-2026-12-30/03-my-work-source-of-truth.md` (phone redacted)
+### B. Astryx-Primary Design System, Dark Preservation & Warm Archival Light Mode
+- Overrode `theme-neutral` cold-gray leaks in `src/theme/monographTheme.js` (`--color-neutral`, `--color-background-gray`, `--color-text-gray`, `--color-background-popover`, `--color-overlay*`, `--color-shadow`, `--color-skeleton`, `syntax`, `button['variant:secondary']`, `segmented-control-item`, `--font-size-xs: 0.75rem`).
+- Replaced lossy `color-mix()` bridge tokens in `src/styles/tokens.css` with explicit `light-dark()` pairs (`--inset: #ede7dc`, `--ink-body: #38342e` Light / `#b8bfcc` Dark, pure Cobalt heatmap `#e6dfd2 → #193680` Light / `#232b3d → #60a5fa` Dark).
+- Framed `terminal-portrait.svg` in an intentional `#11141b` obsidian terminal bezel in both modes (clean print inversion retained).
+- Added 9 dual-mode inline React SVG marks (`src/components/icons/ProjectMarks.jsx`), keeping original `assets/project-icons/*.svg` safely on disk while eliminating 9 duplicate emitted SVGs from `dist/assets/`.
+- Refined Lucide icon stroke widths (`1.75` small / `1.6` regular) to match weight `400` Inter/Newsreader.
 
-### Untracked / Removed
-- **Untracked from Git index (kept safely on disk):** `docs/portrait-concepts/` (`01`–`05` SVGs, `README.md`, `index.html`; `06-ascii-editorial-mono.svg`, `AI_IMAGE_PROMPTS.md`, and `docs/proffesional-passport-size-pic.png` now gitignored).
-- **Removed locally:** 5 `.DS_Store` files (`.DS_Store`, `docs/.DS_Store`, `src/.DS_Store`, `src/components/.DS_Store`, `src/features/.DS_Store`) and gitignored `.playwright-mcp/` scratch folder.
+### C. Typography, Layout, Motion, Accessibility & Deep Cleanup
+- Eliminated all `175` HTML text nodes `< 12px` (`0` remain), forced `16px` mobile `CommandPalette` input, fixed `.stack-note` specificity (`14px → 13px`), added `box-decoration-break: clone` on inline `code`, raised section-rule descender clearance (`bottom: -14px`, `margin-top: 24px`).
+- Toned 5 stacked solid primary `Architecture Notes` buttons down to quiet bordered `secondary` controls with cobalt hover/focus edge; grouped `Copy email` directly beside primary email CTA; removed duplicate Drawer `Close` button.
+- Added synchronous transition suppression on manual/OS theme swaps (`src/utils/useThemeMode.js`), unified motion timing aliases onto Astryx motion tokens, wrapped all `:hover` rules in `@media (hover: hover)`, scoped `0.96` `:active` scale (`:not(:disabled)`), added `scroll-padding-block-start: 84px`, and added `overscroll-behavior: contain` on `dialog.astryx-dialog`.
+- Updated `ArchitectureWorkbench.jsx` with stacked header, semantic active simulation button tones (amber/red/cobalt), and progressive SVG `<linearGradient gradientUnits="userSpaceOnUse">` conduit.
+- Fixed LightningCSS dropping unprefixed `backdrop-filter: blur(16px)` on `.site-header` by ordering `-webkit-backdrop-filter` first.
+- Removed deprecated `browsing-topics=()` from `_headers` (`1` → `0` console warnings).
+- Removed dead `import.meta.glob` / `mark()` / `icon:` in `projects.jsx`, unused `.system-icon` / `.archive-icon` rules in `monograph.css`, and unused `--media-icon-plate` token in `tokens.css`.
+- Synced `package.json`, `design-system/tokens.json`, `design-system/README.md`, `README.md`, and `CHANGELOG.md` to `v4.2.0`.
+
+### D. Icon Library Evaluation Summary
+Evaluated all 7 requested libraries: **Lucide (`1.81.0`, ISC — SELECTED primary)**, **Simple Icons (CC0 inline monochrome SVGs — SELECTED brand marks)**, **ProjectMarks (custom inline dual-mode SVGs — SELECTED 9 project badges)**; **skipped** Bootstrap Icons (`v1.13.2`, MIT, ~2,080 icons — redundant, heavier glyph aesthetic), Kubai Icons (source-available non-OSI core license + playful animated tone clash), Phosphor (MIT — strong alternative, unnecessary swap), Tabler (MIT, ~6,000+ — overkill/optical drift), Heroicons (MIT, ~320 — lacks AI/workflow glyphs), Iconoir (MIT — no gain over Lucide).
 
 ---
 
-## 3. Dependency Changes
+## 2. Files Added & Modified
 
-**None.** Zero packages added, removed, or upgraded (`react@19.3.0`, `vite@8.4.2`, `@astryxdesign/core@0.7.17`, `@astryxdesign/theme-neutral@0.7.17`, `@formkit/auto-animate@0.11.0`, `lucide-react@1.81.0`, `oxlint@1.86.0`, `wrangler@4.173.0`).
+- **Added:** `src/components/icons/ProjectMarks.jsx`
+- **Modified:** `package.json`, `_headers`, `index.html`, `llms.txt`, `.well-known/ard.json`, `public/theme-init.js`, `src/theme/monographTheme.js`, `src/styles/tokens.css`, `src/styles/monograph.css`, `src/utils/useThemeMode.js`, `src/data/projects.jsx`, `src/data/workbench.jsx`, `src/data/sections.jsx`, `src/features/systems/FeaturedSystems.jsx`, `src/features/systems/SystemDetailDrawer.jsx`, `src/features/architecture/ArchitectureWorkbench.jsx`, `src/features/background/BackgroundAndContact.jsx`, `design-system/tokens.json`, `design-system/README.md`, `README.md`, `CHANGELOG.md`, `docs/final-phase-audit-2026-12-30/{FINAL-IMPLEMENTATION-REPORT,FINAL-VERIFICATION,REMAINING-ISSUES}.md`
+- **Dependencies changed:** **None.**

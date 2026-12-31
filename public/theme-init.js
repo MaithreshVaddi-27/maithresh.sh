@@ -17,6 +17,6 @@
   root.style.colorScheme = mode;
   var meta = document.querySelector('meta[name="theme-color"]');
   if (meta) {
-    meta.setAttribute('content', mode === 'light' ? '#f8f6f1' : '#0b0d11');
+    meta.setAttribute('content', mode === 'light' ? '#f7f4ee' : '#0b0d11');
   }
 })();

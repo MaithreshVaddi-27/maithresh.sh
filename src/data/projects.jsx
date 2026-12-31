@@ -1,17 +1,8 @@
-// Project marks are imported so Vite rebases them for both / and /maithresh.sh/.
-const projectIcons = import.meta.glob('../../assets/project-icons/*.svg', {
-  eager: true,
-  query: '?url',
-  import: 'default',
-})
-const mark = (name) => projectIcons[`../../assets/project-icons/${name}.svg`]
-
 export const MORE_PROJECTS = [
   {
     id: 'mcp-suite',
     tag: 'solo · MCP · CLI agents',
     title: 'MCP Agents Suite — SkillMap, SalaryInsights & more',
-    icon: mark('mcp-suite'),
     href: 'https://github.com/MaithreshVaddi-27/MCP_SkillMap_Agent',
     body: 'Four multi-turn CLI agents on LangChain, LangGraph checkpointing, and Composio MCP: SkillMap (Tavily + JSearch), SalaryInsights (Firecrawl), CourseFinder (Tavily + YouTube), and a draft-only Gmail inbox summarizer. Each repo documents its runtime boundaries and pinned MCP dependencies.',
     stack: ['LangChain · LangGraph', 'Composio MCP', 'Gemini', 'Tavily · JSearch · Firecrawl'],
@@ -20,7 +11,6 @@ export const MORE_PROJECTS = [
     id: 'home-credit-lap',
     tag: 'solo · Retell AI · voice agent',
     title: 'Home Credit LAP Voice Agent',
-    icon: mark('home-credit-lap-voice-agent'),
     href: 'https://github.com/MaithreshVaddi-27/home-credit-lap-voice-agent',
     body: 'Bilingual Hindi/English Retell AI phone agent that screens pre-approved LAP offers up to ₹75 lakh across a 7-item checklist and 4 hard stops, with 7 documented test scenarios and raw transcripts. Final credit decisions stay with humans.',
     stack: ['Retell AI', 'Prompt engineering', 'RAG context'],
@@ -29,7 +19,6 @@ export const MORE_PROJECTS = [
     id: 'ai-game-dev-crew',
     tag: 'solo · CrewAI · Pygame WASM',
     title: 'AI Game Development Crew',
-    icon: mark('ai-game-dev-crew'),
     href: 'https://github.com/MaithreshVaddi-27/AI-Game-Dev-Crew',
     body: 'Game Designer → Senior Python Developer → QA Reviewer turns a one-line idea into a playable 2D Pygame game, compiled to WebAssembly with pygbag (--ume_block 0 + template patch) and shared over ngrok. Auto-strips unterminated markdown code fences.',
     stack: ['CrewAI', 'Gemini', 'Pygame', 'pygbag', 'Serper'],
@@ -38,19 +27,18 @@ export const MORE_PROJECTS = [
     id: 'f5-tts-podcast',
     tag: 'solo · Kaggle GPU · speech',
     title: 'F5-TTS Podcast Generator',
-    icon: mark('f5-tts-podcast-generator'),
     href: 'https://github.com/MaithreshVaddi-27/F5-tts-podcast-generator',
     body: 'Reproducible six-step Kaggle T4 notebook for F5-TTS voice cloning with four reference emotion samples (normal, sad, anger, surprise), pinned PyTorch and Transformers versions, and a Gradio UI.',
     stack: ['F5-TTS', 'Kaggle', 'PyTorch', 'Gradio'],
   },
 ]
 
+// Ordered: CiteLatch → Open Skillbook → Agentic DocuChat → Resume Crew → CareerOS-Pro
 export const PROJECTS = [
   {
     id: 'citelatch',
     tag: 'lead author · verification · local-first',
     title: 'CiteLatch — Claim-Level Verification & Selective Abstention',
-    icon: mark('citelatch'),
     href: 'https://github.com/MaithreshVaddi-27/Citelatch',
     summary:
       'Local-first 8-stage RAG that decomposes answers into atomic claims, verifies each via NLI + SHA-256/temporal audits, retries once by default, and abstains instead of guessing.',
@@ -93,50 +81,9 @@ export const PROJECTS = [
     ],
   },
   {
-    id: 'careeros-pro',
-    tag: 'solo · job intelligence · deterministic',
-    title: 'CareerOS-Pro — Deterministic Job Intelligence',
-    icon: mark('careeros-pro'),
-    href: 'https://github.com/MaithreshVaddi-27/CareerOS-Pro',
-    summary:
-      'Self-hosted aggregator across five job APIs plus live career-page scraping. Pure Python handles normalization, deduplication, and eligibility gates; LLMs only explain approved matches.',
-    desc: (
-      <>
-        The same role appears on six boards under different titles and dates. CareerOS-Pro
-        aggregates five job APIs (JSearch, Adzuna, Remotive, RemoteOK, Arbeitnow) plus employer
-        career pages, then normalizes, deduplicates (exact{' '}
-        <code>url_hash</code>, then <code>content_hash</code>), and filters — all in pure Python,
-        with missing fields kept as <code>unknown</code> instead of guessed.
-      </>
-    ),
-    highlight: (
-      <>
-        Eligibility stays hard rules in code; the LLM never overrides them. Rule-approved matches
-        enter a LangGraph workflow where Gemini explains fit quoting the posting on{' '}
-        <code>/jobs/match</code>. FastAPI, SQLAlchemy, MySQL, Qdrant, React 19 —{' '}
-        <b>261 collected pytest cases</b> across 17 suites (218 <code>def test_</code> functions).
-      </>
-    ),
-    caveat:
-      'The LangGraph state machine defines a human_review interrupt, but the HTTP API does not yet expose an approval/resume workflow; treat match results as recommendations. Rate limiter and health registry are per-process in-memory.',
-    metrics: [
-      ['6 sources', '5 job APIs + live URL scraper'],
-      ['261 cases', '17 pytest suites · ruff CI'],
-      ['0 LLM parse', 'hard rules stay pure Python'],
-    ],
-    stack: [
-      'FastAPI · Python 3.12 · SQLAlchemy',
-      'React 19 · Vite 8 · Framer Motion',
-      'MySQL · Qdrant',
-      'LangGraph · Gemini',
-      'pytest · Ruff · oxlint',
-    ],
-  },
-  {
     id: 'open-skillbook',
     tag: 'solo · agent skills · Python stdlib',
     title: 'Open Skillbook — Agent Skills with Auditors',
-    icon: mark('open-skillbook'),
     href: 'https://github.com/MaithreshVaddi-27/open-skillbook',
     summary:
       'Portable v1.9.0 catalog of 68 engineering Agent Skills backed by 62 zero-dependency Python 3.10+ stdlib verification helpers, 219 playbooks, and 21 verifier-backed fixtures.',
@@ -170,7 +117,6 @@ export const PROJECTS = [
     id: 'docuchat',
     tag: 'solo · grounding · local inference',
     title: 'Agentic DocuChat — Local LLM RAG + MCP Tools',
-    icon: mark('docuchat'),
     href: 'https://github.com/MaithreshVaddi-27/MCP_Agentic_DocuChat',
     summary:
       'Offline PDF Q&A over Ollama, llama.cpp, MLX, or optional Gemini. One MMR retrieval pass feeds both the answer and page-level Sources panel, with a citation repair pass.',
@@ -210,7 +156,6 @@ export const PROJECTS = [
     id: 'resume-crew',
     tag: 'solo · evidence · match reports',
     title: 'Resume Crew — Evidence-Backed Match Reports',
-    icon: mark('resume-crew'),
     href: 'https://github.com/MaithreshVaddi-27/Resume_Crew',
     summary:
       'Deterministic whole-term keyword scoring plus CrewAI gap analysis that refuses to fabricate skills. Exports 9 local artifacts per run with telemetry disabled for PII safety.',
@@ -243,6 +188,45 @@ export const PROJECTS = [
       'Gradio · CLI',
       'pypdf · python-docx · fpdf2',
       'Docker · pytest',
+    ],
+  },
+  {
+    id: 'careeros-pro',
+    tag: 'solo · job intelligence · deterministic',
+    title: 'CareerOS-Pro — Deterministic Job Intelligence',
+    href: 'https://github.com/MaithreshVaddi-27/CareerOS-Pro',
+    summary:
+      'Self-hosted aggregator across five job APIs plus live career-page scraping. Pure Python handles normalization, deduplication, and eligibility gates; LLMs only explain approved matches.',
+    desc: (
+      <>
+        The same role appears on six boards under different titles and dates. CareerOS-Pro
+        aggregates five job APIs (JSearch, Adzuna, Remotive, RemoteOK, Arbeitnow) plus employer
+        career pages, then normalizes, deduplicates (exact{' '}
+        <code>url_hash</code>, then <code>content_hash</code>), and filters — all in pure Python,
+        with missing fields kept as <code>unknown</code> instead of guessed.
+      </>
+    ),
+    highlight: (
+      <>
+        Eligibility stays hard rules in code; the LLM never overrides them. Rule-approved matches
+        enter a LangGraph workflow where Gemini explains fit quoting the posting on{' '}
+        <code>/jobs/match</code>. FastAPI, SQLAlchemy, MySQL, Qdrant, React 19 —{' '}
+        <b>261 collected pytest cases</b> across 17 suites (218 <code>def test_</code> functions).
+      </>
+    ),
+    caveat:
+      'The LangGraph state machine defines a human_review interrupt, but the HTTP API does not yet expose an approval/resume workflow; treat match results as recommendations. Rate limiter and health registry are per-process in-memory.',
+    metrics: [
+      ['6 sources', '5 job APIs + live URL scraper'],
+      ['261 cases', '17 pytest suites · ruff CI'],
+      ['0 LLM parse', 'hard rules stay pure Python'],
+    ],
+    stack: [
+      'FastAPI · Python 3.12 · SQLAlchemy',
+      'React 19 · Vite 8 · Framer Motion',
+      'MySQL · Qdrant',
+      'LangGraph · Gemini',
+      'pytest · Ruff · oxlint',
     ],
   },
 ]

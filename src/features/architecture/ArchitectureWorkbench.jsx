@@ -78,7 +78,7 @@ export default function ArchitectureWorkbench() {
             role="tabpanel"
             aria-label={pane.name}
           >
-            <HStack justify="between" align="center" wrap="wrap" gap={2}>
+            <div className="workbench-head-row">
               <div>
                 <div className="stage-code">{pane.sub}</div>
                 <div className="workbench-heading">
@@ -88,18 +88,30 @@ export default function ArchitectureWorkbench() {
                 </div>
               </div>
 
-              <HStack gap={2} wrap="wrap">
-                {pane.sims.map(([modeKey, label]) => (
-                  <Button
-                    key={modeKey}
-                    label={label}
-                    variant={simMode === modeKey ? 'primary' : 'secondary'}
-                    size="sm"
-                    icon={<Icon icon={Play} size="sm" />}
-                    aria-pressed={simMode === modeKey}
-                    onClick={() => setSimMode((prev) => (prev === modeKey ? null : modeKey))}
-                  />
-                ))}
+              <HStack gap={2} wrap="wrap" className="workbench-actions">
+                {pane.sims.map(([modeKey, label]) => {
+                  const isActive = simMode === modeKey
+                  const btnTone = pane.outcomes[modeKey]?.tone
+                  const toneClass = isActive
+                    ? btnTone === 'danger'
+                      ? ' sim-btn--active-danger'
+                      : btnTone === 'warn'
+                        ? ' sim-btn--active-warn'
+                        : ' sim-btn--active-ok'
+                    : ''
+                  return (
+                    <Button
+                      key={modeKey}
+                      label={label}
+                      variant={isActive && btnTone !== 'warn' && btnTone !== 'danger' ? 'primary' : 'secondary'}
+                      size="sm"
+                      className={`sim-btn${toneClass}`}
+                      icon={<Icon icon={Play} size="sm" />}
+                      aria-pressed={isActive}
+                      onClick={() => setSimMode((prev) => (prev === modeKey ? null : modeKey))}
+                    />
+                  )
+                })}
                 {pane.sampleTrace && (
                   <Button
                     label={showTrace ? 'Hide Trace JSON' : 'Sample Trace JSON'}
@@ -124,16 +136,51 @@ export default function ArchitectureWorkbench() {
                   />
                 )}
               </HStack>
-            </HStack>
+            </div>
 
             <div className="signal-conduit" aria-hidden="true">
               <svg className="signal-svg" viewBox="0 0 1000 18" preserveAspectRatio="none">
+                <defs>
+                  <linearGradient
+                    id={`conduit-grad-${pane.id}`}
+                    gradientUnits="userSpaceOnUse"
+                    x1="12"
+                    y1="9"
+                    x2="988"
+                    y2="9"
+                  >
+                    <stop offset="0%" stopColor="var(--cobalt-400)" />
+                    <stop
+                      offset={pane.step2Tone(simMode) === 'warn' ? '56%' : '76%'}
+                      stopColor="var(--cobalt-400)"
+                    />
+                    <stop
+                      offset={pane.step2Tone(simMode) === 'warn' ? '64%' : '86%'}
+                      stopColor={
+                        isDanger
+                          ? 'var(--semantic-error)'
+                          : isWarn
+                            ? 'var(--semantic-warning)'
+                            : 'var(--cobalt-400)'
+                      }
+                    />
+                    <stop
+                      offset="100%"
+                      stopColor={
+                        isDanger
+                          ? 'var(--semantic-error)'
+                          : isWarn
+                            ? 'var(--semantic-warning)'
+                            : 'var(--cobalt-400)'
+                      }
+                    />
+                  </linearGradient>
+                </defs>
                 <path className="signal-track" d="M 12 9 L 988 9" />
                 <path
                   key={`${pane.id}-${simMode || 'idle'}`}
-                  className={`signal-pulse${simMode ? ' is-tracing' : ''}${
-                    isWarn ? ' is-warn' : isDanger ? ' is-danger' : ''
-                  }`}
+                  className={`signal-pulse${simMode ? ' is-tracing' : ''}`}
+                  style={simMode ? { stroke: `url(#conduit-grad-${pane.id})` } : undefined}
                   d="M 12 9 L 988 9"
                 />
               </svg>

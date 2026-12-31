@@ -11,6 +11,21 @@ All notable changes to `maithresh.sh` are documented here. Format follows
 - **Critical bundle & DOM optimization:** Lazy-loaded `PortfolioCommandPalette` via `src/utils/sectionLoaders.js` (with `Save-Data`/2G-guarded idle and hover/focus prefetch), removing `CommandPalette` + `PROJECTS` data + extra Lucide icons from the initial `index-*.js` chunk; replaced ~368 nested SVG `<title>` nodes in the contribution heatmap with a single dynamic SVG `<title>` (~17% fewer total DOM nodes).
 - **Runtime, UI & metadata polish:** Scoped `Navbar.jsx`'s `MutationObserver` to direct `#main` children (removing `subtree: true` thrashing on micro-interactions), aligned `PortfolioCommandPalette` row descriptions to the right edge (`.cmd-palette-row`), added `twitter:image:alt` to `index.html`, and updated `docs/SYSTEMS_AUDIT_AND_UPGRADES.md` status pointer.
 
+## [4.2.0] — 2026-12-31
+
+### Changed
+
+- **Warm Archival Light Mode & Astryx-first theming (`monographTheme.js`, `tokens.css`, `useThemeMode.js`, `theme-init.js`):** Replaced `theme-neutral` cold-gray leaks (`--color-neutral`, `--color-background-gray`, `--color-background-popover`, `--color-overlay*`, `--color-shadow`, `--color-skeleton`, `syntax`, `button['variant:secondary']`, `segmented-control-item`) with a cohesive Warm Archival Paper palette (`#f7f4ee` canvas, `#fffdf9` surface + subtle paper elevation, `#ede7dc` recessed inset, `#181614` / `#38342e` / `#575046` / `#635b50` warm inks, `#1d4ed8` / `#1a44bf` cobalt, pure cobalt heatmap ramp `#e6dfd2` → `#193680`). Preserved Dark mode and restored calm `#b8bfcc` body prose. Added explicit `light-dark()` bridge pairs and synchronous transition suppression on theme toggle/OS change.
+- **Project ordering & `My-Work` source-of-truth sync (`projects.jsx`, `workbench.jsx`, `sections.jsx`, `index.html`, `llms.txt`, `.well-known/ard.json`, `README.md`):** Moved `CareerOS-Pro` immediately after `Resume Crew` everywhere (`CiteLatch → Open Skillbook → Agentic DocuChat → Resume Crew → CareerOS-Pro`; Workbench: `CiteLatch → DocuChat → Resume Crew → CareerOS-Pro`). Aligned `CrimeSleuth` scope with committed `My-Work` code (`openai/clip-vit-base-patch16` + `yolov8n.pt` + Gemini, noting the resume's uncommitted Colab `.pth` caveat).
+- **Dual-mode marks, typography & interaction polish (`ProjectMarks.jsx`, `FeaturedSystems.jsx`, `ArchitectureWorkbench.jsx`, `SystemDetailDrawer.jsx`, `BackgroundAndContact.jsx`, `monograph.css`):** Replaced dark-only `<img>` tiles with 9 dual-mode inline React SVG marks (keeping `assets/project-icons/*.svg` on disk; stopped emitting 9 duplicate unused SVGs into `dist/assets/`). Kept `terminal-portrait.svg` in an intentional `#11141b` obsidian bezel in both modes. Enforced `>= 12px` UI floor (`--font-size-xs: 0.75rem`, `0` HTML nodes `< 12px`), `16px` mobile CommandPalette input, `box-decoration-break: clone` inline `code`, `.stack-note` specificity (`13px`), generous section-rule descender spacing, quiet `secondary` row CTAs, adjacent `Copy email`, removed duplicate Drawer `Close` button, wrapped all `:hover` rules in `@media (hover: hover)`, scoped `0.96` `:active` scale, added `scroll-padding-block-start: 84px`, `overscroll-behavior: contain` on `dialog.astryx-dialog`, semantic active sim buttons, and progressive cobalt→amber/red SVG gradient conduits.
+
+### Fixed
+
+- Fixed zero-height horizontal SVG conduit `<linearGradient>` visibility by setting `gradientUnits="userSpaceOnUse" x1="12" y1="9" x2="988" y2="9"` (`ArchitectureWorkbench.jsx`).
+- Fixed LightningCSS dropping unprefixed `backdrop-filter: blur(16px)` on `.site-header` by placing `-webkit-backdrop-filter` before `backdrop-filter` (`monograph.css`).
+- Removed deprecated `browsing-topics=()` from `_headers` (`Permissions-Policy` console warnings: `1` → `0`).
+- Removed dead `import.meta.glob` in `projects.jsx`, unused `.system-icon` / `.archive-icon` rules in `monograph.css`, and unused `--media-icon-plate` token in `tokens.css`.
+
 ## [4.1.1] — 2026-12-30
 
 ### Fixed

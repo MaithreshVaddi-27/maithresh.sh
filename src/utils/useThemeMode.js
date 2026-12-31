@@ -24,8 +24,28 @@ function applyModeToDom(mode) {
   root.style.colorScheme = mode
   const meta = document.querySelector('meta[name="theme-color"]')
   if (meta) {
-    meta.setAttribute('content', mode === 'light' ? '#f8f6f1' : '#0b0d11')
+    meta.setAttribute('content', mode === 'light' ? '#f7f4ee' : '#0b0d11')
   }
+}
+
+/**
+ * Suppress every CSS transition for the single frame of a theme swap so colors
+ * snap together cleanly instead of smearing across staggered durations.
+ */
+function withSuppressedTransitions(run) {
+  if (typeof document === 'undefined') {
+    run()
+    return
+  }
+  const style = document.createElement('style')
+  style.append(document.createTextNode('*,*::before,*::after{transition:none !important}'))
+  document.head.append(style)
+  run()
+  // Force synchronous style flush so the new theme resolves under the override.
+  void document.body?.offsetHeight
+  window.requestAnimationFrame(() => {
+    window.requestAnimationFrame(() => style.remove())
+  })
 }
 
 /**
@@ -50,7 +70,11 @@ export function useThemeMode() {
     const mq = window.matchMedia('(prefers-color-scheme: light)')
     const onChange = (e) => {
       if (getSavedMode() === null) {
-        setModeState(e.matches ? 'light' : 'dark')
+        const next = e.matches ? 'light' : 'dark'
+        withSuppressedTransitions(() => {
+          applyModeToDom(next)
+          setModeState(next)
+        })
       }
     }
     mq.addEventListener('change', onChange)
@@ -58,15 +82,17 @@ export function useThemeMode() {
   }, [])
 
   const toggleMode = useCallback(() => {
-    setModeState((prev) => {
-      const next = prev === 'light' ? 'dark' : 'light'
-      try {
-        window.localStorage.setItem(STORAGE_KEY, next)
-      } catch {
-        // Storage unavailable; state still updates cleanly.
-      }
-      applyModeToDom(next)
-      return next
+    withSuppressedTransitions(() => {
+      setModeState((prev) => {
+        const next = prev === 'light' ? 'dark' : 'light'
+        try {
+          window.localStorage.setItem(STORAGE_KEY, next)
+        } catch {
+          // Storage unavailable; state still updates cleanly.
+        }
+        applyModeToDom(next)
+        return next
+      })
     })
   }, [])
 

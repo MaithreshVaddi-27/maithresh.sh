@@ -7,7 +7,6 @@ import {
   Activity,
   Cpu,
   ExternalLink,
-  FileText,
   FolderGit2,
   GitBranch,
   GraduationCap,
@@ -18,7 +17,7 @@ import {
   Workflow,
 } from 'lucide-react'
 import { PROJECTS, MORE_PROJECTS } from '../../data/projects'
-import { EMAIL_ADDRESS, GITHUB, RESUME_URL } from '../../data/content'
+import { EMAIL_ADDRESS, GITHUB } from '../../data/content'
 import { scrollToSection } from '../../utils/scrollToSection'
 import { getShortcutLabel } from '../../utils/platform'
 import { GitHubMark } from '../icons/BrandIcons'
@@ -32,7 +31,6 @@ const ICON_MAP = {
   contact: Activity,
   repo: FolderGit2,
   mail: Mail,
-  resume: FileText,
 }
 
 export default function PortfolioCommandPalette({
@@ -86,16 +84,6 @@ export default function PortfolioCommandPalette({
             window.location.href = `mailto:${EMAIL_ADDRESS}`
           })
         },
-      },
-      {
-        id: 'action-resume',
-        label: 'Open Resume PDF',
-        description: 'Opens in a new tab',
-        group: 'Actions',
-        kind: 'resume',
-        sync: true,
-        external: true,
-        run: () => window.open(RESUME_URL, '_blank', 'noopener,noreferrer'),
       },
       {
         id: 'action-github',

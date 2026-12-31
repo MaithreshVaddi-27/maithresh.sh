@@ -1,4 +1,4 @@
-import { readFileSync, existsSync, readdirSync, statSync } from 'node:fs'
+import { readFileSync, existsSync, readdirSync } from 'node:fs'
 import { join, dirname } from 'node:path'
 import { fileURLToPath } from 'node:url'
 
@@ -128,11 +128,7 @@ need(existsSync(join(root, 'dist/assets/og-image.jpg')), 'Missing dist/assets/og
 need(existsSync(join(root, 'dist/assets/brand/icon-192.png')), 'Missing dist/assets/brand/icon-192.png')
 need(existsSync(join(root, 'dist/assets/brand/icon-512.png')), 'Missing dist/assets/brand/icon-512.png')
 need(existsSync(join(root, 'dist/assets/brand/maskable-512.png')), 'Missing dist/assets/brand/maskable-512.png')
-need(existsSync(join(root, 'dist/resume/Resume.pdf')), 'Missing dist/resume/Resume.pdf')
-if (existsSync(join(root, 'dist/resume/Resume.pdf'))) {
-  const mode = statSync(join(root, 'dist/resume/Resume.pdf')).mode
-  need((mode & 0o004) !== 0, 'dist/resume/Resume.pdf is not world-readable (expected 0644)')
-}
+need(!existsSync(join(root, 'dist/resume/Resume.pdf')), 'Private docs/Resume.pdf must not be emitted into dist/resume/Resume.pdf')
 need(!existsSync(join(root, 'dist/resume/.gitkeep')), 'Unnecessary dist/resume/.gitkeep emitted')
 need(!existsSync(join(root, 'dist/resume/README.md')), 'Unnecessary dist/resume/README.md emitted')
 

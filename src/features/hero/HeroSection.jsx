@@ -5,9 +5,8 @@ import { HStack } from '@astryxdesign/core/HStack'
 import { VStack } from '@astryxdesign/core/VStack'
 import { Icon } from '@astryxdesign/core/Icon'
 import { StatusDot } from '@astryxdesign/core/StatusDot'
-import { Layers, GitBranch, FileText } from 'lucide-react'
+import { Layers, GitBranch } from 'lucide-react'
 import portraitUrl from '../../../assets/illustrations/terminal-portrait.svg?url'
-import { RESUME_URL } from '../../data/content.js'
 
 const LEDGER = [
   ['5', 'Core AI systems'],
@@ -26,10 +25,10 @@ export default function HeroSection() {
             </Heading>
 
             <div className="hero-location-line">
-              <span>Maithresh Vaddi</span>
-              <span>·</span>
+              <span className="hero-author-name">Maithresh Vaddi</span>
+              <span className="hero-meta-dot" aria-hidden="true">·</span>
               <span>AI / Generative AI / Agentic AI &amp; Backend Engineer</span>
-              <span>·</span>
+              <span className="hero-meta-dot" aria-hidden="true">·</span>
               <span>Hyderabad, India</span>
             </div>
 
@@ -61,16 +60,6 @@ export default function HeroSection() {
                   size="md"
                   icon={<Icon icon={GitBranch} size="sm" />}
                   href="#workbench"
-                />
-                <Button
-                  label="Resume PDF"
-                  aria-label="Resume PDF (opens in new tab)"
-                  variant="ghost"
-                  size="md"
-                  icon={<Icon icon={FileText} size="sm" />}
-                  href={RESUME_URL}
-                  target="_blank"
-                  rel="noopener noreferrer"
                 />
               </HStack>
             </div>

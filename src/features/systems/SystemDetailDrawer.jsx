@@ -88,7 +88,6 @@ export default function SystemDetailDrawer({ isOpen, project, index, onClose }) 
               target="_blank"
               rel="noopener noreferrer"
             />
-            <Button label="Close" variant="secondary" size="sm" onClick={onClose} />
           </HStack>
         </VStack>
       )}

@@ -9,6 +9,7 @@ import { MetadataList, MetadataListItem } from '@astryxdesign/core/MetadataList'
 import { Token } from '@astryxdesign/core/Token'
 import { BookOpen } from 'lucide-react'
 import { PROJECTS, MORE_PROJECTS } from '../../data/projects'
+import { ProjectMark } from '../../components/icons/ProjectMarks'
 import SystemDetailDrawer from './SystemDetailDrawer'
 
 const ARCHIVE_FILTERS = [
@@ -59,13 +60,7 @@ export default function FeaturedSystems() {
               <div className="system-row-inner">
                 <div className="system-top">
                   <div className="system-id-row">
-                    <img
-                      src={project.icon}
-                      alt=""
-                      className="system-icon"
-                      width="38"
-                      height="38"
-                    />
+                    <ProjectMark id={project.id} size={40} className="system-icon-svg" />
                     <div>
                       <div className="stage-code">
                         SYS-0{index + 1} · {project.tag}
@@ -79,8 +74,9 @@ export default function FeaturedSystems() {
                   <HStack gap={2} wrap="wrap">
                     <Button
                       label="Architecture Notes"
-                      variant="primary"
+                      variant="secondary"
                       size="sm"
+                      className="system-notes-btn"
                       icon={<Icon icon={BookOpen} size="sm" />}
                       onClick={() => {
                         setActiveIndex(index)
@@ -166,13 +162,7 @@ export default function FeaturedSystems() {
                     <div>
                       <HStack justify="between" align="center" gap={2} className="ledger-head">
                         <HStack align="center" gap={2}>
-                          <img
-                            src={item.icon}
-                            alt=""
-                            className="archive-icon"
-                            width="24"
-                            height="24"
-                          />
+                          <ProjectMark id={item.id} size={26} className="archive-icon-svg" />
                           <Badge variant="neutral" label={item.tag} />
                         </HStack>
                         <Button

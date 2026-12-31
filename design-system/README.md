@@ -1,9 +1,9 @@
 # ~/maithresh Design System — Systems Monograph
 
-**Version:** `4.1.1`
+**Version:** `4.2.0`
 **Foundation:** React 19 + Astryx (`@astryxdesign/core@0.7.17`, `@astryxdesign/theme-neutral@0.7.17`) + Vite 8 + `@formkit/auto-animate` + `lucide-react`
-**Typography:** Newsreader Variable (optical editorial serif) · Inter · JetBrains Mono (`tabular-nums slashed-zero`, `text-wrap: balance/pretty`)
-**Dual-Mode Palette:** Adaptive OS Light / Dark with top-bar toggle — **Dark:** Warm Obsidian (`#0b0d11`), Bone Ink (`#f4f2ed`), Cobalt (`#2563eb` / `#60a5fa`); **Light:** Archival Paper (`#f8f6f1`), Ink (`#111318`), Cobalt (`#1d4ed8`).
+**Typography:** Newsreader Variable (optical editorial serif) · Inter · JetBrains Mono (`tabular-nums slashed-zero`, `0.75rem` / `12px` UI floor, `16px` mobile input floor, `text-wrap: balance/pretty`)
+**Dual-Mode Palette:** Adaptive OS Light / Dark with top-bar toggle — **Dark:** Warm Obsidian (`#0b0d11`), Bone Ink (`#f4f2ed`), Cobalt (`#2563eb` / `#60a5fa`); **Light:** Warm Archival Paper (`#f7f4ee`), Warm Cotton (`#fffdf9`), Espresso-Charcoal Ink (`#181614`), Archival Cobalt (`#1d4ed8` / `#1a44bf`).
 
 > **Live Sources:** Live site at `https://maithresh.pages.dev/`. Astryx theme overrides live in `src/theme/monographTheme.js`, zero-FOUC fallbacks and the universal `[data-astryx-theme]` token bridge live in `src/styles/tokens.css`, layout/motion/contrast/print rules live in `src/styles/monograph.css`, and machine-readable tokens live in `design-system/tokens.json`.
 
@@ -24,19 +24,21 @@ All accent surfaces use Cobalt Blue rather than green, pink, purple, or violet. 
 
 | Role Token | Light | Dark | Role |
 | :--- | :--- | :--- | :--- |
-| `--obsidian` (`--color-background-body`) | `#f8f6f1` | `#0b0d11` | Primary page canvas |
-| `--surface` (`--color-background-surface`) | `#ffffff` | `#11141b` | Workbench, specimen panel, ledger cells |
-| `--surface-elevated` (`--color-background-card`) | `#f1eee7` | `#141821` | Interactive chips and secondary controls |
-| `--ink-primary` (`--color-text-primary`) | `#111318` | `#f4f2ed` | Primary headings and copy (>16:1 on canvas) |
-| `--ink-secondary` (`--color-text-secondary`) | `#475569` | `#a1a8b5` | Subtitles and secondary prose (>6:1 on canvas) |
+| `--obsidian` (`--color-background-body`) | `#f7f4ee` | `#0b0d11` | Primary page canvas |
+| `--surface` (`--color-background-surface`) | `#fffdf9` | `#11141b` | Workbench, specimen panel, ledger cells (+ subtle paper shadow in Light) |
+| `--surface-elevated` (`--color-background-card`) | `#f0ebe1` | `#141821` | Interactive chips and secondary surfaces |
+| `--ink-primary` (`--color-text-primary`) | `#181614` | `#f4f2ed` | Primary headings and copy (`16.44:1` light / `17.38:1` dark on canvas) |
+| `--ink-body` | `#38342e` | `#b8bfcc` | Main prose ink (`11.26:1` light / `10.52:1` dark on canvas) |
+| `--ink-secondary` (`--color-text-secondary`) | `#575046` | `#a1a8b5` | Subtitles and secondary prose (`7.24:1` light / `8.13:1` dark on canvas) |
 | `--cobalt-500` (`--color-accent`) | `#1d4ed8` | `#2563eb` | Primary CTA fill (`var(--color-on-accent)` foreground: `6.70:1` light / `5.17:1` dark) |
-| `--cobalt-400` (`--color-text-accent`) | `#1d4ed8` | `#60a5fa` | Active pipeline stages, metrics, links, focus ring |
-| `--hairline` (`--color-border`) | `#d8d2c7` | `#202634` | Structural dividers and grid borders |
-| `--hairline-strong` (`--color-border-emphasized`) | `#64748b` | `#64748b` | Hover/active borders (≥3:1 non-text) |
-| `--inset` | `#f3f0e8` | `#0d1016` | Dual-mode metric cells, stage nodes & `terminal-portrait.svg` viewport (light mode inverts + multiplies SVG) |
-| `--media-icon-plate` | `#11141b` | `#11141b` | Matches baked `#11141b` tile inside `assets/project-icons/*.svg` |
+| `--cobalt-400` (`--color-text-accent`) | `#1a44bf` | `#60a5fa` | Active pipeline stages, metrics, links, focus ring |
+| `--hairline` (`--color-border`) | `#d5ccbc` | `#202634` | Structural dividers and grid borders |
+| `--hairline-strong` (`--color-border-emphasized`) | `#6f675b` | `#64748b` | Hover/active borders (`≥4.09:1` non-text) |
+| `--inset` | `#ede7dc` | `#0d1016` | True recessed metric wells & pipeline stage nodes |
+| `--portrait-well` | `#11141b` | `#11141b` | Intentional dark obsidian terminal bezel for `terminal-portrait.svg` |
+| `--media-plate` | `#f3eee4` | `#141821` | Dual-mode backing plate for inline `ProjectMarks.jsx` SVGs |
 
-**Universal `[data-astryx-theme]` bridge:** `src/styles/tokens.css` keeps `html[data-theme='dark'|'light']` fallbacks for zero-FOUC pre-mount paint, and derives every layout, wash, conduit, glow, scrollbar, and contribution heatmap token on `[data-astryx-theme]` directly from Astryx's active `--color-*` tokens via `color-mix(in srgb, ...)`. Swapping `<Theme theme={...} mode={...}>` automatically re-skins custom CSS surfaces without hardcoded hex overrides.
+**Calibrated `[data-astryx-theme]` bridge:** `src/styles/tokens.css` uses explicit `light-dark()` pairs on `[data-astryx-theme]` for `--inset`, `--ink-body`, `--cobalt-300`, and `--contrib-0..4` (`#e6dfd2 → #193680` pure cobalt ramp in Light, `#232b3d → #60a5fa` in Dark) instead of lossy `color-mix()` formulas. `monographTheme.js` also overrides `theme-neutral`'s `--color-neutral`, `--color-background-gray`, `--color-background-popover`, `--color-overlay*`, `--color-shadow`, `syntax`, `button['variant:secondary']`, and `--font-size-xs: 0.75rem`.
 
 ---
 
@@ -81,7 +83,7 @@ UI primitives (`Theme`, `Heading`, `Text`, `Link`, `Button`, `Badge`, `Icon`, `I
 - **Symbol (`brand/maithresh-mark-kit/`):** Verified Monolith logo masters (256×256 pure-path M-chevron + verification channel + Cobalt pillar), lockups, and `USAGE.md`.
 - **Adaptive Favicon (`assets/brand/favicon.svg`):** Uses `@media (prefers-color-scheme: light)` to flip Bone `#f4f2ed` → `#0b0d11` and `#60a5fa` → `#1d4ed8` on light browser tabs.
 - **UI & Brand Icons:** `monographTheme.js` maps Astryx semantic icon names onto `lucide-react` via `defineTheme({ icons })`; `src/components/icons/BrandIcons.jsx` supplies CC0 inline monochrome marks (`GitHub`, `LinkedIn`, `LeetCode`, `HackerRank`).
-- **Illustrations & Project Icons:** `assets/illustrations/terminal-portrait.svg` (CSS keyframes, reduced-motion-safe), `assets/illustrations/paper-grain.svg`, and **9** palette-matched `assets/project-icons/*.svg` marks.
+- **Illustrations & Project Icons:** `assets/illustrations/terminal-portrait.svg` (CSS keyframes, reduced-motion-safe inside an intentional `#11141b` obsidian terminal bezel in both modes), `assets/illustrations/paper-grain.svg`, and **9** dual-mode inline React SVG marks in `src/components/icons/ProjectMarks.jsx` (original `assets/project-icons/*.svg` files retained on disk).
 
 ---
 

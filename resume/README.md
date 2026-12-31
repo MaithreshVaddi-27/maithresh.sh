@@ -1,9 +1,7 @@
-# Resume Directory
+# Resume
 
-Place your compiled resume PDF here as:
+The working resume PDF is currently held privately in gitignored `docs/Resume.pdf` while being updated and scrubbed before public republishing.
 
-```text
-resume/Resume.pdf
-```
-
-`vite.config.js` copies `resume/` into `dist/resume/` on build so the portfolio links to `${BASE}resume/Resume.pdf` cleanly on both Cloudflare Pages (`/`) and GitHub Pages (`/maithresh.sh/`).
+To re-publish publicly:
+1. Place the scrubbed PDF at `resume/Resume.pdf` (permissions `0644`).
+2. Restore `'resume/Resume.pdf'` in `vite.config.js` `STATIC_FILES`, `RESUME_URL` in `src/data/content.js`, the `Resume PDF` links (`HeroSection.jsx`, `PortfolioCommandPalette.jsx`, `BackgroundAndContact.jsx`, `SiteFooter.jsx`), and the `tests/verify.js` assertion.

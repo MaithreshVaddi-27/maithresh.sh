@@ -38,8 +38,8 @@ export const GROUP_PROJECTS = [
     href: 'https://github.com/MaithreshVaddi-27/CrimeSleuth',
     tag: 'team of 4 · forensic case management',
     body: 'Investigators open a case, upload evidence, and get computer-vision analysis plus an LLM chat surface over the case record.',
-    scope: <><b>My scope:</b> trained a 14-class crime-scene classifier on Google Colab, exported it as <code>.pth</code>, and loaded it locally via PyTorch for Flask inference. Also wired YOLO object detection on evidence images and passed classification + detection results into Gemini prompts to generate investigation reports.</>,
-    stack: ['React', 'Flask', 'MongoDB', 'YOLO', 'Gemini API'],
+    scope: <><b>My scope:</b> wired PyTorch (<code>openai/clip-vit-base-patch16</code>) scene-description matching and YOLO (<code>yolov8n.pt</code>) object detection on evidence images, passing analysis results into Gemini prompts to generate investigation reports. (Resume also notes a Colab 14-class <code>.pth</code> classifier; notebook and weights are not committed in this repo.)</>,
+    stack: ['React', 'Flask', 'MongoDB', 'CLIP · YOLO', 'Gemini API'],
   },
   {
     title: 'SignatureSense',

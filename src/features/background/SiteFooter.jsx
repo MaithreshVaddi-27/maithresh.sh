@@ -6,7 +6,6 @@ import { StatusDot } from '@astryxdesign/core/StatusDot'
 import { Text } from '@astryxdesign/core/Text'
 import { VStack } from '@astryxdesign/core/VStack'
 import { CONTACT_LINKS } from '../../data/sections'
-import { RESUME_URL } from '../../data/content.js'
 import { BrandIconForUrl } from '../../components/icons/BrandIcons'
 
 const FOOTER_NAV_LINKS = [
@@ -82,21 +81,6 @@ export default function SiteFooter() {
                   </li>
                 )
               })}
-              <li>
-                <Link
-                  href={RESUME_URL}
-                  aria-label="Resume (PDF, opens in new tab)"
-                  color="secondary"
-                  size="sm"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                >
-                  <span className="contact-link-inner">
-                    <span>Resume (PDF)</span>
-                    <Icon icon="externalLink" size="xsm" />
-                  </span>
-                </Link>
-              </li>
             </ul>
           </VStack>
         </div>

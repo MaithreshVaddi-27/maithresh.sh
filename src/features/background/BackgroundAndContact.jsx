@@ -7,9 +7,9 @@ import { Icon } from '@astryxdesign/core/Icon'
 import { SegmentedControl, SegmentedControlItem } from '@astryxdesign/core/SegmentedControl'
 import { Spinner } from '@astryxdesign/core/Spinner'
 import { StatusDot } from '@astryxdesign/core/StatusDot'
-import { Mail, FileText } from 'lucide-react'
+import { Mail } from 'lucide-react'
 import { CONTACT_LINKS } from '../../data/sections'
-import { EMAIL_ADDRESS, RESUME_URL } from '../../data/content.js'
+import { EMAIL_ADDRESS } from '../../data/content.js'
 import { BrandIconForUrl } from '../../components/icons/BrandIcons'
 import EducationLedger from './EducationLedger'
 import SiteFooter from './SiteFooter'
@@ -481,34 +481,16 @@ export default function BackgroundAndContact() {
           </div>
 
           <HStack gap={2} wrap="wrap" className="contact-actions">
-            {CONTACT_LINKS.map(([href, label], idx) => {
-              const isMail = href.startsWith('mailto:')
-              const brandIcon = isMail ? <Icon icon={Mail} size="sm" /> : BrandIconForUrl(href, 15)
-              return (
-                <Button
-                  key={label}
-                  label={label}
-                  aria-label={isMail ? undefined : `${label} (opens in new tab)`}
-                  variant={idx === 0 ? 'primary' : 'secondary'}
-                  size="md"
-                  icon={brandIcon}
-                  endContent={isMail ? undefined : <Icon icon="externalLink" size="sm" />}
-                  href={href}
-                  target={isMail ? undefined : '_blank'}
-                  rel={isMail ? undefined : 'noopener noreferrer'}
-                />
-              )
-            })}
-            <Button
-              label="Resume PDF"
-              aria-label="Resume PDF (opens in new tab)"
-              variant="secondary"
-              size="md"
-              icon={<Icon icon={FileText} size="sm" />}
-              href={RESUME_URL}
-              target="_blank"
-              rel="noopener noreferrer"
-            />
+            {CONTACT_LINKS.slice(0, 1).map(([href, label]) => (
+              <Button
+                key={label}
+                label={label}
+                variant="primary"
+                size="md"
+                icon={<Icon icon={Mail} size="sm" />}
+                href={href}
+              />
+            ))}
             <Button
               label={copiedEmail ? 'Email copied' : 'Copy email'}
               variant="ghost"
@@ -517,6 +499,20 @@ export default function BackgroundAndContact() {
               onClick={handleCopyEmail}
               title={`Copy ${EMAIL_ADDRESS} to clipboard`}
             />
+            {CONTACT_LINKS.slice(1).map(([href, label]) => (
+              <Button
+                key={label}
+                label={label}
+                aria-label={`${label} (opens in new tab)`}
+                variant="secondary"
+                size="md"
+                icon={BrandIconForUrl(href, 15)}
+                endContent={<Icon icon="externalLink" size="sm" />}
+                href={href}
+                target="_blank"
+                rel="noopener noreferrer"
+              />
+            ))}
             <span aria-live="polite" role="status" className="sr-only">
               {copiedEmail ? 'Email address copied to clipboard' : ''}
             </span>

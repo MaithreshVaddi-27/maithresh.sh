@@ -1,25 +1,29 @@
-# Remaining Issues & Owner Decisions — `maithresh.sh`
+# Remaining Issues & Owner Decisions — `maithresh.sh` (`v4.2.0`)
 
-**Date:** 2026-12-30 · **Baseline:** `v4.1.1` (unstaged working tree awaiting review/commit)
+**Date:** 2026-12-31 · **Baseline:** `v4.2.0` (unstaged working tree awaiting owner review/commit)
 
 ---
 
-## 1. Owner-Manual Items (Outside Code Scope)
+## 1. Prioritized Owner-Manual Items (Outside Automated Code Scope)
 
 | Priority | Item | Action Needed |
 | :---: | :--- | :--- |
-| **P0** | **`resume/Resume.pdf` content & public phone number** | No `.tex` source exists in this repo. Regenerate externally to: (a) update summary from *"internships"* to *"full-time roles and internships"* + add *Backend Engineer*, (b) remove/mask the personal phone number before publishing publicly, and (c) optionally update `1,100+`/`130+` to exact `1,206`/`134` and fix the `localfirst` hyphenation glyph. *(File permissions are already fixed to `0644`.)* |
-| **P0** | **Git history still holds redacted phone digits (`7569d00`)** | Working-tree copies of `01-repository-and-ui-audit.md` and `03-my-work-source-of-truth.md` are redacted, and `docs/portrait-concepts/` is untracked. Only rewrite git history (`git filter-repo` + force push) if you explicitly want prior commit `7569d00` scrubbed too. |
-| **P1** | **Hero portrait selection** | Currently ships the reduced-motion-safe ASCII `terminal-portrait.svg`. Choose one local concept from `docs/portrait-concepts/` (e.g., `06-ascii-editorial-mono.svg` `5.3 KB gz` or `02-engraving-scanline.svg` `18.2 KB gz`), or generate a paired Light/Dark raster portrait via Gemini / Nano Banana or ChatGPT using the prompts in `docs/portrait-concepts/AI_IMAGE_PROMPTS.md`. |
-| **P1** | **`CrimeSleuth` `"14-class ... .pth"` verification** | Matches `resume/Resume.pdf`, but the Colab training notebook and `.pth` weight file are not committed inside `My-Work/Github-repo's/CrimeSleuth` (only `yolov8n.pt` + PyTorch + Gemini appear in committed files). Confirm or soften later if desired. |
-| **P2** | **Review `git status` & commit/push** | All changes are intentionally left unstaged/uncommitted until you review and authorize commit/push/deploy. |
+| **P0** | **`resume/Resume.pdf` public phone number & summary drift** | No `.tex` source exists in this repo. Regenerate externally to: (a) remove/mask the personal phone number before publishing publicly, (b) update summary from *"internships"* to *"full-time roles and internships"* + *Backend Engineer*, and (c) optionally update `1,100+`/`130+` to exact `1,206`/`134` and fix the `localfirst` hyphenation glyph. *(File permissions are already `0644`.)* |
+| **P0** | **Git history still holds redacted phone digits (`7569d00`)** | Working-tree audit reports are redacted and `docs/portrait-concepts/` is untracked. Only run `git filter-repo` + force push if you explicitly want prior commit history scrubbed. |
+| **P1** | **Hero portrait upgrade (optional editorial polish)** | Current ASCII `terminal-portrait.svg` now renders cleanly inside an obsidian `#11141b` bezel in both modes. To elevate further toward a flagship human-designed monograph, swap in a crisp curated portrait/engraving (from `docs/portrait-concepts/` or a paired Light/Dark photo). |
+| **P1** | **`CrimeSleuth` Colab 14-class `.pth` source** | Portfolio copy now accurately reflects committed `My-Work` code (`openai/clip-vit-base-patch16` + `yolov8n.pt` + Gemini) and honestly notes the resume's uncommitted Colab `.pth` classifier. Commit the notebook or remove the `.pth` line from the resume for 100% parity. |
+| **P2** | **Review diff & deploy `v4.2.0`** | Live `https://maithresh.pages.dev/` still reflects `01c90c6`. Review `git diff`, then authorize commit/push/Cloudflare deploy. |
+| **P2** | **macOS permission for Brave DevTools MCP** | Grant the terminal/IDE access to Brave's `Application Support` folder in *System Settings → Privacy & Security → Files & Folders* if you want live Brave DevTools MCP attachment alongside Playwright. |
 
 ---
 
-## 2. Known Technical Caveats (Accepted / Non-Blocking)
+## 2. Resolved Since `v4.1.1`
+- Light-mode cold-gray clash, inverted `--inset` well, lavender heatmap ramp, dark-only project icon squares, harsh inverted portrait, `175` text nodes `< 12px`, `14px` mobile `CommandPalette` input, 5 competing primary row CTAs, `.stack-note` specificity, descender/underline crowding, broken wrapped inline `code`, unsuppressed theme-switch transitions, semantic conduit mismatch, invisible SVG zero-height `linearGradient`, LightningCSS-stripped `.site-header` `backdrop-filter`, deprecated `browsing-topics` console warning, `CrimeSleuth` committed-code accuracy, `CareerOS-Pro` ordering (`SYS-05` / workbench `04`, immediately after `Resume Crew`), and 9 duplicate unused `dist/assets/*.svg` copies.
 
-- **`npx astryx doctor` `button-actions` check:** Skipped because `doctor` walks gitignored `My-Work/` (487 MB) and encounters `My-Work/Github-repo's/SignatureSense/frontend/src/components/nav2.jsx`. Ignored in `.oxlintrc.json` and `.gitignore`; safe to leave intact.
-- **`npx astryx doctor` `core-props` check:** Skipped because TypeScript is not installed (pure JS/JSX Vite SPA).
-- **`src/` raw `<div>`/`<span>` (`145`) & `monograph.css` `!important` (`29`):** Most `!important` declarations live inside `@media (prefers-reduced-motion: reduce)` and `@media print`; layout wrappers remain semantic and pass all visual/a11y checks.
-- **Chunk sizes:** `BackgroundAndContact` (`193 KB` raw / `57.6 KB` gz) and `ArchitectureWorkbench` (`72 KB` raw / `25.3 KB` gz) are already lazy-loaded below the fold behind `<Suspense>` skeletons.
-- **CiteLatch / Open Skillbook / CareerOS-Pro honest repo limits:** Preserved verbatim in UI drawers and `llms.txt` (`Q7` blinded human eval pending; `skills.sh` external index stale `v1.7`; `CareerOS-Pro` `human_review` HTTP approval API not yet exposed).
+---
+
+## 3. Accepted Technical Caveats (Non-Blocking)
+- **`npx astryx doctor` `button-actions` / `core-props`:** Skipped due to gitignored `My-Work/Github-repo's/SignatureSense/.../nav2.jsx` and pure JS/JSX (no TypeScript installed).
+- **CommandPalette open animation:** Kept Astryx's native layer behavior rather than overriding internal library transitions with `!important`.
+- **Site-external honesty limits:** Preserved verbatim (`CiteLatch` Q7 blinded human eval pending; `Open Skillbook` external `skills.sh` stale `v1.7`; `CareerOS-Pro` `human_review` HTTP approval API not yet exposed).
+- **Unverified environments:** Physical iOS Safari, Android Chrome, Windows Chrome, NVDA, and VoiceOver hardware checks remain manual.
